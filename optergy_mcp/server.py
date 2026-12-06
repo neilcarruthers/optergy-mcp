@@ -18,6 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import assets, bacnet, db, ddc_p864, ddc_studio, display, graphics, poller, safety, tagger
+from .optanim import composer
 from .aurora import AuroraClient
 from .config import ConfigError, load
 from .p442 import P442Client
@@ -31,6 +32,10 @@ except ConfigError as exc:
     raise SystemExit(2) from None
 
 OUT = CFG.data_dir / "out"
+for _d in CFG.asset_dirs:  # extra sprite libraries: <asset_dir>/sprites/<category>/<item>.png + .json
+    if (Path(_d) / "sprites").is_dir() and str(Path(_d) / "sprites") not in composer.SPRITE_DIRS:
+        composer.SPRITE_DIRS.append(str(Path(_d) / "sprites"))
+HELPERS = Path(composer.HERE) / "helpers"
 READ = ToolAnnotations(read_only_hint=True, open_world_hint=True)
 LOCAL = ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False)
 EQUIPMENT_WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=True, open_world_hint=True)
@@ -61,7 +66,7 @@ def tool(annotations):
         def wrapper(*a, **kw):
             try:
                 return fn(*a, **kw)
-            except (OptergyError, ConfigError, ddc_p864.SpecError, display.DisplayError) as exc:
+            except (OptergyError, ConfigError, ddc_p864.SpecError, display.DisplayError, composer.LayoutError) as exc:
                 raise ToolError(str(exc)) from None
         return mcp.tool(annotations=annotations)(wrapper)
     return deco
@@ -394,6 +399,44 @@ def _bundle(name: str, xml: str, notes: list[str], spec: dict, image_root: str) 
     zip_path = assets.bundle({name: xml}, imgs, _out(f"{name}.zip"), image_root)
     return {"xml": str(xml_path), "bundle": str(zip_path), "images": sorted(set(used)),
             "missing_images": sorted(set(missing)), "notes": notes, "status": "UNTESTED"}
+
+
+@tool(READ)
+def list_sprites() -> dict:
+    """3D equipment sprites for animated displays, with their animation anchors (disc = spin, seg = flow,
+    pt = glow/led/smoke/vapor/level by name)."""
+    return {"sprites": {k: {"category": v["category"], "anchors": {a: next(iter(b)) for a, b in v["anchors"].items()}}
+                        for k, v in composer.list_items().items()},
+            "kinds": sorted(composer.ANIMS)}
+
+
+@tool(LOCAL)
+def compose_animated_display(layout: dict) -> dict:
+    """3D animated display: sprites on a gradient canvas, each anchor bound to a live point, e.g.
+    {"name": "plant", "title": "Heating plant", "canvas": [1600, 900], "device": 864001, "folder": "site_bas",
+     "sprites": [{"item": "pump_base", "x": 600, "y": 380, "size": 300, "label": "P-1",
+                  "anim": {"wheel": {"point": [5, 2]}, "motor": {"point": [5, 2], "kind": "led"}}}],
+     "values": [{"point": [0, 1], "x": 200, "y": 660, "title": "HWS temp"}]}
+    point = [objectType, instance] (0 AI, 1 AO, 2 AV, 3 BI, 4 BO, 5 BV). Writes <name>_bg.png, anim_<name>.svg
+    (read-only overlay polling the Proton), <name>.xml, and a deploy zip (Images/<folder>, Displays/<folder>).
+    UNTESTED until uploaded: back up first, upload with Remote File Manager, then Display Manager > Scan (answer No)."""
+    name = layout["name"]
+    if display.NAME_BAD.search(name):
+        raise ToolError("display names may not contain spaces or ? \\ * ' / \" < > |")
+    out = OUT / name
+    rep = composer.compose(dict(layout, _snippets=display.load_snippets(CFG.asset_dirs)), str(out))
+    folder = rep["folder"]
+    zp = _out(f"{name}_deploy.zip")
+    import zipfile
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(out / rep["display"], f"Displays/{folder}/{rep['display']}")
+        z.write(out / rep["background"], f"Images/{folder}/{rep['background']}")
+        if rep["overlay"]:
+            z.write(out / rep["overlay"], f"Images/{folder}/{rep['overlay']}")
+        for h in HELPERS.glob("*.svg"):
+            z.write(h, f"Images/{folder}/{h.name}")
+    rep.pop("table")
+    return {**rep, "deploy_zip": str(zp), "offline_preview": str(out / "preview.html"), "status": "UNTESTED"}
 
 
 @tool(LOCAL)

@@ -7,7 +7,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server that le
 - **BACnet/IP** where the site network is reachable: any property, priority arrays, releases, schedules
 - **Confirmed writes**: allowlist, priority 8–16 only, two-step preview then confirm, full change log
 - **DDC programming**: read Programming Tool `.zip` and Studio/P442 `.ddc` programs, and build importable P864 projects from a block spec
-- **Graphics**: generate live-display XML, equipment pages with animated symbols, image bundles, and a layout preview
+- **Graphics**: 3D equipment sprites with live animation overlays (fans and pumps spin, pipes flow, burners glow, LEDs light from real point values), live-display XML in the Proton 3.0.4 format, equipment pages, deploy bundles and a layout preview
 - **Tagging**: Haystack markers and Brick classes from point names, with a coverage report
 
 > **Safety first.** This tool can command live building equipment. Writes are limited to an allowlist, priority 8 or lower, and a two-step confirm, but you are responsible for what it is pointed at. Start read-only, then use dedicated test points on a bench unit. See [SECURITY.md](SECURITY.md).
@@ -101,28 +101,53 @@ Per path: **P864 REST** writes at the `arrayIndex` you choose. **P442 REST** AV/
 - `.ddc` files are read-only here: their checksums use an unknown algorithm. For a P442, build the P864 zip and convert it in Studio.
 - Block catalogue: `ddc_blocks`. Only block types seen in Optergy's sample programs are generated.
 
-**Status: UNTESTED on hardware.** Import, open every page and Validate in the Programming Tool before any Publish or Send to Controller.
+**Status:** generated projects have imported and validated cleanly in the Proton 3.0.4 Programming Tool, but none has run on a P864 yet. Always import, open every page and Validate before any Publish or Send to Controller.
 
 ## Graphics
 
-- `build_display` takes a widget list (image, label, value, button, group, snippet) and writes display XML plus a zip of the images it uses, laid out as `Displays/<name>.xml` and `images/TEMPLATE/...`.
-- `build_equipment_page` builds a standard page from a short description: header, Home/Back navigation, equipment symbols, and side panels (Status, Temperatures, Setpoints, Pumps & Fans, Tuning) with read/write levels (setpoints 4, plant 6, tuning 8).
-- **Animations** are animated GIFs, as in Optergy's own packages. The built-in set (`assets/builtin`) has a running fan, pump, burner flame, flowing pipes and a modulating damper, plus stopped/static states. Rebuild with `python -m optergy_mcp.assets build`.
-- **Your own kit** (for example a purchased 3D equipment pack): add its folder to `asset_dirs`. It is indexed by `list_assets` and bundled when used, and never committed.
-- **Snippets** cover tools no sample file shows (Boolean lamps, state images, Range, Spectrum Overlay, override controls): capture one from a Display Tool save and reuse it with placeholders. See `assets/builtin/snippets/README.md`.
-- `preview_display` renders a rough PNG of the layout to catch overlaps and clipped text. It is not Optergy's renderer.
+### 3D animated displays (optergy-library)
 
-**Status: UNTESTED.** Back up the server, import one display, and check it in both the live view and the Display Tool before generating a job's worth.
+![Offline preview of examples/heating_plant_layout.json](docs/heating_plant_preview.jpg)
+
+`compose_animated_display` places 3D-rendered equipment sprites on a canvas, routes piping between their nozzles, bakes panels and text into the background, and binds animations to live points. Fans and pumps spin in the equipment's own perspective, pipes flow around bends, burners and coils glow with firing rate or valve position, LEDs light green or alarm red, and stacks smoke.
+
+It writes a background image, a read-only animation overlay, the display XML, an offline `preview.html` with simulated values, and a deploy zip laid out as `Images/<folder>/` and `Displays/<folder>/`:
+
+- **Read-only overlay.** It polls the Proton's own `/compiler/XMLRequestListener.html` and never writes. Each animation goes dark if its own point stops answering, and polling pauses while the tab is hidden.
+- **Pipes snap to nozzles.** A pipe can name `"B1.supply"`; it snaps to the visible nozzle tip, found from the sprite's alpha mask, and routes orthogonally.
+- **Versioned file names.** Changed images always get new names, because the Proton silently refuses to replace an image of the same name.
+- **QA on every compose.** It flags overlapping controls, off-canvas items, writable boxes under 125 px and heavy backgrounds.
+
+Layout reference, options and the changes from the original library are in [`optergy_mcp/optanim/README.md`](optergy_mcp/optanim/README.md). `list_sprites` shows the sprites and their anchors. More sprite folders can be added through `asset_dirs`.
+
+### Display XML
+
+`build_display` takes a widget list and writes display XML in the element set and order Proton 3.0.4 saves:
+
+| Widget | Proton tool | Notes |
+|---|---|---|
+| `value` | Live Value (`XMLText`) | writable when a `write` level is given (the Proton override dialog) |
+| `boolean` | Boolean lamp | active/inactive colours; `"alarm": true` = red when active |
+| `checkbox` | Check Box | writes at an explicit `priority` 8–16 |
+| `html` | HTML | animation overlays and helpers |
+| `label`, `image`, `group`, `button` | Label, Image, Group Box, Button | prefer `link.svg` hot-spots over buttons for navigation |
+| `snippet` | anything else | captured from a Display Tool save (Range, Spectrum Overlay, Live Trends ...); see `assets/builtin/snippets/README.md` |
+
+`build_equipment_page` builds a standard page from a short description: header, Home/Back navigation, symbols, and side panels (Status, Temperatures, Setpoints, Pumps & Fans, Tuning). It uses lamps for read-only binaries, check boxes for writable ones, and read/write levels of setpoints 4, plant 6 and tuning 8. `preview_display` renders a rough PNG of the layout to catch overlaps and clipped text. It is not Optergy's renderer. A small set of animated GIF symbols in `assets/builtin` is kept for simple pages.
+
+Deploy (each step is a live write): back up with Display Files + Images, upload with Remote File Manager (`/tools/RemoteFileManager.html`, one file per submit, new file names for changed images), then Display Manager > **Scan** and answer **No** to removing non-existent displays.
 
 ## What has been tested, and what has not
 
 | Tested | Not yet tested |
 |---|---|
-| Every client path against mocks built from Optergy's API documents | Any real Proton, Enterprise, Axon, P864 or P442 |
+| Generated P864 projects imported and validated with 0 errors in the Proton 3.0.4 Programming Tool (four AHU programs, Oct 2026) | Those programs running on a P864 |
+| Display XML in this format uploaded, scanned and opened on a Proton 3.0.4 | Live values with the controllers online; the animation overlay polling a live Proton |
+| Every client path against mocks built from Optergy's API documents | The REST and Optergy API clients against a real Proton, Enterprise, Axon, P864 or P442 |
 | Optergy API body/query fallback, MD5 auth, error handling, Cloudflare Access redirect detection | Optergy API on v6.x head-ends (the document is from 2017) |
 | Two-step writes, allowlist, priority limits, expiry, change log | P864 REST release; P442 write priority; P864 API on 6.x/7.x firmware |
-| DDC generator round trip against Optergy's FCU sample; `.ddc` decode of the same sample | Importing a generated project into the Programming Tool |
-| Display XML generation and parsing; layout preview; animated GIF transparency | Importing generated displays; BACnet schedule writes on Optergy devices |
+| DDC generator round trip against Optergy's FCU sample; `.ddc` decode of the same sample | BACnet schedule writes on Optergy devices |
+| Composer output (background, piping, overlay, widgets) rendered offline in Chrome with simulated values | |
 
 ## Files
 
@@ -134,6 +159,7 @@ optergy_mcp/
   bacnet.py      BACnet/IP (bacpypes3)     db.py       SQLite store
   ddc_p864.py    P864 project builder/validator/decoder      ddc_studio.py   .ddc reader
   display.py     display XML build/read    graphics.py equipment pages, preview     assets.py  GIFs, asset index, bundles
+  optanim/       3D sprite library, animation overlay composer, link/comms helper SVGs
   tagger.py      Haystack/Brick tagging
 sims/mock_optergy.py   mock head-end, P864, P442
 tests/                 pytest suite and DDC fixtures

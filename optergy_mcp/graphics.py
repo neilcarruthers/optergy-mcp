@@ -61,9 +61,19 @@ def equipment_page(spec: dict) -> dict:
         for j, r in enumerate(rows):
             y = py + 32 + 28 * j
             widgets.append({"type": "label", "text": r["label"], "x": px + 14, "y": y, "w": 230, "h": 22, "size": 13})
-            widgets.append({"type": "value", "point": r["point"], "x": px + 250, "y": y, "w": 90, "h": 22,
-                            "dec": r.get("dec", 1), "size": 13, "bold": True, "align": "Right", "read": read,
-                            "write": r.get("write_level", write), "colour": "#20456B"})
+            binary = r["point"].upper()[:2] in ("BI", "BO", "BV")
+            wl = r.get("write_level", write)
+            if binary and wl is None:
+                widgets.append({"type": "boolean", "point": r["point"], "x": px + 322, "y": y + 5, "w": 18, "h": 12,
+                                "alarm": r.get("alarm", False), "read": read, "title": r["label"]})
+            elif binary:
+                widgets.append({"type": "checkbox", "point": r["point"], "x": px + 250, "y": y - 3, "w": 130, "h": 28,
+                                "text": r.get("on_text", "On"), "size": 13, "read": read, "write": wl,
+                                "colour": "#20456B", "title": r["label"]})
+            else:
+                widgets.append({"type": "value", "point": r["point"], "x": px + 250, "y": y, "w": 90, "h": 22,
+                                "dec": r.get("dec", 1), "size": 13, "bold": True, "align": "Right", "read": read,
+                                "write": wl, "colour": "#20456B", "title": r["label"]})
             if r.get("units"):
                 widgets.append({"type": "label", "text": r["units"], "x": px + 346, "y": y, "w": 46, "h": 22,
                                 "size": 12, "colour": "#55606B"})
@@ -100,7 +110,7 @@ def preview_png(xml: str, out_path, asset_dirs, size=(1600, 900), sample_values:
                 continue
         return ImageFont.load_default()
 
-    root = display.ET.fromstring(xml.split("?>", 1)[1])
+    root = display.ET.fromstring(xml.split("?>", 1)[1] if xml.lstrip().startswith("<?xml") else xml)
     pts = sorted(root.findall("point"), key=lambda p: int(p.findtext("display/layer", "0")))
     overlaps = []
     for p in pts:
@@ -126,6 +136,16 @@ def preview_png(xml: str, out_path, asset_dirs, size=(1600, 900), sample_values:
             f = font(px)
             tw = d.textlength(s.findtext("buttonText"), font=f)
             d.text((x + (w - tw) / 2, y + (h - px) / 2), s.findtext("buttonText"), fill="white", font=f)
+        elif t == "XMLBoolean":
+            ref = page["widgets"][list(root).index(p) - 1]["binding"]["point"]
+            on = str((sample_values or {}).get(ref, "")).lower() in ("1", "on", "active", "true")
+            d.rounded_rectangle([x, y, x + w, y + h], 3, fill=s.findtext("activeColour") if on else s.findtext("inactiveColour"))
+        elif t == "XMLCheckBox":
+            d.rectangle([x, y + (h - 16) // 2, x + 16, y + (h + 16) // 2], outline="#cbd5e1", width=2)
+            d.text((x + 22, y + (h - px) / 2), s.findtext("labelText") or "", fill=s.findtext("foregroundColour") or "#000",
+                   font=font(px))
+        elif t == "XMLHtml":
+            d.rectangle([x, y, x + w, y + h], outline=(45, 212, 191), width=1)
         elif t in ("XMLLabel", "XMLText"):
             txt = s.findtext("text")
             if t == "XMLText":

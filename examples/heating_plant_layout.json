@@ -1,0 +1,202 @@
+{
+ "name": "demo_plant",
+ "title": "Demo heating plant",
+ "canvas": [
+  1600,
+  900
+ ],
+ "device": 864001,
+ "folder": "demo_bas",
+ "sprites": [
+  {
+   "id": "B1",
+   "item": "boiler_condensing",
+   "x": 120,
+   "y": 160,
+   "size": 420,
+   "label": "B-1",
+   "anim": {
+    "burner": {
+     "point": "AV-102",
+     "pct": true
+    },
+    "led": {
+     "point": "BV-114"
+    },
+    "supply": {
+     "point": "BV-114"
+    },
+    "return": {
+     "point": "BV-114"
+    }
+   }
+  },
+  {
+   "id": "P1",
+   "item": "pump_base",
+   "x": 600,
+   "y": 420,
+   "size": 300,
+   "label": "P-1",
+   "anim": {
+    "wheel": {
+     "point": "BO-9"
+    },
+    "in": {
+     "point": "BO-9"
+    },
+    "out": {
+     "point": "BO-9"
+    },
+    "motor": {
+     "point": "BI-9",
+     "kind": "led"
+    }
+   }
+  },
+  {
+   "id": "ET1",
+   "item": "expansion_tank",
+   "x": 960,
+   "y": 150,
+   "size": 220,
+   "label": "ET-1"
+  },
+  {
+   "id": "AS1",
+   "item": "air_separator",
+   "x": 1000,
+   "y": 440,
+   "size": 220,
+   "label": "AS-1"
+  }
+ ],
+ "pipes": [
+  {
+   "points": [
+    "B1.supply",
+    [
+     331,
+     760
+    ],
+    [
+     950,
+     760
+    ],
+    "P1.in"
+   ],
+   "color": "#8a3b2f",
+   "flow": {
+    "point": "BO-9",
+    "color": "#ffb4a2"
+   }
+  },
+  {
+   "points": [
+    "P1.out",
+    "AS1.in"
+   ],
+   "color": "#8a3b2f",
+   "flow": {
+    "point": "BO-9",
+    "color": "#ffb4a2"
+   }
+  },
+  {
+   "points": [
+    "AS1.out",
+    [
+     1290,
+     820
+    ],
+    "B1.return"
+   ],
+   "color": "#2f5b8a",
+   "flow": {
+    "point": "BO-9",
+    "color": "#a8d4ff"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "x": 1290,
+   "y": 60,
+   "w": 290,
+   "h": 200,
+   "title": "Heating plant"
+  }
+ ],
+ "texts": [
+  {
+   "text": "Demo heating plant",
+   "x": 30,
+   "y": 22,
+   "size": 26,
+   "bold": true,
+   "colour": "#e2e8f0"
+  }
+ ],
+ "values": [
+  {
+   "point": "AI-1",
+   "x": 1440,
+   "y": 100,
+   "w": 120,
+   "h": 28,
+   "title": "HWS temp"
+  },
+  {
+   "point": "AV-101",
+   "x": 1430,
+   "y": 140,
+   "w": 130,
+   "h": 28,
+   "write": 6,
+   "step": 0.5,
+   "title": "Reset setpoint"
+  }
+ ],
+ "widgets": [
+  {
+   "type": "label",
+   "text": "HWS temp",
+   "x": 1305,
+   "y": 104,
+   "w": 130,
+   "h": 22,
+   "colour": "#cfe0f5"
+  },
+  {
+   "type": "label",
+   "text": "Reset setpoint",
+   "x": 1305,
+   "y": 144,
+   "w": 120,
+   "h": 22,
+   "colour": "#cfe0f5"
+  },
+  {
+   "type": "label",
+   "text": "Pump failure",
+   "x": 1305,
+   "y": 186,
+   "w": 130,
+   "h": 22,
+   "colour": "#cfe0f5"
+  },
+  {
+   "type": "boolean",
+   "point": "BV-120",
+   "x": 1440,
+   "y": 191,
+   "w": 30,
+   "h": 14,
+   "alarm": true,
+   "title": "Pump failure"
+  }
+ ],
+ "preview_values": {
+  "864001|2|102": 65
+ }
+}

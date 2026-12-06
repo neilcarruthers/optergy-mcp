@@ -268,12 +268,13 @@ def test_display_roundtrip():
         {"type": "group", "text": "Temps", "x": 280, "y": 90, "w": 200, "h": 120},
     ]}
     xml, notes = display.build(spec)
-    assert xml.startswith('<?xml version="1.0" standalone="yes"?>\n<page><doc>')
+    assert xml.startswith("<page><doc><title>boiler</title><appVersion>3.0.4</appVersion>")
     assert "Boiler &amp; Pumps" in xml
     back = display.read(xml)
     assert back["points"] == ["AI-1", "AV-90"]
     assert back["counts"] == {"XMLLabel": 1, "XMLImage": 1, "XMLText": 2, "XMLButton": 1, "XMLGroupBox": 1}
-    assert any("TBC" in n for n in notes) and any("override" in n for n in notes) and any("BI-1" in n for n in notes)
+    assert any("TBC" in n for n in notes) and any("BI-1" in n for n in notes)
+    assert '<point type="XMLText"><display>' in xml and "</specific><permissions>" in xml  # 3.0.4 element order
 
 
 def test_display_rejects_bad_name_and_point():
@@ -304,6 +305,70 @@ def test_equipment_page():
     assert "TEMPLATE/flame_firing.gif" in xml
     sp = [w for w in r["widgets"] if w.get("binding", {}).get("point") == "AV-90"][0]
     assert {"level": "4", "read": "false", "write": "true"} in sp["permissions"]
+    lamp = [w for w in r["widgets"] if w.get("binding", {}).get("point") == "BI-1"][0]
+    assert lamp["type"] == "XMLBoolean"
+
+
+def test_checkbox_priority_and_html():
+    xml, _ = display.build({"name": "c", "device": 864001, "widgets": [
+        {"type": "checkbox", "point": "BV-24", "text": "Enabled", "x": 1, "y": 2, "write": 6},
+        {"type": "html", "url": "/images/demo/anim_c.svg", "x": 0, "y": 0, "w": 1600, "h": 900}]})
+    r = display.read(xml)
+    assert r["widgets"][0]["commandPriority"] == "8" and r["widgets"][1]["url"] == "/images/demo/anim_c.svg"
+    with pytest.raises(display.DisplayError, match="8..16"):
+        display.build({"name": "c", "widgets": [{"type": "checkbox", "point": "BV-1", "x": 0, "y": 0, "priority": 3}]})
+
+
+def _plant_layout():
+    return {"name": "plant", "canvas": [800, 450], "device": 8641, "folder": "demo",
+            "sprites": [
+                {"item": "boiler_condensing", "x": 40, "y": 60, "size": 300, "label": "B-1",
+                 "anim": {"burner": {"point": "BV-114"}, "led": {"point": [5, 114]}}},
+                {"item": "pump_base", "x": 400, "y": 120, "size": 260,
+                 "anim": {"wheel": {"point": "BO-9", "any_of": ["BO-10"]}}}],
+            "pipes": [{"points": [[190, 330], [190, 400], [480, 400]], "flow": {"point": "BO-9"}}],
+            "panels": [{"x": 560, "y": 20, "w": 220, "h": 120, "title": "Plant"}],
+            "values": [{"point": [0, 1], "x": 580, "y": 60, "title": "HWS"},
+                       {"point": "AV-101", "x": 580, "y": 96, "w": 100, "write": 6, "title": "Reset SP"}],
+            "widgets": [{"type": "boolean", "point": "BV-116", "x": 700, "y": 66, "w": 18, "h": 12, "alarm": True,
+                         "unmapped": True, "title": "B-1 lockout"}],
+            "links": [{"to": "demo/home", "x": 20, "y": 10, "w": 120, "h": 30, "title": "Home"}],
+            "comms": [{"x": 600, "y": 420}]}
+
+
+def test_optanim_composer(tmp_path):
+    from optergy_mcp.optanim import composer
+    rep = composer.compose(_plant_layout(), tmp_path)
+    t = rep["table"]
+    kinds = {a["k"] for a in t.values()}
+    assert kinds == {"glow", "led", "spin", "flow"}
+    glow = next(a for a in t.values() if a["k"] == "glow")
+    assert glow["p"]["pct"] is False                     # binary object drives the glow on/off
+    spin = next(a for a in t.values() if a["k"] == "spin")
+    assert spin["alt"] == ["8641|4|10"]                  # any-of binding
+    xml = (tmp_path / "plant.xml").read_text()
+    r = display.read(xml)
+    assert r["counts"]["XMLHtml"] == 3 and r["counts"]["XMLBoolean"] == 1
+    assert f"demo\\{rep['background']}" in xml and rep["background"].endswith(".jpg")
+    assert "<overrideSpinner>true</overrideSpinner>" in xml and "(mirror - unmapped)" in xml
+    svg = (tmp_path / rep["overlay"]).read_text()
+    assert "XMLRequestListener" in svg and "visibilitychange" in svg and "prefers-reduced-motion" in svg
+    assert any("125 px" in w for w in rep["warnings"])   # writable box too narrow
+    with pytest.raises(composer.LayoutError):
+        composer.compose({**_plant_layout(), "sprites": [{"item": "nope", "x": 0, "y": 0, "size": 10}]}, tmp_path)
+    with pytest.raises(composer.LayoutError, match="bad point"):
+        composer.compose({**_plant_layout(), "pipes": [{"points": [[0, 0], [1, 1]], "flow": {"point": "XX-1"}}]}, tmp_path)
+
+
+def test_optanim_versioned_names(tmp_path):
+    from optergy_mcp.optanim import composer
+    a = composer.compose(_plant_layout(), tmp_path / "a")
+    b = composer.compose(_plant_layout(), tmp_path / "b")
+    assert a["background"] == b["background"] and a["overlay"] == b["overlay"]   # same input, same names
+    lay = _plant_layout()
+    lay["sprites"][1]["x"] = 410
+    c = composer.compose(lay, tmp_path / "c")
+    assert c["background"] != a["background"] and c["overlay"] != a["overlay"]   # changed -> new names
 
 
 def test_builtin_assets_are_animated():
@@ -318,3 +383,35 @@ def test_preview_flags_clipped_text(tmp_path):
         {"type": "label", "text": "A very long label that will not fit", "x": 10, "y": 10, "w": 60, "h": 20}]})
     res = graphics.preview_png(xml, tmp_path / "p.png", [ROOT / "assets" / "builtin"])
     assert (tmp_path / "p.png").exists() and res["warnings"]
+
+
+def test_pipe_router_orthogonal_and_straight_into_nozzles():
+    from optergy_mcp.optanim.composer import _orthogonal
+    path = _orthogonal([[0, 0], [100, 200]], start=("v", 1), end=("h", 1))
+    assert path[0] == [0, 0] and path[1] == [0, 28]          # leaves straight down
+    assert path[-2] == [128, 200] and path[-1] == [100, 200]  # enters from the right, along its axis
+    for a, b in zip(path, path[1:]):
+        assert a[0] == b[0] or a[1] == b[1]                   # every run horizontal or vertical
+
+
+def test_nozzle_tip_found_on_sprite():
+    from optergy_mcp.optanim import composer
+    png, anchors = composer.load_item("air_separator")
+    a, b = composer.px(anchors["in"], 0, 0, 512)
+    far = max((a, b), key=lambda q: (q[0] - 256) ** 2 + (q[1] - 256) ** 2)
+    near = b if far is a else a
+    tip = composer._tip(png, far, near, 0, 0, 512)
+    from PIL import Image
+    alpha = Image.open(png).convert("RGBA").getchannel("A")
+    assert alpha.getpixel((int(tip[0]), int(tip[1]))) > 160   # lands on the drawn nozzle
+
+
+def test_pipes_snap_to_anchor_names(tmp_path):
+    from optergy_mcp.optanim import composer
+    lay = _plant_layout()
+    lay["sprites"][0]["id"], lay["sprites"][1]["id"] = "B1", "P1"
+    lay["pipes"] = [{"points": ["B1.supply", "P1.in"], "flow": {"point": "BO-9"}}]
+    rep = composer.compose(lay, tmp_path)
+    assert rep["animations"] == 4
+    with pytest.raises(composer.LayoutError, match="known: "):
+        composer.compose({**lay, "pipes": [{"points": ["B1.nope", "P1.in"]}]}, tmp_path)

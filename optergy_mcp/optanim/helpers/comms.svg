@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><foreignObject x="0" y="0" width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:absolute;left:0;top:0;right:0;bottom:0;margin:0;overflow:hidden;font:600 12px Arial,Helvetica,sans-serif;color:#cfe0f5;display:flex;align-items:center;gap:6px;white-space:nowrap"><span id="d" style="display:inline-block;width:18px;height:12px;border-radius:3px;background:#475569;border:1px solid #0008"></span><span id="t">P864 comms ...</span></div></foreignObject><script><![CDATA[
+/* Controller comms watchdog: comms.svg?d=<device>[&o=<objType>&i=<instance>&n=<label>]
+   Reads a DDC heartbeat point (default AV-12, toggling 0/1 about every 30 s). OK while the value changed in the
+   last 120 s; "lost" after 120 s without a change or without replies. Read-only. */
+function q(k,d){return (location.search.match(new RegExp('[?&]'+k+'=([^&]+)'))||[])[1]||d;}
+var dv=q('d',''),ob=q('o','2'),oi=q('i','12'),nm=decodeURIComponent(q('n','P864')),last=null,t0=Date.now(),chg=t0;
+function rd(){var x=new XMLHttpRequest();x.open('POST','/compiler/XMLRequestListener.html');x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');x.timeout=8000;
+x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.response==='success'&&j.point){var v=String(j.point.value);if(last!==null&&v!==last)chg=Date.now();last=v;}}catch(e){}};
+x.send('doipar='+dv+'|'+ob+'|'+oi+'|85|-1&o=false&useText=false&isWeatherAI=false');}
+function show(){var n=Date.now(),d=document.getElementById('d'),t=document.getElementById('t'),c,s;
+if(chg>t0&&n-chg<120000){c='#22c55e';s=nm+' comms OK'}else if(n-t0<120000){c='#475569';s=nm+' comms ...'}else{c='#ef4444';s=nm+' comms lost'}
+d.style.background=c;t.textContent=s;}
+rd();setInterval(rd,5000);setInterval(show,2000);show();
+]]></script></svg>

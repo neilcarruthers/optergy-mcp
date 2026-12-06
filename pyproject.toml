@@ -1,6 +1,6 @@
 [project]
 name = "optergy-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server that lets Claude work with Optergy Proton/Enterprise/Axon head-ends and P864/P442 controllers: points, trends, confirmed overrides, schedules, DDC programs and live-display graphics."
 readme = "README.md"
 license = "MIT"
