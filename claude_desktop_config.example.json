@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "optergy": {
+      "command": "C:\\optergy-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "optergy_mcp.server"],
+      "cwd": "C:\\optergy-mcp",
+      "env": {
+        "OPTERGY_MCP_CONFIG": "C:\\optergy-mcp\\config.yaml",
+        "OPTERGY_BENCH_API_READ": "set-me",
+        "OPTERGY_BENCH_P864_USER": "set-me",
+        "OPTERGY_BENCH_P864_PASS": "set-me"
+      }
+    }
+  }
+}

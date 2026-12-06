@@ -1,0 +1,27 @@
+[project]
+name = "optergy-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude work with Optergy Proton/Enterprise/Axon head-ends and P864/P442 controllers: points, trends, confirmed overrides, schedules, DDC programs and live-display graphics."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+[project.scripts]
+optergy-mcp = "optergy_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/neilcarruthers/optergy-mcp"
+Issues = "https://github.com/neilcarruthers/optergy-mcp/issues"
+# Runtime dependencies are pinned in requirements.txt:  pip install -r requirements.txt
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

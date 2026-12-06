@@ -1,0 +1,23 @@
+{
+ "_source": "decode notes 'FCU_A001 .ddc, page setup (verbatim decode)'. block = [typeId, label, seq, inputs, outputs, [x,y]]; operand = [kind, negate, value]",
+ "blocks": [
+  [103,"Zone Temperature Input",0,[],[[1,false,[-1,0,2,-1]]],[414,594]],
+  [102,"Zone Temperature",0,[[1,false,[-1,2,1,-1]]],[],[1152,576]],
+  [103,"Zone Temperature Setpoint",0,[],[[1,false,[-1,2,90,-1]]],[414,1080]],
+  [102,"Temperature Out Of Range",0,[[1,false,[-1,5,5,-1]]],[],[2448,1206]],
+  [103,"Fan Start/Stop",0,[],[[1,false,[-1,4,1,-1]]],[414,1494]],
+  [103,"Temperature Alarm High Offset",0,[],[[1,false,[-1,2,8,-1]]],[414,972]],
+  [103,"Temperature Alarm Low Offset",0,[],[[1,false,[-1,2,9,-1]]],[414,1260]],
+  [103,"Temperature Alarm Delay (Default Value - 600 sec)",0,[],[[1,false,[-1,2,6,-1]]],[1512,936]],
+  [103,"Temperature Alarm Initial Delay (Default Value - 1800 sec)",0,[],[[1,false,[-1,2,7,-1]]],[1350,1422]],
+  [29,"",10,[[1,false,[-1,0,2,-1]]],[[1,false,[-1,2,1,-1]]],[756,576]],
+  [1,"",20,[[1,false,[-1,2,90,-1]],[1,false,[-1,2,8,-1]]],[[2,false,1]],[774,972]],
+  [4,"",30,[[1,false,[-1,2,90,-1]],[1,false,[-1,2,9,-1]]],[[2,false,2]],[774,1242]],
+  [10,"",40,[[3,false,0.1],[1,false,[-1,2,1,-1]],[2,false,1],[3,false,0]],[[2,false,1]],[1098,918]],
+  [10,"",50,[[3,false,0.1],[2,false,2],[1,false,[-1,2,1,-1]],[3,false,0]],[[2,false,2]],[1098,1242]],
+  [6,"",60,[[2,false,1],[2,false,2]],[[2,false,3]],[1440,1098]],
+  [13,"",70,[[1,false,[-1,2,6,-1]],[2,false,3]],[[2,false,3],[0,false,null]],[1782,1080]],
+  [13,"",80,[[1,false,[-1,2,7,-1]],[1,false,[-1,4,1,-1]]],[[2,false,4],[0,false,null]],[1638,1494]],
+  [5,"",90,[[2,false,3],[2,false,4]],[[1,false,[-1,5,5,-1]]],[2142,1206]]
+ ]
+}

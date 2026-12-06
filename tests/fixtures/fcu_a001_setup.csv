@@ -1,0 +1,42 @@
+Seq,Block,Label,Pin → Parameter,Negate,Notes
+—,Input,Zone Temperature Calibration Factor,Output → AI-26002,,
+—,Input,Supply Air Temperature Calibration Factor,Output → AI-26003,,
+—,Input,Zone Temperature Input,Output → AI-2,,
+—,Input,Zone Temperature Setpoint,Output → AV-90,,
+—,Input,Fan Start/Stop,Output → BO-1,,
+—,Input,Temperature Alarm High Offset,Output → AV-8,,
+—,Input,Temperature Alarm Low Offset,Output → AV-9,,
+—,Input,Temperature Alarm Delay (Default Value - 600 sec),Output → AV-6,,
+—,Input,Temperature Alarm Initial Delay (Default Value - 1800 sec),Output → AV-7,,
+10,Transfer,Transfer,In → AI-2,,
+,,,Out → AV-1,,
+—,Output,Zone Temperature,In → AV-1,,
+20,Addition,,In1 → AV-90,,SP
+,,,In2 → AV-8,,high offset
+,,,Out → AV-150,,scratch
+30,Subtraction,,+ → AV-90,,
+,,,- → AV-9,,
+,,,Out → AV-151,,
+40,Comparator,,TDB → 0.1,,
+,,,+ → AV-1,,
+,,,- → AV-150,,
+,,,RDB → 0,,
+,,,Out → BV-150,,zone > SP + high
+50,Comparator,,TDB → 0.1,,
+,,,+ → AV-151,,
+,,,- → AV-1,,
+,,,RDB → 0,,
+,,,Out → BV-152,,zone < SP - low
+60,Or,Or,In1 → BV-150,,
+,,,In2 → BV-152,,
+,,,Out → BV-151,,
+70,Delay on Make,,Delay (sec) → AV-6,,600 s
+,,,Input → BV-151,,
+,,,Out → BV-154,,
+80,Delay on Make,,Delay (sec) → AV-7,,1800 s initial delay
+,,,Input → BO-1,,
+,,,Out → BV-153,,
+90,And,And,In1 → BV-154,,
+,,,In2 → BV-153,,
+,,,Out → BV-5,,
+—,Output,Temperature Out Of Range,In → BV-5,,

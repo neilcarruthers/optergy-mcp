@@ -1,0 +1,21 @@
+{
+ "_source": "decode notes 'setup.json (FCU_A001) - decoded logic (from the raw JSON)' table, transcribed; port names/order from D.4",
+ "logic": [
+  {"seq": 10, "type": "TransferData", "inputs": [["Input", "AI-2"]], "outputs": [["Output", "AV-1"]]},
+  {"seq": 20, "type": "Addition", "inputs": [["Input 1", "AV-90"], ["Input 2", "AV-8"]], "outputs": [["Output", "AV-150"]]},
+  {"seq": 30, "type": "Subtraction", "inputs": [["Input 1", "AV-90"], ["Input 2", "AV-9"]], "outputs": [["Output", "AV-151"]]},
+  {"seq": 40, "type": "Comparator", "inputs": [["Trigger DB", "0.1"], ["Plus Input", "AV-1"], ["Minus Input", "AV-150"], ["Reset DB", "0"]], "outputs": [["Output", "BV-150"]]},
+  {"seq": 50, "type": "Comparator", "inputs": [["Trigger DB", "0.1"], ["Plus Input", "AV-151"], ["Minus Input", "AV-1"], ["Reset DB", "0"]], "outputs": [["Output", "BV-152"]]},
+  {"seq": 60, "type": "OrGate", "inputs": [["Input 1", "BV-150"], ["Input 2", "BV-152"]], "outputs": [["Output", "BV-151"]]},
+  {"seq": 70, "type": "DelayOnMake", "inputs": [["Delay (sec)", "AV-6"], ["Input", "BV-151"], ["Count", ""]], "outputs": [["Output", "BV-154"]]},
+  {"seq": 80, "type": "DelayOnMake", "inputs": [["Delay (sec)", "AV-7"], ["Input", "BO-1"], ["Count", ""]], "outputs": [["Output", "BV-153"]]},
+  {"seq": 90, "type": "AndGate", "inputs": [["Input 1", "BV-154"], ["Input 2", "BV-153"]], "outputs": [["Output", "BV-5"]]}
+ ],
+ "tags": [
+  ["Input", "Zone Temperature Calibration Factor", "AI-26002"],
+  ["Input", "Supply Air Temperature Calibration Factor", "AI-26003"],
+  ["Input", "Zone Temperature Input", "AI-2"],
+  ["Output", "Zone Temperature", "AV-1"],
+  ["Output", "Temperature Out Of Range", "BV-5"]
+ ]
+}

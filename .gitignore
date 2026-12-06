@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+config.yaml
+data/
+.env
+*.log
+# local graphics kits and captured site displays stay local
+assets/local/

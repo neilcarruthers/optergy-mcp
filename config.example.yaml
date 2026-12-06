@@ -1,0 +1,59 @@
+# optergy-mcp configuration. Copy to config.yaml (git-ignored) and edit.
+# Secrets never go in this file: it names environment variables, and the server reads them.
+
+data_dir: data          # SQLite store and generated files (data/out)
+
+safety:
+  min_priority: 8       # writes use priority 8..16 only; 8 is where Optergy puts operator overrides
+  confirm_ttl_s: 120    # a prepared write must be confirmed within this many seconds
+  allow_unconfirmed_priority: false   # leave false: P442 AO/BO override priority is undocumented
+  p864_rest_release: false            # P864 API documents no relinquish; set true only after proving it on a bench unit
+
+# Extra graphics folders (e.g. a purchased 3D equipment kit). Indexed, never committed.
+# A 'snippets' sub-folder holds <point> elements captured from Display Tool saves (see README).
+asset_dirs: []
+#  - C:/Graphics/3D-HVAC-Kit
+
+sites:
+  bench:                           # CHANGE ME - short site key
+    name: Bench / demo site
+    tz: America/Winnipeg
+    devices:
+      proton:
+        kind: proton               # proton | enterprise | axon | p864 | p442
+        base_url: https://proton.example.com     # CHANGE ME
+        verify_tls: true           # false for a self-signed cert on the LAN, or a path to a CA bundle
+        api:                       # Optergy API add-on (System Configuration > Optergy API)
+          read_password_env: OPTERGY_BENCH_API_READ
+          write_password_env: OPTERGY_BENCH_API_WRITE
+        # When the hostname sits behind Cloudflare Access, give a service token:
+        # cf_access:
+        #   client_id_env: CF_ACCESS_CLIENT_ID
+        #   client_secret_env: CF_ACCESS_CLIENT_SECRET
+        # bacnet:                  # site LAN / VPN only - BACnet (UDP 47808) does not cross an HTTP tunnel
+        #   address: 192.168.1.10
+        #   instance: 1001
+        trend_hours: 24            # how far back the poller pulls trendlog data on first run
+
+      p864:
+        kind: p864
+        base_url: https://192.168.1.1
+        verify_tls: false          # P864 web server uses a self-signed certificate
+        username_env: OPTERGY_BENCH_P864_USER
+        password_env: OPTERGY_BENCH_P864_PASS
+        # bacnet: {address: 192.168.1.1, instance: 8641}   # enables releases and schedules
+
+      # p442:
+      #   kind: p442
+      #   base_url: https://192.168.1.42
+      #   verify_tls: false
+      #   username_env: OPTERGY_BENCH_P442_USER
+      #   password_env: OPTERGY_BENCH_P442_PASS
+      #   values: [AV-1, BV-1]     # AV/BV the poller reads (the P442 API reads them one at a time)
+
+    # Points that may be written. Empty = read-only site. Analog points need min/max.
+    # Start with dedicated test points; never raw outputs on an occupied building.
+    write_allowlist: []
+    #  - {point: p864:AV-90, min: 40, max: 80}
+    #  - p864:BV-10
+    #  - p864:SCH-1

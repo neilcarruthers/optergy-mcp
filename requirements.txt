@@ -1,0 +1,9 @@
+# Versions this project was built and tested against (Dec 2026).
+# mcp 2.x is a different API from 1.x (FastMCP became MCPServer); do not unpin casually.
+mcp==2.3.0
+httpx==0.29.0
+PyYAML==6.0.3
+bacpypes3==0.1.1
+msgpack==1.2.4
+pillow==13.0.0.post1
+pytest==9.1.1
