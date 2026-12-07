@@ -1,0 +1,102 @@
+{
+ "project": {
+  "name": "g36t_pulse",
+  "title": "G36 live probe - T&R one-scan pulse timer",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "active",
+     "point": "BV-1867"
+    },
+    {
+     "type": "Input",
+     "name": "T (period) s",
+     "point": "AV-1884"
+    },
+    {
+     "type": "Input",
+     "name": "reset counter",
+     "point": "BV-1868"
+    },
+    {
+     "type": "AndGate",
+     "seq": 10,
+     "name": "timer run gate",
+     "inputs": {
+      "Input 1": "!BV-1869",
+      "Input 2": "BV-1867"
+     },
+     "outputs": {
+      "Output": "BV-1870"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 20,
+     "name": "timer -> pulse",
+     "inputs": {
+      "Delay (sec)": "AV-1884",
+      "Input": "BV-1870"
+     },
+     "outputs": {
+      "Output": "BV-1869"
+     },
+     "note": ""
+    },
+    {
+     "type": "Multiplication",
+     "seq": 30,
+     "name": "pulse as number",
+     "inputs": {
+      "Input": "BV-1869",
+      "Multiplier": "1"
+     },
+     "outputs": {
+      "Output": "AV-1885"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "pulse counter",
+     "point": "AV-1886"
+    },
+    {
+     "type": "Addition",
+     "seq": 40,
+     "name": "cnt + pulse",
+     "inputs": {
+      "Input 1": "AV-1886",
+      "Input 2": "AV-1885"
+     },
+     "outputs": {
+      "Output": "AV-1887"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 50,
+     "name": "reset or count",
+     "inputs": {
+      "Control": "BV-1868",
+      "ON": "0",
+      "OFF": "AV-1887"
+     },
+     "outputs": {
+      "Output": "AV-1886"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

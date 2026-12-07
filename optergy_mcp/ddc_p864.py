@@ -2,11 +2,10 @@
 """
 build_p864_project.py - Optergy P864 / legacy Programming Tool project generator.
 
-STATUS: UNTESTED-ON-HARDWARE. The file format is reconstructed from the decoded Optergy
-Application Support packages (reverse-engineered from Optergy's published Application Support packages). It has only been
-round-tripped against the documented FCU_A001 sample, never imported into a real
-Programming Tool. Import into a bench Proton via Programming Tool > Import, Validate,
-and do NOT Publish / Send to Controller without the owner's OK.
+STATUS: imported, validated and published on a live Proton 3.0.4 (2026-10-24); generated AHU projects
+validated with 0 errors in the Proton 3.0.4 Programming Tool (2026-10). Not yet run on a P864. The file format
+is reconstructed from Optergy's published Application Support packages. Import with Programming Tool > Import
+Project, Validate, and do NOT Publish / Send to Controller without the owner's OK.
 
 Turns a program spec (JSON, or the spec-template block table as CSV) into an importable
 Programming Tool project .zip (project.json + one <page>.json per workspace).
@@ -1035,7 +1034,7 @@ def main(argv=None):
                 print("WARNING: no --project-template: IO config written with input type code 0 on every input "
                       "(undocumented codes). Import may change 864 Configuration - check it before any Send.")
             build_zip(spec, a.out, tpl, a.allow_unverified, a.seed, wire=not a.no_wires)
-            print(f"wrote {a.out}  [UNTESTED-ON-HARDWARE: Import + Validate in the Programming Tool; do not Publish/Send "
+            print(f"wrote {a.out}  [imported and published on a Proton 3.0.4, P864 untested: Import + Validate first; do not Publish/Send "
                   f"without the owner's OK]")
         return 0
     except SpecError as e:

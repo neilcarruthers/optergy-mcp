@@ -1,0 +1,56 @@
+{
+ "project": {
+  "name": "g36t_restr",
+  "title": "G36 live probe - Restrictor",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "analog input",
+     "point": "AV-1818"
+    },
+    {
+     "type": "Input",
+     "name": "reset input (TRUE = run)",
+     "point": "BV-1823"
+    },
+    {
+     "type": "Input",
+     "name": "max up count",
+     "point": "AV-1819"
+    },
+    {
+     "type": "Input",
+     "name": "max down count",
+     "point": "AV-1820"
+    },
+    {
+     "type": "Output",
+     "name": "restrictor output",
+     "point": "AV-1821"
+    },
+    {
+     "type": "RestrictorBlock",
+     "seq": 10,
+     "name": "restrictor",
+     "inputs": {
+      "Analog Data Input": "AV-1818",
+      "Binary Reset Input": "BV-1823",
+      "Maximum Up Count": "AV-1819",
+      "Maximum Down Count": "AV-1820"
+     },
+     "outputs": {
+      "Output": "AV-1821"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

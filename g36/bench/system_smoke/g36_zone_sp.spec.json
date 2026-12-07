@@ -1,0 +1,887 @@
+{
+ "project": {
+  "name": "g36_zone_sp",
+  "title": "G36 5.3.2-5.3.3 zone setpoints, adjustments and local override",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "Zone group mode (1 Occ,2 WarmUp,3 CoolDown,4 Setback,5 Setup,6 Unocc)",
+     "point": "AV-1621"
+    },
+    {
+     "type": "Input",
+     "name": "Zone group demand-limit level (0 none, 1, 2, 3)",
+     "point": "AV-1622"
+    },
+    {
+     "type": "Input",
+     "name": "Local cooling setpoint adjustment offset",
+     "point": "AV-1623"
+    },
+    {
+     "type": "Input",
+     "name": "Local heating setpoint adjustment offset",
+     "point": "AV-1624"
+    },
+    {
+     "type": "Input",
+     "name": "Local single-knob setpoint adjustment offset",
+     "point": "AV-1625"
+    },
+    {
+     "type": "Input",
+     "name": "Window switch open (1 = open)",
+     "point": "BV-1611"
+    },
+    {
+     "type": "Input",
+     "name": "Occupancy sensor populated (1 = people present)",
+     "point": "BV-1612"
+    },
+    {
+     "type": "Input",
+     "name": "Thermostat override button pressed",
+     "point": "BV-1613"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied heating setpoint (Default Value - 21)",
+     "point": "AV-1626"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied cooling setpoint (Default Value - 24)",
+     "point": "AV-1627"
+    },
+    {
+     "type": "Input",
+     "name": "Unoccupied heating setpoint (Default Value - 16)",
+     "point": "AV-1628"
+    },
+    {
+     "type": "Input",
+     "name": "Unoccupied cooling setpoint (Default Value - 32)",
+     "point": "AV-1629"
+    },
+    {
+     "type": "Input",
+     "name": "Minimum heating/cooling setpoint separation (5.3.2.4.a) (Default Value - 0.5)",
+     "point": "AV-1630"
+    },
+    {
+     "type": "Input",
+     "name": "Zone has local setpoint adjustment (1 = yes, limits apply) (Default Value - 1)",
+     "point": "BV-1614"
+    },
+    {
+     "type": "Input",
+     "name": "Thermostat has a single setpoint adjustment (1 = yes) (Default Value - 0)",
+     "point": "BV-1615"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied cooling setpoint limit low (5.3.2.5.b.1) (Default Value - 22)",
+     "point": "AV-1631"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied cooling setpoint limit high (5.3.2.5.b.1) (Default Value - 27)",
+     "point": "AV-1632"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied heating setpoint limit low (5.3.2.5.b.2) (Default Value - 18)",
+     "point": "AV-1633"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied heating setpoint limit high (5.3.2.5.b.2) (Default Value - 22)",
+     "point": "AV-1634"
+    },
+    {
+     "type": "Input",
+     "name": "Zone exempt from demand-limit adjustment (1 = exempt) (Default Value - 0)",
+     "point": "BV-1616"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L1 cooling setpoint increase (Default Value - 0.5)",
+     "point": "AV-1635"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L2 cooling setpoint increase (Default Value - 1)",
+     "point": "AV-1636"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L3 cooling setpoint increase (Default Value - 2)",
+     "point": "AV-1637"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L1 heating setpoint decrease (Default Value - 0.5)",
+     "point": "AV-1638"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L2 heating setpoint decrease (Default Value - 1)",
+     "point": "AV-1639"
+    },
+    {
+     "type": "Input",
+     "name": "Demand limit L3 heating setpoint decrease (Default Value - 2)",
+     "point": "AV-1640"
+    },
+    {
+     "type": "Input",
+     "name": "Window open heating setpoint (Default Value - 4)",
+     "point": "AV-1641"
+    },
+    {
+     "type": "Input",
+     "name": "Window open cooling setpoint (Default Value - 49)",
+     "point": "AV-1642"
+    },
+    {
+     "type": "Input",
+     "name": "Zone has occupancy sensor (1 = yes) (Default Value - 0)",
+     "point": "BV-1617"
+    },
+    {
+     "type": "Input",
+     "name": "Occupancy sensor unpopulated time before setback (Default Value - 300)",
+     "point": "AV-1643"
+    },
+    {
+     "type": "Input",
+     "name": "Occupancy sensor populated time before restore (Default Value - 60)",
+     "point": "AV-1644"
+    },
+    {
+     "type": "Input",
+     "name": "Occupancy sensor setback/setup offset (Default Value - 0.5)",
+     "point": "AV-1645"
+    },
+    {
+     "type": "Input",
+     "name": "Local override duration (Default Value - 60)",
+     "point": "AV-1646"
+    }
+   ]
+  },
+  {
+   "name": "base",
+   "title": "Base",
+   "blocks": [
+    {
+     "type": "Within",
+     "seq": 10,
+     "name": "occupied setpoints active (Occ/WarmUp/CoolDown) 5.3.2.3.a",
+     "inputs": {
+      "High Limit": "3",
+      "Input": "AV-1621",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "BV-1618"
+     },
+     "note": ""
+    },
+    {
+     "type": "Within",
+     "seq": 20,
+     "name": "Occupied Mode",
+     "inputs": {
+      "High Limit": "1",
+      "Input": "AV-1621",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "BV-1619"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 30,
+     "name": "unocc htg <= occ htg (5.3.2.4.b)",
+     "inputs": {
+      "High Limit": "AV-1626",
+      "Input": "AV-1628",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1647"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 40,
+     "name": "unocc clg >= occ clg (5.3.2.4.c)",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1629",
+      "Low Limit": "AV-1627"
+     },
+     "outputs": {
+      "Output": "AV-1648"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "adjust",
+   "title": "Adjust",
+   "blocks": [
+    {
+     "type": "Switch",
+     "seq": 50,
+     "name": "heating adj source (5.3.2.5.c)",
+     "inputs": {
+      "Control": "BV-1615",
+      "ON": "AV-1625",
+      "OFF": "AV-1624"
+     },
+     "outputs": {
+      "Output": "AV-1649"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 60,
+     "name": "cooling adj source (5.3.2.5.c)",
+     "inputs": {
+      "Control": "BV-1615",
+      "ON": "AV-1625",
+      "OFF": "AV-1623"
+     },
+     "outputs": {
+      "Output": "AV-1650"
+     },
+     "note": ""
+    },
+    {
+     "type": "Comparator",
+     "seq": 70,
+     "name": "demand limit level > 0",
+     "inputs": {
+      "Trigger DB": "0",
+      "Plus Input": "AV-1622",
+      "Minus Input": "0.5",
+      "Reset DB": "0"
+     },
+     "outputs": {
+      "Output": "BV-1620"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 80,
+     "name": "demand limit in effect for this zone",
+     "inputs": {
+      "Input 1": "BV-1620",
+      "Input 2": "!BV-1616"
+     },
+     "outputs": {
+      "Output": "BV-1621"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 90,
+     "name": "freeze heating adj during demand limit (5.3.2.5.e)",
+     "inputs": {
+      "Control": "BV-1621",
+      "ON": "AV-1651",
+      "OFF": "AV-1649"
+     },
+     "outputs": {
+      "Output": "AV-1651"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 100,
+     "name": "freeze cooling adj during demand limit (5.3.2.5.e)",
+     "inputs": {
+      "Control": "BV-1621",
+      "ON": "AV-1652",
+      "OFF": "AV-1650"
+     },
+     "outputs": {
+      "Output": "AV-1652"
+     },
+     "note": ""
+    },
+    {
+     "type": "Addition",
+     "seq": 110,
+     "name": "occ htg + adj",
+     "inputs": {
+      "Input 1": "AV-1626",
+      "Input 2": "AV-1651"
+     },
+     "outputs": {
+      "Output": "AV-1653"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 120,
+     "name": "limit occupied heating (5.3.2.5.b.2)",
+     "inputs": {
+      "High Limit": "AV-1634",
+      "Input": "AV-1653",
+      "Low Limit": "AV-1633"
+     },
+     "outputs": {
+      "Output": "AV-1654"
+     },
+     "note": ""
+    },
+    {
+     "type": "Addition",
+     "seq": 130,
+     "name": "occ clg + adj",
+     "inputs": {
+      "Input 1": "AV-1627",
+      "Input 2": "AV-1652"
+     },
+     "outputs": {
+      "Output": "AV-1655"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 140,
+     "name": "limit occupied cooling (5.3.2.5.b.1)",
+     "inputs": {
+      "High Limit": "AV-1632",
+      "Input": "AV-1655",
+      "Low Limit": "AV-1631"
+     },
+     "outputs": {
+      "Output": "AV-1656"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Occupied heating setpoint incl. local adjustment",
+     "point": "AV-1657"
+    },
+    {
+     "type": "Output",
+     "name": "Occupied cooling setpoint incl. local adjustment",
+     "point": "AV-1658"
+    },
+    {
+     "type": "Switch",
+     "seq": 150,
+     "name": "occupied heating active",
+     "inputs": {
+      "Control": "BV-1614",
+      "ON": "AV-1654",
+      "OFF": "AV-1626"
+     },
+     "outputs": {
+      "Output": "AV-1657"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 160,
+     "name": "occupied cooling active",
+     "inputs": {
+      "Control": "BV-1614",
+      "ON": "AV-1656",
+      "OFF": "AV-1627"
+     },
+     "outputs": {
+      "Output": "AV-1658"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 170,
+     "name": "scheduled heating by mode (5.3.2.3)",
+     "inputs": {
+      "Control": "BV-1618",
+      "ON": "AV-1657",
+      "OFF": "AV-1647"
+     },
+     "outputs": {
+      "Output": "AV-1659"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 180,
+     "name": "scheduled cooling by mode (5.3.2.3)",
+     "inputs": {
+      "Control": "BV-1618",
+      "ON": "AV-1658",
+      "OFF": "AV-1648"
+     },
+     "outputs": {
+      "Output": "AV-1660"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "demand_limit",
+   "title": "Demand Limit",
+   "blocks": [
+    {
+     "type": "Comparator",
+     "seq": 190,
+     "name": "",
+     "inputs": {
+      "Trigger DB": "0",
+      "Plus Input": "AV-1622",
+      "Minus Input": "2.5",
+      "Reset DB": "0"
+     },
+     "outputs": {
+      "Output": "BV-1622"
+     },
+     "note": ""
+    },
+    {
+     "type": "Comparator",
+     "seq": 200,
+     "name": "",
+     "inputs": {
+      "Trigger DB": "0",
+      "Plus Input": "AV-1622",
+      "Minus Input": "1.5",
+      "Reset DB": "0"
+     },
+     "outputs": {
+      "Output": "BV-1623"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 210,
+     "name": "",
+     "inputs": {
+      "Control": "BV-1623",
+      "ON": "AV-1636",
+      "OFF": "AV-1635"
+     },
+     "outputs": {
+      "Output": "AV-1661"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 220,
+     "name": "cooling increase for level (5.3.2.6, not cumulative)",
+     "inputs": {
+      "Control": "BV-1622",
+      "ON": "AV-1637",
+      "OFF": "AV-1661"
+     },
+     "outputs": {
+      "Output": "AV-1662"
+     },
+     "note": ""
+    },
+    {
+     "type": "Comparator",
+     "seq": 230,
+     "name": "",
+     "inputs": {
+      "Trigger DB": "0",
+      "Plus Input": "AV-1622",
+      "Minus Input": "2.5",
+      "Reset DB": "0"
+     },
+     "outputs": {
+      "Output": "BV-1624"
+     },
+     "note": ""
+    },
+    {
+     "type": "Comparator",
+     "seq": 240,
+     "name": "",
+     "inputs": {
+      "Trigger DB": "0",
+      "Plus Input": "AV-1622",
+      "Minus Input": "1.5",
+      "Reset DB": "0"
+     },
+     "outputs": {
+      "Output": "BV-1625"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 250,
+     "name": "",
+     "inputs": {
+      "Control": "BV-1625",
+      "ON": "AV-1639",
+      "OFF": "AV-1638"
+     },
+     "outputs": {
+      "Output": "AV-1663"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 260,
+     "name": "heating decrease for level (5.3.2.7, not cumulative)",
+     "inputs": {
+      "Control": "BV-1624",
+      "ON": "AV-1640",
+      "OFF": "AV-1663"
+     },
+     "outputs": {
+      "Output": "AV-1664"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 270,
+     "name": "cooling demand-limit offset",
+     "inputs": {
+      "Control": "BV-1621",
+      "ON": "AV-1662",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1665"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 280,
+     "name": "heating demand-limit offset",
+     "inputs": {
+      "Control": "BV-1621",
+      "ON": "AV-1664",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1666"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "occupancy_sensor",
+   "title": "Occupancy Sensor",
+   "blocks": [
+    {
+     "type": "AndGate",
+     "seq": 290,
+     "name": "unpopulated",
+     "inputs": {
+      "Input 1": "BV-1617",
+      "Input 2": "!BV-1612"
+     },
+     "outputs": {
+      "Output": "BV-1626"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 300,
+     "name": "unpopulated in Occupied Mode",
+     "inputs": {
+      "Input 1": "BV-1626",
+      "Input 2": "BV-1619"
+     },
+     "outputs": {
+      "Output": "BV-1627"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 310,
+     "name": "unpopulated 5 min (5.3.2.9.a)",
+     "inputs": {
+      "Delay (sec)": "AV-1643",
+      "Input": "BV-1627"
+     },
+     "outputs": {
+      "Output": "BV-1628"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 320,
+     "name": "populated 1 min (5.3.2.9.b)",
+     "inputs": {
+      "Delay (sec)": "AV-1644",
+      "Input": "BV-1612"
+     },
+     "outputs": {
+      "Output": "BV-1629"
+     },
+     "note": ""
+    },
+    {
+     "type": "OrGate",
+     "seq": 330,
+     "name": "restore or leave Occupied Mode",
+     "inputs": {
+      "Input 1": "BV-1629",
+      "Input 2": "!BV-1619"
+     },
+     "outputs": {
+      "Output": "BV-1630"
+     },
+     "note": ""
+    },
+    {
+     "type": "LatchGate",
+     "seq": 340,
+     "name": "occupancy setback active",
+     "inputs": {
+      "SET": "BV-1628",
+      "RESET": "BV-1630"
+     },
+     "outputs": {
+      "Output": "BV-1631"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 350,
+     "name": "occupancy offset",
+     "inputs": {
+      "Control": "BV-1631",
+      "ON": "AV-1645",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1667"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "final",
+   "title": "Final",
+   "blocks": [
+    {
+     "type": "Subtraction",
+     "seq": 360,
+     "name": "minus demand limit",
+     "inputs": {
+      "Input 1": "AV-1659",
+      "Input 2": "AV-1666"
+     },
+     "outputs": {
+      "Output": "AV-1668"
+     },
+     "note": ""
+    },
+    {
+     "type": "Subtraction",
+     "seq": 370,
+     "name": "minus occupancy offset (added to demand limit, 5.3.2.10.d.1)",
+     "inputs": {
+      "Input 1": "AV-1668",
+      "Input 2": "AV-1667"
+     },
+     "outputs": {
+      "Output": "AV-1669"
+     },
+     "note": ""
+    },
+    {
+     "type": "Addition",
+     "seq": 380,
+     "name": "plus demand limit and occupancy offset",
+     "inputs": {
+      "Input 1": "AV-1660",
+      "Input 2": "AV-1665",
+      "Input 3": "AV-1667"
+     },
+     "outputs": {
+      "Output": "AV-1670"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 390,
+     "name": "window open heating setpoint (5.3.2.8)",
+     "inputs": {
+      "Control": "BV-1611",
+      "ON": "AV-1641",
+      "OFF": "AV-1669"
+     },
+     "outputs": {
+      "Output": "AV-1671"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Zone cooling setpoint",
+     "point": "AV-1672"
+    },
+    {
+     "type": "Switch",
+     "seq": 400,
+     "name": "Tclg: window open cooling setpoint (5.3.2.8)",
+     "inputs": {
+      "Control": "BV-1611",
+      "ON": "AV-1642",
+      "OFF": "AV-1670"
+     },
+     "outputs": {
+      "Output": "AV-1672"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Zone heating setpoint",
+     "point": "AV-1673"
+    },
+    {
+     "type": "Subtraction",
+     "seq": 410,
+     "name": "Tclg - separation",
+     "inputs": {
+      "Input 1": "AV-1672",
+      "Input 2": "AV-1630"
+     },
+     "outputs": {
+      "Output": "AV-1674"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 420,
+     "name": "Thtg limited to Tclg - 0.5 K (5.3.2.4.a, highest priority)",
+     "inputs": {
+      "High Limit": "AV-1674",
+      "Input": "AV-1671",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1673"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "override",
+   "title": "Override",
+   "blocks": [
+    {
+     "type": "SingleShot",
+     "seq": 430,
+     "name": "override button pressed",
+     "inputs": {
+      "Input": "BV-1613"
+     },
+     "outputs": {
+      "Output": "BV-1632"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Local override active (call for Occupied Mode to zone group)",
+     "point": "BV-1633"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 440,
+     "name": "override seconds",
+     "inputs": {
+      "Input": "AV-1646",
+      "Multiplier": "60"
+     },
+     "outputs": {
+      "Output": "AV-1675"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 450,
+     "name": "override run gate",
+     "inputs": {
+      "Input 1": "BV-1633",
+      "Input 2": "!BV-1632"
+     },
+     "outputs": {
+      "Output": "BV-1634"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 460,
+     "name": "override timer 60 min (5.3.3)",
+     "inputs": {
+      "Delay (sec)": "AV-1675",
+      "Input": "BV-1634"
+     },
+     "outputs": {
+      "Output": "BV-1635"
+     },
+     "note": ""
+    },
+    {
+     "type": "LatchGate",
+     "seq": 470,
+     "name": "override latch",
+     "inputs": {
+      "SET": "BV-1632",
+      "RESET": "BV-1635"
+     },
+     "outputs": {
+      "Output": "BV-1633"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

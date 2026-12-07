@@ -27,3 +27,31 @@ jobs:
         run: ruff check .
       - name: Tests (mock Optergy devices, DDC round trip, graphics)
         run: python -m pytest -q
+      - name: G36 system build, interface check and validator
+        run: |
+          cd g36
+          python tools/build_system.py
+          python tools/check_interfaces.py
+          python tools/validate_all.py
+          python tools/deploy_check.py
+
+  g36-tests:
+    runs-on: ubuntu-latest
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [general, zones, vav, ahu_a, ahu_b, hwplant, system]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: G36 ${{ matrix.suite }} (reference model + block simulator)
+        run: |
+          cd g36
+          python tools/build_system.py
+          python tests/test_${{ matrix.suite }}.py
+        timeout-minutes: 15

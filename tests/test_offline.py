@@ -415,3 +415,53 @@ def test_pipes_snap_to_anchor_names(tmp_path):
     assert rep["animations"] == 4
     with pytest.raises(composer.LayoutError, match="known: "):
         composer.compose({**lay, "pipes": [{"points": ["B1.nope", "P1.in"]}]}, tmp_path)
+
+
+def test_full_sprite_library_and_bind():
+    from optergy_mcp.optanim import composer
+    items = composer.list_items()
+    assert len(items) >= 92 and {"air", "plant", "component", "electrical"} <= {v["category"] for v in items.values()}
+    for sid, v in items.items():  # every listed animation names a real anchor
+        for a in v["anims"]:
+            assert a.split(":")[1] in v["anchors"], (sid, a)
+
+
+def test_bind_wires_all_default_anims(tmp_path):
+    from optergy_mcp.optanim import composer
+    lay = {"name": "b", "canvas": [600, 400], "device": 1, "sprites": [
+        {"item": "pump_base", "x": 100, "y": 50, "size": 300, "bind": "BO-9", "anim": {"motor": {"point": "BI-9", "kind": "led"}}}]}
+    rep = composer.compose(lay, tmp_path)
+    keys = {a["key"] for a in rep["table"].values()}
+    assert "1|4|9" in keys and "1|3|9" in keys and rep["animations"] >= 3
+
+
+def test_g36_build_small_job_and_deploy_check(tmp_path):
+    import os
+    import subprocess
+    import sys as _s
+    g36 = ROOT / "g36"
+    out = tmp_path / "g36"
+    r = subprocess.run([_s.executable, str(g36 / "tools" / "build_system.py"), "--zones", "2", "--boxes", "rh,co", "--out", str(out)],
+                       capture_output=True, text=True, cwd=g36, env=dict(os.environ, G36_P864="0"), timeout=300)
+    assert r.returncode == 0, r.stderr
+    assert "validator errors: 0" in r.stdout
+    _s.path.insert(0, str(g36 / "tools"))
+    import deploy_check
+    rep = deploy_check.check(str(out), "proton")
+    assert rep["project_flags"] == {0: rep["programs"]}
+    assert not [f for f in rep["findings"] if f["level"] == "error"]
+    wrong = deploy_check.check(str(out), "p864")          # Proton-hosted zips flagged for a P864 target
+    assert any(f["level"] == "error" for f in wrong["findings"])
+
+
+def test_chart_clock_ticker_widgets(tmp_path):
+    from optergy_mcp.optanim import composer
+    lay = {"name": "lobby", "canvas": [1200, 700], "device": 8641, "folder": "demo",
+           "charts": [{"point": "AI-1", "unit": "°C", "x": 20, "y": 20, "minutes": 60}],
+           "clocks": [{"x": 800, "y": 20}],
+           "tickers": [{"x": 20, "y": 560, "messages": [["Welcome", "Building comfort data is live"]]}]}
+    composer.compose(lay, tmp_path)
+    r = display.read((tmp_path / "lobby.xml").read_text())
+    urls = [w["url"] for w in r["widgets"] if w["type"] == "XMLHtml"]
+    assert any("chart.svg?p=8641%7C0%7C1%7C85%7C-1" in u and "m=60" in u for u in urls)
+    assert any("clock.svg?l=en-CA" in u for u in urls) and any("ticker.svg?m=Welcome" in u for u in urls)

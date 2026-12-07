@@ -1,0 +1,253 @@
+object_type,instance,name,units,initial_value,program,role,tester_writes
+AV,1600,Requests R (after Importance-Multiplier),#,0,g36_trim_respond,input,yes
+AV,1601,SP0 initial setpoint (Default Value - 120 Pa),Pa,120,g36_trim_respond,input,yes
+AV,1602,SPmin (Default Value - 37 Pa),Pa,37,g36_trim_respond,input,yes
+AV,1603,SPmax (Default Value - 370 Pa),Pa,370,g36_trim_respond,input,yes
+AV,1604,"SPtrim (trim amount, signed) (Default Value - -10 Pa)",Pa,-10,g36_trim_respond,input,yes
+AV,1605,"SPres (respond amount, opposite sign to SPtrim) (Default Value - 15 Pa)",Pa,15,g36_trim_respond,input,yes
+AV,1606,"SPres-max (max response per step, same sign as SPres) (Default Value - 37 Pa)",Pa,37,g36_trim_respond,input,yes
+AV,1607,Td delay timer (Default Value - 300 s),s,300,g36_trim_respond,input,yes
+AV,1608,T time step (Default Value - 120 s),s,120,g36_trim_respond,input,yes
+AV,1609,I number of ignored requests (Default Value - 2 #),#,2,g36_trim_respond,input,yes
+AV,1610,T&R setpoint output,Pa,0,g36_trim_respond,output,no
+AV,1611,R - I,,0,g36_trim_respond,scratch,no
+AV,1612,"max(R-I,0)",,0,g36_trim_respond,scratch,no
+AV,1613,(R-I) x SPres,,0,g36_trim_respond,scratch,no
+AV,1614,cap high side (SPres>0),,0,g36_trim_respond,scratch,no
+AV,1615,cap low side (SPres<0),,0,g36_trim_respond,scratch,no
+AV,1616,response limited by SPres-max,,0,g36_trim_respond,scratch,no
+AV,1617,step = trim if R<=I else response,,0,g36_trim_respond,scratch,no
+AV,1618,step x pulse,,0,g36_trim_respond,scratch,no
+AV,1619,SP + step (self feedback),,0,g36_trim_respond,scratch,no
+AV,1620,clamp SPmin..SPmax,,0,g36_trim_respond,scratch,no
+AV,1621,"Zone group mode (1 Occ,2 WarmUp,3 CoolDown,4 Setback,5 Setup,6 Unocc)",enum,1,g36_zone_sp,input,yes
+AV,1622,"Zone group demand-limit level (0 none, 1, 2, 3)",,0,g36_zone_sp,input,yes
+AV,1623,Local cooling setpoint adjustment offset,K,0,g36_zone_sp,input,yes
+AV,1624,Local heating setpoint adjustment offset,K,0,g36_zone_sp,input,yes
+AV,1625,Local single-knob setpoint adjustment offset,K,0,g36_zone_sp,input,yes
+AV,1626,Occupied heating setpoint (Default Value - 21 C),C,21,g36_zone_sp,input,yes
+AV,1627,Occupied cooling setpoint (Default Value - 24 C),C,24,g36_zone_sp,input,yes
+AV,1628,Unoccupied heating setpoint (Default Value - 16 C),C,16,g36_zone_sp,input,yes
+AV,1629,Unoccupied cooling setpoint (Default Value - 32 C),C,32,g36_zone_sp,input,yes
+AV,1630,Minimum heating/cooling setpoint separation (5.3.2.4.a) (Default Value - 0.5 K),K,0.5,g36_zone_sp,input,yes
+AV,1631,Occupied cooling setpoint limit low (5.3.2.5.b.1) (Default Value - 22 C),C,22,g36_zone_sp,input,yes
+AV,1632,Occupied cooling setpoint limit high (5.3.2.5.b.1) (Default Value - 27 C),C,27,g36_zone_sp,input,yes
+AV,1633,Occupied heating setpoint limit low (5.3.2.5.b.2) (Default Value - 18 C),C,18,g36_zone_sp,input,yes
+AV,1634,Occupied heating setpoint limit high (5.3.2.5.b.2) (Default Value - 22 C),C,22,g36_zone_sp,input,yes
+AV,1635,Demand limit L1 cooling setpoint increase (Default Value - 0.5 K),K,0.5,g36_zone_sp,input,yes
+AV,1636,Demand limit L2 cooling setpoint increase (Default Value - 1 K),K,1,g36_zone_sp,input,yes
+AV,1637,Demand limit L3 cooling setpoint increase (Default Value - 2 K),K,2,g36_zone_sp,input,yes
+AV,1638,Demand limit L1 heating setpoint decrease (Default Value - 0.5 K),K,0.5,g36_zone_sp,input,yes
+AV,1639,Demand limit L2 heating setpoint decrease (Default Value - 1 K),K,1,g36_zone_sp,input,yes
+AV,1640,Demand limit L3 heating setpoint decrease (Default Value - 2 K),K,2,g36_zone_sp,input,yes
+AV,1641,Window open heating setpoint (Default Value - 4 C),C,4,g36_zone_sp,input,yes
+AV,1642,Window open cooling setpoint (Default Value - 49 C),C,49,g36_zone_sp,input,yes
+AV,1643,Occupancy sensor unpopulated time before setback (Default Value - 300 s),s,300,g36_zone_sp,input,yes
+AV,1644,Occupancy sensor populated time before restore (Default Value - 60 s),s,60,g36_zone_sp,input,yes
+AV,1645,Occupancy sensor setback/setup offset (Default Value - 0.5 K),K,0.5,g36_zone_sp,input,yes
+AV,1646,Local override duration (Default Value - 60 min),min,60,g36_zone_sp,input,yes
+AV,1647,unocc htg <= occ htg (5.3.2.4.b),,0,g36_zone_sp,scratch,no
+AV,1648,unocc clg >= occ clg (5.3.2.4.c),,0,g36_zone_sp,scratch,no
+AV,1649,heating adj source (5.3.2.5.c),,0,g36_zone_sp,scratch,no
+AV,1650,cooling adj source (5.3.2.5.c),,0,g36_zone_sp,scratch,no
+AV,1651,Local heating adjustment (frozen at demand-limit onset),K,0,g36_zone_sp,scratch,no
+AV,1652,Local cooling adjustment (frozen at demand-limit onset),K,0,g36_zone_sp,scratch,no
+AV,1653,occ htg + adj,,0,g36_zone_sp,scratch,no
+AV,1654,limit occupied heating (5.3.2.5.b.2),,0,g36_zone_sp,scratch,no
+AV,1655,occ clg + adj,,0,g36_zone_sp,scratch,no
+AV,1656,limit occupied cooling (5.3.2.5.b.1),,0,g36_zone_sp,scratch,no
+AV,1657,Occupied heating setpoint incl. local adjustment,C,21,g36_zone_sp,output,no
+AV,1658,Occupied cooling setpoint incl. local adjustment,C,24,g36_zone_sp,output,no
+AV,1659,scheduled heating by mode (5.3.2.3),,0,g36_zone_sp,scratch,no
+AV,1660,scheduled cooling by mode (5.3.2.3),,0,g36_zone_sp,scratch,no
+AV,1661,Switch 210,,0,g36_zone_sp,scratch,no
+AV,1662,"cooling increase for level (5.3.2.6, not cumulative)",,0,g36_zone_sp,scratch,no
+AV,1663,Switch 250,,0,g36_zone_sp,scratch,no
+AV,1664,"heating decrease for level (5.3.2.7, not cumulative)",,0,g36_zone_sp,scratch,no
+AV,1665,cooling demand-limit offset,,0,g36_zone_sp,scratch,no
+AV,1666,heating demand-limit offset,,0,g36_zone_sp,scratch,no
+AV,1667,occupancy offset,,0,g36_zone_sp,scratch,no
+AV,1668,minus demand limit,,0,g36_zone_sp,scratch,no
+AV,1669,"minus occupancy offset (added to demand limit, 5.3.2.10.d.1)",,0,g36_zone_sp,scratch,no
+AV,1670,plus demand limit and occupancy offset,,0,g36_zone_sp,scratch,no
+AV,1671,window open heating setpoint (5.3.2.8),,0,g36_zone_sp,scratch,no
+AV,1672,Zone cooling setpoint,C,24,g36_zone_sp,output,no
+AV,1673,Zone heating setpoint,C,21,g36_zone_sp,output,no
+AV,1674,Tclg - separation,,0,g36_zone_sp,scratch,no
+AV,1675,override seconds,,0,g36_zone_sp,scratch,no
+AV,1676,Zone temperature,C,21,g36_vav_co_loops,input,yes
+AV,1677,Discharge airflow (measured),L/s,0,g36_vav_co_loops,input,yes
+AV,1678,AHU supply air temperature (measured),C,13,g36_vav_co_loops,input,yes
+AV,1679,Zone minimum airflow Vmin (from 5.2 ventilation),L/s,0,g36_vav_co_loops,input,yes
+AV,1680,Occupied minimum airflow Vmin* (from 5.2 ventilation),L/s,0,g36_vav_co_loops,input,yes
+AV,1681,TAV airflow setpoint Vspt* (5.2.2.2),L/s,0,g36_vav_co_loops,input,yes
+AV,1682,Damper position of the previous TAV open period (5.2.2.1.f),%,0,g36_vav_co_loops,input,yes
+AV,1683,Cooling loop output from the zones area (used when ext_loops = 1),%,0,g36_vav_co_loops,input,yes
+AV,1684,Heating loop output from the zones area (used when ext_loops = 1),%,0,g36_vav_co_loops,input,yes
+AV,1685,Cooling loop Kp (Default Value - 25 %/K),%/K,25,g36_vav_co_loops,input,yes
+AV,1686,Cooling loop Ki (Default Value - 2 %/min/K),%/min/K,2,g36_vav_co_loops,input,yes
+AV,1687,Heating loop Kp (Default Value - 25 %/K),%/K,25,g36_vav_co_loops,input,yes
+AV,1688,Heating loop Ki (Default Value - 2 %/min/K),%/min/K,2,g36_vav_co_loops,input,yes
+AV,1689,Loop output max rate of change (Default Value - 25 %/min),%/min,25,g36_vav_co_loops,input,yes
+AV,1690,"Loop disable delay (zero output, wrong side of setpoint) (Default Value - 30 s)",s,30,g36_vav_co_loops,input,yes
+AV,1691,Vcool-max (designer) (Default Value - 300 L/s),L/s,300,g36_vav_co_loops,input,yes
+AV,1692,Vheat-max (designer) (Default Value - 150 L/s),L/s,150,g36_vav_co_loops,input,yes
+AV,1693,Vmin scheduled (designer; used when ventilation inputs are not wired) (Default Value - 60 L/s),L/s,60,g36_vav_co_loops,input,yes
+AV,1694,Heating SAT / DAT margin above room temperature (Default Value - 3 K),K,3,g36_vav_co_loops,input,yes
+AV,1695,Damper airflow loop Kp (Default Value - 0.5 %/%),%/%,0.5,g36_vav_co_loops,input,yes
+AV,1696,Damper airflow loop Ki (Default Value - 2 %/min/%),%/min/%,2,g36_vav_co_loops,input,yes
+AV,1697,Damper rate limit while TAV (PWM) is active (Default Value - 100000 %/min),%/min,100000,g36_vav_co_loops,input,yes
+AV,1698,Cooling loop output,%,0,g36_vav_co_loops,output,no
+AV,1699,Heating loop output,%,0,g36_vav_co_loops,output,no
+AV,1700,"Zone State (1 Heating, 2 Deadband, 3 Cooling)",enum,0,g36_vav_co_loops,output,no
+AV,1701,Endpoint: cooling maximum,L/s,0,g36_vav_co_loops,output,no
+AV,1702,Endpoint: minimum,L/s,0,g36_vav_co_loops,output,no
+AV,1703,Endpoint: heating maximum,L/s,0,g36_vav_co_loops,output,no
+AV,1704,Active airflow setpoint,L/s,0,g36_vav_co_loops,output,no
+AV,1705,VAV damper position command,%,0,g36_vav_co_loops,output,no
+AV,1706,Cooling loop output (own PI),%,0,g36_vav_co_loops,scratch,no
+AV,1707,Heating loop output (own PI),%,0,g36_vav_co_loops,scratch,no
+AV,1708,rate limit per second (min -> s conversion),,0,g36_vav_co_loops,scratch,no
+AV,1709,"Ki gated by enable (zero Ki parks integral at STUP = neutral, 5.1.3)",,0,g36_vav_co_loops,scratch,no
+AV,1710,cooling PI (E = Tz - Tclg),,0,g36_vav_co_loops,scratch,no
+AV,1711,PID 50..100 -> 0..100 % [AV-1711],,0,g36_vav_co_loops,scratch,no
+AV,1712,clamp 0..100 [AV-1712],,0,g36_vav_co_loops,scratch,no
+AV,1713,cooling loop (0 when disabled),,0,g36_vav_co_loops,scratch,no
+AV,1714,Ki gated by enable,,0,g36_vav_co_loops,scratch,no
+AV,1715,heating PI (E = Thtg - Tz),,0,g36_vav_co_loops,scratch,no
+AV,1716,PID 50..100 -> 0..100 % [AV-1716],,0,g36_vav_co_loops,scratch,no
+AV,1717,clamp 0..100 [AV-1717],,0,g36_vav_co_loops,scratch,no
+AV,1718,heating loop (0 when disabled),,0,g36_vav_co_loops,scratch,no
+AV,1719,heating / deadband,,0,g36_vav_co_loops,scratch,no
+AV,1720,Vmin (3.1.2 / 5.2.1.3.d),,0,g36_vav_co_loops,scratch,no
+AV,1721,Vmin* (5.2.1.3.e/f),,0,g36_vav_co_loops,scratch,no
+AV,1722,Vheat-max (3.1.2.1.b: = Vcool-max if not scheduled),,0,g36_vav_co_loops,scratch,no
+AV,1723,Vcool-max in Warmup/Setback,,0,g36_vav_co_loops,scratch,no
+AV,1724,cooling loop -> minimum..cooling maximum (5.5.5.1),,0,g36_vav_co_loops,scratch,no
+AV,1725,no higher than minimum endpoint [AV-1725],,0,g36_vav_co_loops,scratch,no
+AV,1726,cooling cap (5.5.5.1.a),,0,g36_vav_co_loops,scratch,no
+AV,1727,heating loop -> minimum..heating maximum (5.5.5.3),,0,g36_vav_co_loops,scratch,no
+AV,1728,Tz + 3 K,,0,g36_vav_co_loops,scratch,no
+AV,1729,no higher than minimum endpoint [AV-1729],,0,g36_vav_co_loops,scratch,no
+AV,1730,heating cap (5.5.5.3.a),,0,g36_vav_co_loops,scratch,no
+AV,1731,deadband = minimum (5.5.5.2),,0,g36_vav_co_loops,scratch,no
+AV,1732,airflow by Zone State,,0,g36_vav_co_loops,scratch,no
+AV,1733,Active airflow setpoint before TAV (to zones area TAV program),L/s,0,g36_vav_co_loops,output,no
+AV,1734,TAV overrides Vspt (5.2.2.2),,0,g36_vav_co_loops,scratch,no
+AV,1735,"Override: airflow setpoint (0 none, 1 zero, 2 Vcool-max, 3 Vmin)",enum,0,g36_vav_co_loops,output,no
+AV,1736,Zone Group override: airflow setpoint,enum,0,g36_vav_co_loops,input,yes
+AV,1737,previous Zone Group override: airflow setpoint,,0,g36_vav_co_loops,scratch,no
+AV,1738,group - previous [AV-1738],,0,g36_vav_co_loops,scratch,no
+AV,1739,"Override: damper (0 none, 1 closed, 2 open)",enum,0,g36_vav_co_loops,output,no
+AV,1740,Zone Group override: damper,enum,0,g36_vav_co_loops,input,yes
+AV,1741,previous Zone Group override: damper,,0,g36_vav_co_loops,scratch,no
+AV,1742,group - previous [AV-1742],,0,g36_vav_co_loops,scratch,no
+AV,1743,override 3,,0,g36_vav_co_loops,scratch,no
+AV,1744,override 2,,0,g36_vav_co_loops,scratch,no
+AV,1745,override 1,,0,g36_vav_co_loops,scratch,no
+AV,1746,normalising flow (guard),,0,g36_vav_co_loops,scratch,no
+AV,1747,Vspt / Vcool-max,,0,g36_vav_co_loops,scratch,no
+AV,1748,Vspt %,,0,g36_vav_co_loops,scratch,no
+AV,1749,Vact / Vcool-max,,0,g36_vav_co_loops,scratch,no
+AV,1750,Vact %,,0,g36_vav_co_loops,scratch,no
+AV,1751,Ki gated by setpoint > 0,,0,g36_vav_co_loops,scratch,no
+AV,1752,last open position -> integral start,,0,g36_vav_co_loops,scratch,no
+AV,1753,"PID start value: last open-period position in TAV (5.2.2.1.f), else neutral (5.1.3)",,0,g36_vav_co_loops,scratch,no
+AV,1754,damper PI (E = Vspt - Vact),,0,g36_vav_co_loops,scratch,no
+AV,1755,2P-LC 990,,0,g36_vav_co_loops,scratch,no
+AV,1756,clamp,,0,g36_vav_co_loops,scratch,no
+AV,1757,damper loop (0 when setpoint 0),,0,g36_vav_co_loops,scratch,no
+AV,1758,TAV rate per second,,0,g36_vav_co_loops,scratch,no
+AV,1759,damper rate: unlimited while TAV (5.2.2.1.f),,0,g36_vav_co_loops,scratch,no
+AV,1760,damper rate limit (5.1.9; output 0 immediately when disabled),,0,g36_vav_co_loops,scratch,no
+AV,1761,override open,,0,g36_vav_co_loops,scratch,no
+BV,1600,Device start command (fan/pump),,0,g36_trim_respond,input,yes
+BV,1601,Device status (proof),,0,g36_trim_respond,input,yes
+BV,1602,device proven ON (5.1.6),,0,g36_trim_respond,scratch,no
+BV,1603,Td after start command,,0,g36_trim_respond,scratch,no
+BV,1604,T&R active,,0,g36_trim_respond,scratch,no
+BV,1605,T&R step pulse (1 scan every T),,0,g36_trim_respond,scratch,no
+BV,1606,timer run gate,,0,g36_trim_respond,scratch,no
+BV,1607,R <= I -> trim,,0,g36_trim_respond,scratch,no
+BV,1608,SPres >= 0,,0,g36_trim_respond,scratch,no
+BV,1609,initialised (set after first scan),,0,g36_trim_respond,scratch,no
+BV,1610,device ON and initialised,,0,g36_trim_respond,scratch,no
+BV,1611,Window switch open (1 = open),,0,g36_zone_sp,input,yes
+BV,1612,Occupancy sensor populated (1 = people present),,1,g36_zone_sp,input,yes
+BV,1613,Thermostat override button pressed,,0,g36_zone_sp,input,yes
+BV,1614,"Zone has local setpoint adjustment (1 = yes, limits apply) (Default Value - 1)",,1,g36_zone_sp,input,yes
+BV,1615,Thermostat has a single setpoint adjustment (1 = yes) (Default Value - 0),,0,g36_zone_sp,input,yes
+BV,1616,Zone exempt from demand-limit adjustment (1 = exempt) (Default Value - 0),,0,g36_zone_sp,input,yes
+BV,1617,Zone has occupancy sensor (1 = yes) (Default Value - 0),,0,g36_zone_sp,input,yes
+BV,1618,occupied setpoints active (Occ/WarmUp/CoolDown) 5.3.2.3.a,,0,g36_zone_sp,scratch,no
+BV,1619,Occupied Mode,,0,g36_zone_sp,scratch,no
+BV,1620,demand limit level > 0,,0,g36_zone_sp,scratch,no
+BV,1621,demand limit in effect for this zone,,0,g36_zone_sp,scratch,no
+BV,1622,Comparator 190,,0,g36_zone_sp,scratch,no
+BV,1623,Comparator 200,,0,g36_zone_sp,scratch,no
+BV,1624,Comparator 230,,0,g36_zone_sp,scratch,no
+BV,1625,Comparator 240,,0,g36_zone_sp,scratch,no
+BV,1626,unpopulated,,0,g36_zone_sp,scratch,no
+BV,1627,unpopulated in Occupied Mode,,0,g36_zone_sp,scratch,no
+BV,1628,unpopulated 5 min (5.3.2.9.a),,0,g36_zone_sp,scratch,no
+BV,1629,populated 1 min (5.3.2.9.b),,0,g36_zone_sp,scratch,no
+BV,1630,restore or leave Occupied Mode,,0,g36_zone_sp,scratch,no
+BV,1631,occupancy setback active,,0,g36_zone_sp,scratch,no
+BV,1632,override button pressed,,0,g36_zone_sp,scratch,no
+BV,1633,Local override active (call for Occupied Mode to zone group),,0,g36_zone_sp,output,no
+BV,1634,override run gate,,0,g36_zone_sp,scratch,no
+BV,1635,override timer 60 min (5.3.3),,0,g36_zone_sp,scratch,no
+BV,1636,AHU supply fan proven ON,,1,g36_vav_co_loops,input,yes
+BV,1637,"Time-averaged ventilation (PWM) active, 5.2.2",,0,g36_vav_co_loops,input,yes
+BV,1638,TAV closed period active (5.2.2.1.f),,0,g36_vav_co_loops,input,yes
+BV,1639,Use Vmin/Vmin* inputs from 5.2 ventilation (1) or the scheduled Vmin (0) (Default Value - 0),,0,g36_vav_co_loops,input,yes
+BV,1640,Take cooling/heating loops from the zones area (1) or use this program's own loops (0) (Default Value - 0),,0,g36_vav_co_loops,input,yes
+BV,1641,Vheat-max is scheduled (1) / not scheduled so Vheat-max = Vcool-max (0) (Default Value - 0),,0,g36_vav_co_loops,input,yes
+BV,1642,Zone State is cooling,,0,g36_vav_co_loops,output,no
+BV,1643,Zone State is heating,,0,g36_vav_co_loops,output,no
+BV,1644,mode = Occupied,,0,g36_vav_co_loops,scratch,no
+BV,1645,mode = Warmup,,0,g36_vav_co_loops,scratch,no
+BV,1646,mode = Cooldown,,0,g36_vav_co_loops,scratch,no
+BV,1647,mode = Setback,,0,g36_vav_co_loops,scratch,no
+BV,1648,mode = Setup,,0,g36_vav_co_loops,scratch,no
+BV,1649,mode = Unoccupied,,0,g36_vav_co_loops,scratch,no
+BV,1650,Tz above cooling setpoint (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1651,Tz above cooling setpoint,,0,g36_vav_co_loops,scratch,no
+BV,1652,Tz below cooling setpoint (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1653,Tz below cooling setpoint,,0,g36_vav_co_loops,scratch,no
+BV,1654,cooling loop output nonzero (prev scan) (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1655,cooling loop output nonzero (prev scan),,0,g36_vav_co_loops,scratch,no
+BV,1656,below setpoint and loop zero,,0,g36_vav_co_loops,scratch,no
+BV,1657,cooling loop disable timer,,0,g36_vav_co_loops,scratch,no
+BV,1658,cooling loop enabled,,0,g36_vav_co_loops,scratch,no
+BV,1659,Tz below heating setpoint (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1660,Tz below heating setpoint,,0,g36_vav_co_loops,scratch,no
+BV,1661,Tz above heating setpoint (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1662,Tz above heating setpoint,,0,g36_vav_co_loops,scratch,no
+BV,1663,heating loop output nonzero (prev scan) (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1664,heating loop output nonzero (prev scan),,0,g36_vav_co_loops,scratch,no
+BV,1665,above setpoint and loop zero,,0,g36_vav_co_loops,scratch,no
+BV,1666,heating loop disable timer,,0,g36_vav_co_loops,scratch,no
+BV,1667,heating loop enabled,,0,g36_vav_co_loops,scratch,no
+BV,1668,cooling loop nonzero (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1669,cooling loop nonzero,,0,g36_vav_co_loops,scratch,no
+BV,1670,heating loop nonzero (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1671,heating loop nonzero,,0,g36_vav_co_loops,scratch,no
+BV,1672,Occupied/Cooldown/Setup,,0,g36_vav_co_loops,scratch,no
+BV,1673,Warmup/Setback,,0,g36_vav_co_loops,scratch,no
+BV,1674,AHU SAT > room temperature (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1675,AHU SAT > room temperature,,0,g36_vav_co_loops,scratch,no
+BV,1676,AHU SAT < room temperature + 3 K (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1677,AHU SAT < room temperature + 3 K,,0,g36_vav_co_loops,scratch,no
+BV,1678,unchanged [BV-1678],,0,g36_vav_co_loops,scratch,no
+BV,1679,zone group switch changed (ovr_flow),,0,g36_vav_co_loops,scratch,no
+BV,1680,unchanged [BV-1680],,0,g36_vav_co_loops,scratch,no
+BV,1681,zone group switch changed (ovr_damper),,0,g36_vav_co_loops,scratch,no
+BV,1682,override: zero,,0,g36_vav_co_loops,scratch,no
+BV,1683,override: Vcool-max,,0,g36_vav_co_loops,scratch,no
+BV,1684,override: Vmin,,0,g36_vav_co_loops,scratch,no
+BV,1685,airflow setpoint > 0 (inclusive test),,0,g36_vav_co_loops,scratch,no
+BV,1686,airflow setpoint > 0,,0,g36_vav_co_loops,scratch,no
+BV,1687,"damper loop enabled: setpoint > 0, not in a TAV closed period (5.2.2.1.f) and AHU supply fan proven ON (5.1.2, no windup)",,0,g36_vav_co_loops,scratch,no
+BV,1688,override: closed,,0,g36_vav_co_loops,scratch,no
+BV,1689,override: open,,0,g36_vav_co_loops,scratch,no

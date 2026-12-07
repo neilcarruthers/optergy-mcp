@@ -1,0 +1,102 @@
+{
+ "project": {
+  "name": "g36t_scan",
+  "title": "G36 live probe - PT scan time",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "run (count scans while TRUE)",
+     "point": "BV-1833"
+    },
+    {
+     "type": "Input",
+     "name": "reset counter to 0",
+     "point": "BV-1834"
+    },
+    {
+     "type": "Output",
+     "name": "scan counter",
+     "point": "AV-1856"
+    },
+    {
+     "type": "Addition",
+     "seq": 10,
+     "name": "count + 1",
+     "inputs": {
+      "Input 1": "AV-1856",
+      "Input 2": "1"
+     },
+     "outputs": {
+      "Output": "AV-1857"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 20,
+     "name": "count if run",
+     "inputs": {
+      "Control": "BV-1833",
+      "ON": "AV-1857",
+      "OFF": "AV-1856"
+     },
+     "outputs": {
+      "Output": "AV-1858"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 30,
+     "name": "reset or count",
+     "inputs": {
+      "Control": "BV-1834",
+      "ON": "0",
+      "OFF": "AV-1858"
+     },
+     "outputs": {
+      "Output": "AV-1856"
+     },
+     "note": ""
+    },
+    {
+     "type": "Runtime",
+     "seq": 40,
+     "name": "run time h",
+     "inputs": {
+      "Input": "BV-1833"
+     },
+     "outputs": {
+      "Output": "AV-1859"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "run time seconds (Runtime x 3600)",
+     "point": "AV-1860"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 50,
+     "name": "run seconds",
+     "inputs": {
+      "Input": "AV-1859",
+      "Multiplier": "3600"
+     },
+     "outputs": {
+      "Output": "AV-1860"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

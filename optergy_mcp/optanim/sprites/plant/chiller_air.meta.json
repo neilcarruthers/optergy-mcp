@@ -1,0 +1,1 @@
+{"id": "chiller_air", "cat": "plant", "title": "Air-cooled chiller", "anims": ["spin:fan1", "spin:fan2", "spin:fan3", "flow:chw_in", "flow:chw_out", "led:panel"]}

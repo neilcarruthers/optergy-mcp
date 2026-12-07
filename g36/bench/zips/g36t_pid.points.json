@@ -1,0 +1,123 @@
+[
+ {
+  "id": "AV-1822",
+  "role": "in",
+  "key": "kp",
+  "name": "g36t_pid - Kp",
+  "unit": "",
+  "default": 5,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1823",
+  "role": "in",
+  "key": "ki",
+  "name": "g36t_pid - Ki per min (gated)",
+  "unit": "",
+  "default": 6,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1824",
+  "role": "in",
+  "key": "meas",
+  "name": "g36t_pid - measured",
+  "unit": "",
+  "default": 20,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1825",
+  "role": "in",
+  "key": "req",
+  "name": "g36t_pid - required",
+  "unit": "",
+  "default": 22,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1826",
+  "role": "in",
+  "key": "stup",
+  "name": "g36t_pid - STUP",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "BV-1824",
+  "role": "in",
+  "key": "en",
+  "name": "g36t_pid - enable (Ki gate)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1827",
+  "role": "scr",
+  "key": "s10",
+  "name": "g36t_pid - Ki gated by enable",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1828",
+  "role": "out",
+  "key": "lib",
+  "name": "g36t_pid - PID swapped (SP=meas, FB=req)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1829",
+  "role": "out",
+  "key": "dir",
+  "name": "g36t_pid - PID direct (SP=req, FB=meas)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1830",
+  "role": "scr",
+  "key": "s40",
+  "name": "g36t_pid - 50..100 -> 0..100",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ },
+ {
+  "id": "AV-1831",
+  "role": "out",
+  "key": "pct",
+  "name": "g36t_pid - library loop % (LC2 + HLL)",
+  "unit": "%",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pid"
+ }
+]

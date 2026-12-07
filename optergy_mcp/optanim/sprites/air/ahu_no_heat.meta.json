@@ -1,0 +1,1 @@
+{"id": "ahu_no_heat", "cat": "air", "title": "Air handling unit, cooling only (heating coil recoloured)", "anims": ["spin:fan", "flow:oa_in", "flow:sa_out", "glow:coil_h", "glow:coil_c"]}

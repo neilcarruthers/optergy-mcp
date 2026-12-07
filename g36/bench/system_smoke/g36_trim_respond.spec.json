@@ -1,0 +1,350 @@
+{
+ "project": {
+  "name": "g36_trim_respond",
+  "title": "G36 5.1.14 Trim and Respond (generic, Informative Table 5.1.14.4 values)",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "Device start command (fan/pump)",
+     "point": "BV-1600"
+    },
+    {
+     "type": "Input",
+     "name": "Device status (proof)",
+     "point": "BV-1601"
+    },
+    {
+     "type": "Input",
+     "name": "Requests R (after Importance-Multiplier)",
+     "point": "AV-1600"
+    },
+    {
+     "type": "Input",
+     "name": "SP0 initial setpoint (Default Value - 120)",
+     "point": "AV-1601"
+    },
+    {
+     "type": "Input",
+     "name": "SPmin (Default Value - 37)",
+     "point": "AV-1602"
+    },
+    {
+     "type": "Input",
+     "name": "SPmax (Default Value - 370)",
+     "point": "AV-1603"
+    },
+    {
+     "type": "Input",
+     "name": "SPtrim (trim amount, signed) (Default Value - -10)",
+     "point": "AV-1604"
+    },
+    {
+     "type": "Input",
+     "name": "SPres (respond amount, opposite sign to SPtrim) (Default Value - 15)",
+     "point": "AV-1605"
+    },
+    {
+     "type": "Input",
+     "name": "SPres-max (max response per step, same sign as SPres) (Default Value - 37)",
+     "point": "AV-1606"
+    },
+    {
+     "type": "Input",
+     "name": "Td delay timer (Default Value - 300)",
+     "point": "AV-1607"
+    },
+    {
+     "type": "Input",
+     "name": "T time step (Default Value - 120)",
+     "point": "AV-1608"
+    },
+    {
+     "type": "Input",
+     "name": "I number of ignored requests (Default Value - 2)",
+     "point": "AV-1609"
+    },
+    {
+     "type": "Output",
+     "name": "T&R setpoint output",
+     "point": "AV-1610"
+    },
+    {
+     "type": "AndGate",
+     "seq": 10,
+     "name": "device proven ON (5.1.6)",
+     "inputs": {
+      "Input 1": "BV-1600",
+      "Input 2": "BV-1601"
+     },
+     "outputs": {
+      "Output": "BV-1602"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 20,
+     "name": "Td after start command",
+     "inputs": {
+      "Delay (sec)": "AV-1607",
+      "Input": "BV-1600"
+     },
+     "outputs": {
+      "Output": "BV-1603"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 30,
+     "name": "T&R active",
+     "inputs": {
+      "Input 1": "BV-1602",
+      "Input 2": "BV-1603"
+     },
+     "outputs": {
+      "Output": "BV-1604"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 40,
+     "name": "timer run gate",
+     "inputs": {
+      "Input 1": "!BV-1605",
+      "Input 2": "BV-1604"
+     },
+     "outputs": {
+      "Output": "BV-1606"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 50,
+     "name": "T&R step timer -> pulse",
+     "inputs": {
+      "Delay (sec)": "AV-1608",
+      "Input": "BV-1606"
+     },
+     "outputs": {
+      "Output": "BV-1605"
+     },
+     "note": ""
+    },
+    {
+     "type": "Subtraction",
+     "seq": 60,
+     "name": "R - I",
+     "inputs": {
+      "Input 1": "AV-1600",
+      "Input 2": "AV-1609"
+     },
+     "outputs": {
+      "Output": "AV-1611"
+     },
+     "note": ""
+    },
+    {
+     "type": "Within",
+     "seq": 70,
+     "name": "R <= I -> trim",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1611",
+      "Low Limit": "-10000000"
+     },
+     "outputs": {
+      "Output": "BV-1607"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 80,
+     "name": "max(R-I,0)",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1611",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1612"
+     },
+     "note": ""
+    },
+    {
+     "type": "Multiplication",
+     "seq": 90,
+     "name": "(R-I) x SPres",
+     "inputs": {
+      "Input": "AV-1612",
+      "Multiplier": "AV-1605"
+     },
+     "outputs": {
+      "Output": "AV-1613"
+     },
+     "note": ""
+    },
+    {
+     "type": "Within",
+     "seq": 100,
+     "name": "SPres >= 0",
+     "inputs": {
+      "High Limit": "10000000",
+      "Input": "AV-1605",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "BV-1608"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 110,
+     "name": "cap high side (SPres>0)",
+     "inputs": {
+      "High Limit": "AV-1606",
+      "Input": "AV-1613",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1614"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 120,
+     "name": "cap low side (SPres<0)",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1613",
+      "Low Limit": "AV-1606"
+     },
+     "outputs": {
+      "Output": "AV-1615"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 130,
+     "name": "response limited by SPres-max",
+     "inputs": {
+      "Control": "BV-1608",
+      "ON": "AV-1614",
+      "OFF": "AV-1615"
+     },
+     "outputs": {
+      "Output": "AV-1616"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 140,
+     "name": "step = trim if R<=I else response",
+     "inputs": {
+      "Control": "BV-1607",
+      "ON": "AV-1604",
+      "OFF": "AV-1616"
+     },
+     "outputs": {
+      "Output": "AV-1617"
+     },
+     "note": ""
+    },
+    {
+     "type": "Multiplication",
+     "seq": 150,
+     "name": "step x pulse",
+     "inputs": {
+      "Input": "AV-1617",
+      "Multiplier": "BV-1605"
+     },
+     "outputs": {
+      "Output": "AV-1618"
+     },
+     "note": ""
+    },
+    {
+     "type": "Addition",
+     "seq": 160,
+     "name": "SP + step (self feedback)",
+     "inputs": {
+      "Input 1": "AV-1610",
+      "Input 2": "AV-1618"
+     },
+     "outputs": {
+      "Output": "AV-1619"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 170,
+     "name": "clamp SPmin..SPmax",
+     "inputs": {
+      "High Limit": "AV-1603",
+      "Input": "AV-1619",
+      "Low Limit": "AV-1602"
+     },
+     "outputs": {
+      "Output": "AV-1620"
+     },
+     "note": ""
+    },
+    {
+     "type": "AndGate",
+     "seq": 180,
+     "name": "device ON and initialised",
+     "inputs": {
+      "Input 1": "BV-1600",
+      "Input 2": "BV-1609"
+     },
+     "outputs": {
+      "Output": "BV-1610"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 190,
+     "name": "SP = reset value if device ON else SP0",
+     "inputs": {
+      "Control": "BV-1610",
+      "ON": "AV-1620",
+      "OFF": "AV-1601"
+     },
+     "outputs": {
+      "Output": "AV-1610"
+     },
+     "note": ""
+    },
+    {
+     "type": "LatchGate",
+     "seq": 200,
+     "name": "init latch (last): SP0 on the first scan after power-up",
+     "inputs": {
+      "SET": "1",
+      "RESET": "0"
+     },
+     "outputs": {
+      "Output": "BV-1609"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

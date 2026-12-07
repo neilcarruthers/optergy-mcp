@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><foreignObject x="0" y="0" width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" id="root" style="position:absolute;left:0;top:0;right:0;bottom:0;margin:0;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#0e1a30"><canvas id="c" style="display:block;width:100%;height:100%"></canvas></div></foreignObject><script><![CDATA[
+/* chart.svg?p=<dev>|<objType>|<inst>|85|-1&u=<unit>&m=<minutes shown, default 120> : live mini trend, read-only.
+   Keeps its own history in this browser (localStorage), so it starts empty on a new screen. */
+var q=new URLSearchParams(location.search),doipar=q.get('p')||'',unit=q.get('u')||'',keep=Math.max(10,parseFloat(q.get('m')||'120'))*60e3,key='optchart_'+doipar,H=[];
+try{H=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+function fmt(v){return Math.abs(v)>=100?v.toFixed(1):v.toFixed(2).replace(/0$/,'')}
+function draw(){var dpr=window.devicePixelRatio||1,W=cv.clientWidth,Hh=cv.clientHeight;if(!W||!Hh)return;cv.width=W*dpr;cv.height=Hh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.fillStyle='#0e1a30';ctx.fillRect(0,0,W,Hh);var L=52,R=10,T=14,B=26,pw=W-L-R,ph=Hh-T-B;
+var now=Date.now(),span=Math.max(10*60e3,H.length?now-H[0][0]:0),t0=now-span;
+var lo=Infinity,hi=-Infinity;H.forEach(function(p){if(p[1]<lo)lo=p[1];if(p[1]>hi)hi=p[1]});
+if(!H.length){lo=0;hi=1}if(hi-lo<0.5){var m=(hi+lo)/2;lo=m-0.5;hi=m+0.5}var pad=(hi-lo)*0.1;lo-=pad;hi+=pad;
+function X(t){return L+(t-t0)/span*pw}function Y(v){return T+(1-(v-lo)/(hi-lo))*ph}
+ctx.font='11px Arial';ctx.fillStyle='#8aa0bd';ctx.strokeStyle='#1f3352';ctx.lineWidth=1;ctx.textAlign='right';
+for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillText(v.toFixed(1),L-6,y+4)}
+for(var k=0;k<=4;k++){ctx.textAlign=k==0?'left':k==4?'right':'center';var t=t0+span*k/4,d=new Date(t);ctx.fillText(('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),X(t),Hh-8)}
+if(H.length){var g=ctx.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,'rgba(45,212,191,.35)');g.addColorStop(1,'rgba(45,212,191,0)');
+ctx.beginPath();ctx.moveTo(X(H[0][0]),Y(H[0][1]));H.forEach(function(p){ctx.lineTo(X(p[0]),Y(p[1]))});
+ctx.strokeStyle='#2dd4bf';ctx.lineWidth=2;ctx.stroke();ctx.lineTo(X(H[H.length-1][0]),T+ph);ctx.lineTo(X(H[0][0]),T+ph);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+var lp=H[H.length-1];ctx.beginPath();ctx.arc(X(lp[0]),Y(lp[1]),3.5,0,7);ctx.fillStyle='#fff';ctx.fill();
+ctx.font='bold 14px Arial';ctx.textAlign='right';ctx.fillStyle='#f8fafc';ctx.fillText(fmt(lp[1])+' '+unit,W-R-4,T+12)}}
+function poll(){var x=new XMLHttpRequest();x.open('POST','/compiler/XMLRequestListener.html');x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
+x.onload=function(){try{if(x.status!==200)return;var j=JSON.parse(x.responseText),v=parseFloat(j&&j.point&&j.point.value);if(!isNaN(v)){var n=Date.now();H.push([n,v]);var cut=n-keep;while(H.length&&H[0][0]<cut)H.shift();if(H.length>1500)H=H.slice(-1500);try{localStorage.setItem(key,JSON.stringify(H))}catch(e){}}}catch(e){}draw()};
+x.onerror=draw;x.send('doipar='+encodeURIComponent(doipar)+'&o=false&useText=false&isWeatherAI=false')}
+window.onresize=draw;draw();poll();setInterval(poll,5000);
+]]></script></svg>

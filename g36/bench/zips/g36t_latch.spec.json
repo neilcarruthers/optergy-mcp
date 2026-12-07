@@ -1,0 +1,62 @@
+{
+ "project": {
+  "name": "g36t_latch",
+  "title": "G36 live probe - Latch Gate",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "SET",
+     "point": "BV-1826"
+    },
+    {
+     "type": "Input",
+     "name": "RESET",
+     "point": "BV-1827"
+    },
+    {
+     "type": "Output",
+     "name": "latch Q",
+     "point": "BV-1828"
+    },
+    {
+     "type": "LatchGate",
+     "seq": 10,
+     "name": "latch",
+     "inputs": {
+      "SET": "BV-1826",
+      "RESET": "BV-1827"
+     },
+     "outputs": {
+      "Output": "BV-1828"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "constant latch (SET=1, RESET=0)",
+     "point": "BV-1829"
+    },
+    {
+     "type": "LatchGate",
+     "seq": 20,
+     "name": "init latch as in T&R",
+     "inputs": {
+      "SET": "1",
+      "RESET": "0"
+     },
+     "outputs": {
+      "Output": "BV-1829"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

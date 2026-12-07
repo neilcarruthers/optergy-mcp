@@ -1,6 +1,6 @@
 [project]
 name = "optergy-mcp"
-version = "0.2.0"
+version = "0.3.0"
 description = "MCP server that lets Claude work with Optergy Proton/Enterprise/Axon head-ends and P864/P442 controllers: points, trends, confirmed overrides, schedules, DDC programs and live-display graphics."
 readme = "README.md"
 license = "MIT"
@@ -17,7 +17,7 @@ Issues = "https://github.com/neilcarruthers/optergy-mcp/issues"
 [tool.ruff]
 line-length = 130
 target-version = "py311"
-extend-exclude = [".venv", "data"]
+extend-exclude = [".venv", "data", "optergy_mcp/optanim/blender"]  # Blender scripts run inside Blender (bpy)
 
 [tool.ruff.lint]
 select = ["E9", "F", "B"]
@@ -25,3 +25,8 @@ ignore = ["B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# G36 generator/tests: stylistic findings only (checked: the B023 lambdas are called in the same iteration,
+# the B008 default is a constant). Syntax errors and undefined names are still checked.
+"g36/**" = ["F841", "B007", "F401", "F541", "B023", "B008"]

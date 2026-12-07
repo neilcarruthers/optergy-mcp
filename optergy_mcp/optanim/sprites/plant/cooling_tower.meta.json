@@ -1,0 +1,1 @@
+{"id": "cooling_tower", "cat": "plant", "title": "Cooling tower (induced draft)", "anims": ["spin:fan", "flow:water_in", "vapor:plume"]}

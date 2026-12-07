@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+
+- Full optergy-library sprite set: 92 sprites (air 28, plant 20, component 31, electrical 13) with metadata, catalogue and the Blender builders. Fixed 45 sprites whose metadata named a status LED anchor that does not exist (`led:status` vs `led`), in the sprites and in the builders.
+- Composer: `bind` (one point drives every listed animation of a sprite), `charts`, `clocks`, `tickers`; `list_sprites` shows titles, listed animations and a category filter.
+- Helpers from the deployed zz_3d_test set, generalised: `chart.svg` (time window parameter), `clock.svg` (locale), `ticker.svg` (messages from the URL instead of fixed sample text).
+- ASHRAE Guideline 36 program library (`g36/`): generator, 98-program reference build for the Proton, specs, interface tables, conformance matrices, 231 tests, block simulator, bench probes. It shares the repo's single P864 project generator. New `tools/deploy_check.py` (load per device, long-delay and multiple-writer checks, target flag check, publish order) and MCP tools `g36_build` and `g36_conformance`. CI runs the G36 build, checks and all seven suites.
+- Bench runbook: lessons from the first live run (Import Project only, one program per publish, Programming Tool log cycle check, `g36t_dlong` last and alone).
+
 ## 0.2.0 — 2026-12-06
 
 - Added the optergy-library 3D graphics kit: equipment sprites with anchors, the live SVG animation overlay (spin, flow, glow, led, smoke, vapor, level), the layout composer, and the `link.svg` / `comms.svg` helpers. New tools: `list_sprites`, `compose_animated_display`.

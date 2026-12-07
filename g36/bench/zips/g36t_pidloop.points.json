@@ -1,0 +1,167 @@
+[
+ {
+  "id": "BV-1825",
+  "role": "in",
+  "key": "en",
+  "name": "g36t_pidloop - loop enable",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1832",
+  "role": "in",
+  "key": "meas",
+  "name": "g36t_pidloop - measured",
+  "unit": "",
+  "default": 20,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1833",
+  "role": "in",
+  "key": "req",
+  "name": "g36t_pidloop - required",
+  "unit": "",
+  "default": 21,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1834",
+  "role": "in",
+  "key": "kp",
+  "name": "g36t_pidloop - Kp",
+  "unit": "",
+  "default": 25,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1835",
+  "role": "in",
+  "key": "ki",
+  "name": "g36t_pidloop - Ki per min",
+  "unit": "",
+  "default": 60,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1836",
+  "role": "scr",
+  "key": "s10",
+  "name": "g36t_pidloop - f_Ki (0 when disabled)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1837",
+  "role": "scr",
+  "key": "s20",
+  "name": "g36t_pidloop - f_PID",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1838",
+  "role": "scr",
+  "key": "s30",
+  "name": "g36t_pidloop - f_50..100 -> 0..100",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1839",
+  "role": "scr",
+  "key": "s40",
+  "name": "g36t_pidloop - f_clamp 0..100",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1840",
+  "role": "scr",
+  "key": "loop_f",
+  "name": "g36t_pidloop - forward loop % (acts when meas < req)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1841",
+  "role": "scr",
+  "key": "s60",
+  "name": "g36t_pidloop - r_Ki (0 when disabled)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1842",
+  "role": "scr",
+  "key": "s70",
+  "name": "g36t_pidloop - r_PID",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1843",
+  "role": "scr",
+  "key": "s80",
+  "name": "g36t_pidloop - r_50..100 -> 0..100",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1844",
+  "role": "scr",
+  "key": "s90",
+  "name": "g36t_pidloop - r_clamp 0..100",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ },
+ {
+  "id": "AV-1845",
+  "role": "scr",
+  "key": "loop_r",
+  "name": "g36t_pidloop - reverse loop % (acts when meas > req)",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pidloop"
+ }
+]

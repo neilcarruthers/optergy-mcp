@@ -1,0 +1,57 @@
+[
+ {
+  "id": "BV-1830",
+  "role": "in",
+  "key": "in",
+  "name": "g36t_runtime - input",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_runtime"
+ },
+ {
+  "id": "AV-1850",
+  "role": "out",
+  "key": "rt_h",
+  "name": "g36t_runtime - Runtime(input) hours",
+  "unit": "h",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_runtime"
+ },
+ {
+  "id": "AV-1851",
+  "role": "out",
+  "key": "rt_s",
+  "name": "g36t_runtime - Runtime x 3600 (s)",
+  "unit": "s",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_runtime"
+ },
+ {
+  "id": "AV-1852",
+  "role": "out",
+  "key": "clk_h",
+  "name": "g36t_runtime - Runtime(1) free-running clock hours",
+  "unit": "h",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_runtime"
+ },
+ {
+  "id": "AV-1853",
+  "role": "out",
+  "key": "clk_s",
+  "name": "g36t_runtime - clock x 3600 (s)",
+  "unit": "s",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_runtime"
+ }
+]

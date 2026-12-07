@@ -1,0 +1,79 @@
+[
+ {
+  "id": "AV-1804",
+  "role": "in",
+  "key": "hi",
+  "name": "g36t_within - high limit",
+  "unit": "",
+  "default": 10,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "AV-1805",
+  "role": "in",
+  "key": "x",
+  "name": "g36t_within - input",
+  "unit": "",
+  "default": 7,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "AV-1806",
+  "role": "in",
+  "key": "lo",
+  "name": "g36t_within - low limit",
+  "unit": "",
+  "default": 5,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "BV-1801",
+  "role": "out",
+  "key": "w",
+  "name": "g36t_within - Within(High, x, Low)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "BV-1802",
+  "role": "scr",
+  "key": "s20",
+  "name": "g36t_within - x <= hi helper",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "BV-1803",
+  "role": "out",
+  "key": "gt",
+  "name": "g36t_within - x > hi (NOT Within(hi, x, -99999))",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_within"
+ },
+ {
+  "id": "BV-1804",
+  "role": "out",
+  "key": "eq5",
+  "name": "g36t_within - x == 5 (Within 5.5 .. 4.5)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_within"
+ }
+]

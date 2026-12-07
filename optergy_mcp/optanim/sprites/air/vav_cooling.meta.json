@@ -1,0 +1,1 @@
+{"id": "vav_cooling", "cat": "air", "title": "VAV box, cooling only", "anims": ["flow:in", "flow:out", "led:led"]}

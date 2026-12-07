@@ -1,0 +1,5137 @@
+{
+ "meta": {
+  "band": [
+   1600,
+   1799
+  ],
+  "programs": [
+   "g36_trim_respond",
+   "g36_zone_sp",
+   "g36_vav_co_loops"
+  ],
+  "av": [
+   1600,
+   1761
+  ],
+  "bv": [
+   1600,
+   1689
+  ],
+  "validator_warnings": {
+   "g36_trim_respond": [
+    "page 'main' AndGate seq 40 'timer run gate' reads -1 BV 1605 which is only written later in sequence - one-scan lag",
+    "page 'main' Addition seq 160 'SP + step (self feedback)' reads -1 AV 1610 which is only written later in sequence - one-scan lag",
+    "page 'main' AndGate seq 180 'device ON and initialised' reads -1 BV 1609 which is only written later in sequence - one-scan lag"
+   ],
+   "g36_zone_sp": [
+    "page 'override' AndGate seq 450 'override run gate' reads -1 BV 1633 which is only written later in sequence - one-scan lag"
+   ],
+   "g36_vav_co_loops": [
+    "page 'loops' Within seq 120 'cooling loop output nonzero (prev scan) (inclusive test)' reads -1 AV 1706 which is only written later in sequence - one-scan lag",
+    "page 'loops' Within seq 270 'heating loop output nonzero (prev scan) (inclusive test)' reads -1 AV 1707 which is only written later in sequence - one-scan lag",
+    "page 'overrides' Subtraction seq 720 'group - previous' reads -1 AV 1737 which is only written later in sequence - one-scan lag",
+    "page 'overrides' Subtraction seq 760 'group - previous' reads -1 AV 1741 which is only written later in sequence - one-scan lag"
+   ]
+  },
+  "tolerance_note": "analog tolerances are tight (1e-4) for P-only math; rate-limit readings use +-4",
+  "sim_dt_s": 0.2
+ },
+ "tests": [
+  {
+   "id": "trim",
+   "title": "Generic Trim and Respond (g36_trim_respond)",
+   "programs": [
+    "g36_trim_respond"
+   ],
+   "zips": [
+    "system_smoke/g36_trim_respond.zip"
+   ],
+   "points": [
+    {
+     "key": "dev_cmd",
+     "id": "BV-1600",
+     "type": "BV",
+     "instance": 1600,
+     "name": "Device start command (fan/pump)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "dev_sts",
+     "id": "BV-1601",
+     "type": "BV",
+     "instance": 1601,
+     "name": "Device status (proof)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "R",
+     "id": "AV-1600",
+     "type": "AV",
+     "instance": 1600,
+     "name": "Requests R (after Importance-Multiplier)",
+     "unit": "#",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "sp0",
+     "id": "AV-1601",
+     "type": "AV",
+     "instance": 1601,
+     "name": "SP0 initial setpoint (Default Value - 120 Pa)",
+     "unit": "Pa",
+     "initial": 120,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "spmin",
+     "id": "AV-1602",
+     "type": "AV",
+     "instance": 1602,
+     "name": "SPmin (Default Value - 37 Pa)",
+     "unit": "Pa",
+     "initial": 37,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "spmax",
+     "id": "AV-1603",
+     "type": "AV",
+     "instance": 1603,
+     "name": "SPmax (Default Value - 370 Pa)",
+     "unit": "Pa",
+     "initial": 370,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "trim",
+     "id": "AV-1604",
+     "type": "AV",
+     "instance": 1604,
+     "name": "SPtrim (trim amount, signed) (Default Value - -10 Pa)",
+     "unit": "Pa",
+     "initial": -10,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "res",
+     "id": "AV-1605",
+     "type": "AV",
+     "instance": 1605,
+     "name": "SPres (respond amount, opposite sign to SPtrim) (Default Value - 15 Pa)",
+     "unit": "Pa",
+     "initial": 15,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "resmax",
+     "id": "AV-1606",
+     "type": "AV",
+     "instance": 1606,
+     "name": "SPres-max (max response per step, same sign as SPres) (Default Value - 37 Pa)",
+     "unit": "Pa",
+     "initial": 37,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "td",
+     "id": "AV-1607",
+     "type": "AV",
+     "instance": 1607,
+     "name": "Td delay timer (Default Value - 300 s)",
+     "unit": "s",
+     "initial": 300,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "t",
+     "id": "AV-1608",
+     "type": "AV",
+     "instance": 1608,
+     "name": "T time step (Default Value - 120 s)",
+     "unit": "s",
+     "initial": 120,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "ign",
+     "id": "AV-1609",
+     "type": "AV",
+     "instance": 1609,
+     "name": "I number of ignored requests (Default Value - 2 #)",
+     "unit": "#",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "sp",
+     "id": "AV-1610",
+     "type": "AV",
+     "instance": 1610,
+     "name": "T&R setpoint output",
+     "unit": "Pa",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s10",
+     "id": "BV-1602",
+     "type": "BV",
+     "instance": 1602,
+     "name": "device proven ON (5.1.6)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s20",
+     "id": "BV-1603",
+     "type": "BV",
+     "instance": 1603,
+     "name": "Td after start command",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s30",
+     "id": "BV-1604",
+     "type": "BV",
+     "instance": 1604,
+     "name": "T&R active",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "pulse",
+     "id": "BV-1605",
+     "type": "BV",
+     "instance": 1605,
+     "name": "T&R step pulse (1 scan every T)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s40",
+     "id": "BV-1606",
+     "type": "BV",
+     "instance": 1606,
+     "name": "timer run gate",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s60",
+     "id": "AV-1611",
+     "type": "AV",
+     "instance": 1611,
+     "name": "R - I",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s70",
+     "id": "BV-1607",
+     "type": "BV",
+     "instance": 1607,
+     "name": "R <= I -> trim",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s80",
+     "id": "AV-1612",
+     "type": "AV",
+     "instance": 1612,
+     "name": "max(R-I,0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s90",
+     "id": "AV-1613",
+     "type": "AV",
+     "instance": 1613,
+     "name": "(R-I) x SPres",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s100",
+     "id": "BV-1608",
+     "type": "BV",
+     "instance": 1608,
+     "name": "SPres >= 0",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s110",
+     "id": "AV-1614",
+     "type": "AV",
+     "instance": 1614,
+     "name": "cap high side (SPres>0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s120",
+     "id": "AV-1615",
+     "type": "AV",
+     "instance": 1615,
+     "name": "cap low side (SPres<0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s130",
+     "id": "AV-1616",
+     "type": "AV",
+     "instance": 1616,
+     "name": "response limited by SPres-max",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s140",
+     "id": "AV-1617",
+     "type": "AV",
+     "instance": 1617,
+     "name": "step = trim if R<=I else response",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s150",
+     "id": "AV-1618",
+     "type": "AV",
+     "instance": 1618,
+     "name": "step x pulse",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s160",
+     "id": "AV-1619",
+     "type": "AV",
+     "instance": 1619,
+     "name": "SP + step (self feedback)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s170",
+     "id": "AV-1620",
+     "type": "AV",
+     "instance": 1620,
+     "name": "clamp SPmin..SPmax",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "init",
+     "id": "BV-1609",
+     "type": "BV",
+     "instance": 1609,
+     "name": "initialised (set after first scan)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    },
+    {
+     "key": "g36_trim_respond:s180",
+     "id": "BV-1610",
+     "type": "BV",
+     "instance": 1610,
+     "name": "device ON and initialised",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_trim_respond"
+    }
+   ],
+   "steps": [
+    {
+     "id": "trim.01",
+     "text": "init: shorten Td and T to 10 s each (defaults 300 s / 120 s)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dev_cmd",
+       "value": 0
+      },
+      {
+       "key": "dev_sts",
+       "value": 0
+      },
+      {
+       "key": "R",
+       "value": 2
+      },
+      {
+       "key": "td",
+       "value": 10
+      },
+      {
+       "key": "t",
+       "value": 10
+      },
+      {
+       "key": "ign",
+       "value": 2
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "device off: SP0 = 120 Pa",
+       "ref_id": null,
+       "expect": 120.0
+      }
+     ]
+    },
+    {
+     "id": "trim.02",
+     "text": "device proven ON, R = 2 (= I): no step before Td + T",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dev_cmd",
+       "value": 1
+      },
+      {
+       "key": "dev_sts",
+       "value": 1
+      }
+     ],
+     "wait_s": 15,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "Td (10 s) + T (10 s) not yet elapsed: still SP0",
+       "ref_id": null,
+       "expect": 120.0
+      }
+     ]
+    },
+    {
+     "id": "trim.03",
+     "text": "first T&R step (R = I = 2 trims)",
+     "operator": null,
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "first step: R <= I -> SPtrim -10 -> 110",
+       "ref_id": null,
+       "expect": 110.0
+      }
+     ]
+    },
+    {
+     "id": "trim.04",
+     "text": "R = 3: one request above I responds",
+     "operator": null,
+     "writes": [
+      {
+       "key": "R",
+       "value": 3
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "R = 3: respond (3-2) x 15 = +15 -> 125",
+       "ref_id": null,
+       "expect": 125.0
+      }
+     ]
+    },
+    {
+     "id": "trim.05",
+     "text": "R = 0 trims",
+     "operator": null,
+     "writes": [
+      {
+       "key": "R",
+       "value": 0
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "R = 0: trim -10 -> 115",
+       "ref_id": null,
+       "expect": 115.0
+      }
+     ]
+    },
+    {
+     "id": "trim.06",
+     "text": "R = 25: response capped at SPres-max (37)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "R",
+       "value": 25
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "(25-2) x 15 = 345 capped at SPres-max 37 -> 152",
+       "ref_id": null,
+       "expect": 152.0
+      }
+     ]
+    },
+    {
+     "id": "trim.07",
+     "text": "device command off",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dev_cmd",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sp",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "command off -> SP0 immediately",
+       "ref_id": null,
+       "expect": 120.0
+      }
+     ]
+    },
+    {
+     "id": "trim.08",
+     "text": "restore Td = 300, T = 120",
+     "operator": null,
+     "writes": [
+      {
+       "key": "td",
+       "value": 300
+      },
+      {
+       "key": "t",
+       "value": 120
+      },
+      {
+       "key": "R",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    }
+   ],
+   "pass_rules": [
+    "sp must follow 120, 120, 110, 125, 115, 152, 120. Td and T are shortened to 10 s for the test and restored at the end."
+   ],
+   "timing": {
+    "total_wait_s": 62,
+    "est_total_s": 136,
+    "writes": 15,
+    "steps": 8
+   }
+  },
+  {
+   "id": "zone_sp",
+   "title": "Zone setpoints and modes (g36_zone_sp)",
+   "programs": [
+    "g36_zone_sp"
+   ],
+   "zips": [
+    "system_smoke/g36_zone_sp.zip"
+   ],
+   "points": [
+    {
+     "key": "mode",
+     "id": "AV-1621",
+     "type": "AV",
+     "instance": 1621,
+     "name": "Zone group mode (1 Occ,2 WarmUp,3 CoolDown,4 Setback,5 Setup,6 Unocc)",
+     "unit": "enum",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dl_level",
+     "id": "AV-1622",
+     "type": "AV",
+     "instance": 1622,
+     "name": "Zone group demand-limit level (0 none, 1, 2, 3)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_clg",
+     "id": "AV-1623",
+     "type": "AV",
+     "instance": 1623,
+     "name": "Local cooling setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_htg",
+     "id": "AV-1624",
+     "type": "AV",
+     "instance": 1624,
+     "name": "Local heating setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_sgl",
+     "id": "AV-1625",
+     "type": "AV",
+     "instance": 1625,
+     "name": "Local single-knob setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_open",
+     "id": "BV-1611",
+     "type": "BV",
+     "instance": 1611,
+     "name": "Window switch open (1 = open)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "populated",
+     "id": "BV-1612",
+     "type": "BV",
+     "instance": 1612,
+     "name": "Occupancy sensor populated (1 = people present)",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_btn",
+     "id": "BV-1613",
+     "type": "BV",
+     "instance": 1613,
+     "name": "Thermostat override button pressed",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_htg",
+     "id": "AV-1626",
+     "type": "AV",
+     "instance": 1626,
+     "name": "Occupied heating setpoint (Default Value - 21 C)",
+     "unit": "C",
+     "initial": 21,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_clg",
+     "id": "AV-1627",
+     "type": "AV",
+     "instance": 1627,
+     "name": "Occupied cooling setpoint (Default Value - 24 C)",
+     "unit": "C",
+     "initial": 24,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "un_htg",
+     "id": "AV-1628",
+     "type": "AV",
+     "instance": 1628,
+     "name": "Unoccupied heating setpoint (Default Value - 16 C)",
+     "unit": "C",
+     "initial": 16,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "un_clg",
+     "id": "AV-1629",
+     "type": "AV",
+     "instance": 1629,
+     "name": "Unoccupied cooling setpoint (Default Value - 32 C)",
+     "unit": "C",
+     "initial": 32,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "sep",
+     "id": "AV-1630",
+     "type": "AV",
+     "instance": 1630,
+     "name": "Minimum heating/cooling setpoint separation (5.3.2.4.a) (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "has_adj",
+     "id": "BV-1614",
+     "type": "BV",
+     "instance": 1614,
+     "name": "Zone has local setpoint adjustment (1 = yes, limits apply) (Default Value - 1)",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "single_adj",
+     "id": "BV-1615",
+     "type": "BV",
+     "instance": 1615,
+     "name": "Thermostat has a single setpoint adjustment (1 = yes) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_clg_lo",
+     "id": "AV-1631",
+     "type": "AV",
+     "instance": 1631,
+     "name": "Occupied cooling setpoint limit low (5.3.2.5.b.1) (Default Value - 22 C)",
+     "unit": "C",
+     "initial": 22,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_clg_hi",
+     "id": "AV-1632",
+     "type": "AV",
+     "instance": 1632,
+     "name": "Occupied cooling setpoint limit high (5.3.2.5.b.1) (Default Value - 27 C)",
+     "unit": "C",
+     "initial": 27,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_htg_lo",
+     "id": "AV-1633",
+     "type": "AV",
+     "instance": 1633,
+     "name": "Occupied heating setpoint limit low (5.3.2.5.b.2) (Default Value - 18 C)",
+     "unit": "C",
+     "initial": 18,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_htg_hi",
+     "id": "AV-1634",
+     "type": "AV",
+     "instance": 1634,
+     "name": "Occupied heating setpoint limit high (5.3.2.5.b.2) (Default Value - 22 C)",
+     "unit": "C",
+     "initial": 22,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dl_exempt",
+     "id": "BV-1616",
+     "type": "BV",
+     "instance": 1616,
+     "name": "Zone exempt from demand-limit adjustment (1 = exempt) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_1",
+     "id": "AV-1635",
+     "type": "AV",
+     "instance": 1635,
+     "name": "Demand limit L1 cooling setpoint increase (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_2",
+     "id": "AV-1636",
+     "type": "AV",
+     "instance": 1636,
+     "name": "Demand limit L2 cooling setpoint increase (Default Value - 1 K)",
+     "unit": "K",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_3",
+     "id": "AV-1637",
+     "type": "AV",
+     "instance": 1637,
+     "name": "Demand limit L3 cooling setpoint increase (Default Value - 2 K)",
+     "unit": "K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_1",
+     "id": "AV-1638",
+     "type": "AV",
+     "instance": 1638,
+     "name": "Demand limit L1 heating setpoint decrease (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_2",
+     "id": "AV-1639",
+     "type": "AV",
+     "instance": 1639,
+     "name": "Demand limit L2 heating setpoint decrease (Default Value - 1 K)",
+     "unit": "K",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_3",
+     "id": "AV-1640",
+     "type": "AV",
+     "instance": 1640,
+     "name": "Demand limit L3 heating setpoint decrease (Default Value - 2 K)",
+     "unit": "K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_htg",
+     "id": "AV-1641",
+     "type": "AV",
+     "instance": 1641,
+     "name": "Window open heating setpoint (Default Value - 4 C)",
+     "unit": "C",
+     "initial": 4,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_clg",
+     "id": "AV-1642",
+     "type": "AV",
+     "instance": 1642,
+     "name": "Window open cooling setpoint (Default Value - 49 C)",
+     "unit": "C",
+     "initial": 49,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "has_occsens",
+     "id": "BV-1617",
+     "type": "BV",
+     "instance": 1617,
+     "name": "Zone has occupancy sensor (1 = yes) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_unpop_s",
+     "id": "AV-1643",
+     "type": "AV",
+     "instance": 1643,
+     "name": "Occupancy sensor unpopulated time before setback (Default Value - 300 s)",
+     "unit": "s",
+     "initial": 300,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_pop_s",
+     "id": "AV-1644",
+     "type": "AV",
+     "instance": 1644,
+     "name": "Occupancy sensor populated time before restore (Default Value - 60 s)",
+     "unit": "s",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_offset",
+     "id": "AV-1645",
+     "type": "AV",
+     "instance": 1645,
+     "name": "Occupancy sensor setback/setup offset (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_min",
+     "id": "AV-1646",
+     "type": "AV",
+     "instance": 1646,
+     "name": "Local override duration (Default Value - 60 min)",
+     "unit": "min",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s10",
+     "id": "BV-1618",
+     "type": "BV",
+     "instance": 1618,
+     "name": "occupied setpoints active (Occ/WarmUp/CoolDown) 5.3.2.3.a",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s20",
+     "id": "BV-1619",
+     "type": "BV",
+     "instance": 1619,
+     "name": "Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s30",
+     "id": "AV-1647",
+     "type": "AV",
+     "instance": 1647,
+     "name": "unocc htg <= occ htg (5.3.2.4.b)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s40",
+     "id": "AV-1648",
+     "type": "AV",
+     "instance": 1648,
+     "name": "unocc clg >= occ clg (5.3.2.4.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s50",
+     "id": "AV-1649",
+     "type": "AV",
+     "instance": 1649,
+     "name": "heating adj source (5.3.2.5.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s60",
+     "id": "AV-1650",
+     "type": "AV",
+     "instance": 1650,
+     "name": "cooling adj source (5.3.2.5.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s70",
+     "id": "BV-1620",
+     "type": "BV",
+     "instance": 1620,
+     "name": "demand limit level > 0",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s80",
+     "id": "BV-1621",
+     "type": "BV",
+     "instance": 1621,
+     "name": "demand limit in effect for this zone",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "hold_h",
+     "id": "AV-1651",
+     "type": "AV",
+     "instance": 1651,
+     "name": "Local heating adjustment (frozen at demand-limit onset)",
+     "unit": "K",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "hold_c",
+     "id": "AV-1652",
+     "type": "AV",
+     "instance": 1652,
+     "name": "Local cooling adjustment (frozen at demand-limit onset)",
+     "unit": "K",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s110",
+     "id": "AV-1653",
+     "type": "AV",
+     "instance": 1653,
+     "name": "occ htg + adj",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s120",
+     "id": "AV-1654",
+     "type": "AV",
+     "instance": 1654,
+     "name": "limit occupied heating (5.3.2.5.b.2)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s130",
+     "id": "AV-1655",
+     "type": "AV",
+     "instance": 1655,
+     "name": "occ clg + adj",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s140",
+     "id": "AV-1656",
+     "type": "AV",
+     "instance": 1656,
+     "name": "limit occupied cooling (5.3.2.5.b.1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_htg_act",
+     "id": "AV-1657",
+     "type": "AV",
+     "instance": 1657,
+     "name": "Occupied heating setpoint incl. local adjustment",
+     "unit": "C",
+     "initial": 21,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_clg_act",
+     "id": "AV-1658",
+     "type": "AV",
+     "instance": 1658,
+     "name": "Occupied cooling setpoint incl. local adjustment",
+     "unit": "C",
+     "initial": 24,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s170",
+     "id": "AV-1659",
+     "type": "AV",
+     "instance": 1659,
+     "name": "scheduled heating by mode (5.3.2.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s180",
+     "id": "AV-1660",
+     "type": "AV",
+     "instance": 1660,
+     "name": "scheduled cooling by mode (5.3.2.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s190",
+     "id": "BV-1622",
+     "type": "BV",
+     "instance": 1622,
+     "name": "Comparator 190",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s200",
+     "id": "BV-1623",
+     "type": "BV",
+     "instance": 1623,
+     "name": "Comparator 200",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s210",
+     "id": "AV-1661",
+     "type": "AV",
+     "instance": 1661,
+     "name": "Switch 210",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s220",
+     "id": "AV-1662",
+     "type": "AV",
+     "instance": 1662,
+     "name": "cooling increase for level (5.3.2.6, not cumulative)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s230",
+     "id": "BV-1624",
+     "type": "BV",
+     "instance": 1624,
+     "name": "Comparator 230",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s240",
+     "id": "BV-1625",
+     "type": "BV",
+     "instance": 1625,
+     "name": "Comparator 240",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s250",
+     "id": "AV-1663",
+     "type": "AV",
+     "instance": 1663,
+     "name": "Switch 250",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s260",
+     "id": "AV-1664",
+     "type": "AV",
+     "instance": 1664,
+     "name": "heating decrease for level (5.3.2.7, not cumulative)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s270",
+     "id": "AV-1665",
+     "type": "AV",
+     "instance": 1665,
+     "name": "cooling demand-limit offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s280",
+     "id": "AV-1666",
+     "type": "AV",
+     "instance": 1666,
+     "name": "heating demand-limit offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s290",
+     "id": "BV-1626",
+     "type": "BV",
+     "instance": 1626,
+     "name": "unpopulated",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s300",
+     "id": "BV-1627",
+     "type": "BV",
+     "instance": 1627,
+     "name": "unpopulated in Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s310",
+     "id": "BV-1628",
+     "type": "BV",
+     "instance": 1628,
+     "name": "unpopulated 5 min (5.3.2.9.a)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s320",
+     "id": "BV-1629",
+     "type": "BV",
+     "instance": 1629,
+     "name": "populated 1 min (5.3.2.9.b)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s330",
+     "id": "BV-1630",
+     "type": "BV",
+     "instance": 1630,
+     "name": "restore or leave Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s340",
+     "id": "BV-1631",
+     "type": "BV",
+     "instance": 1631,
+     "name": "occupancy setback active",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s350",
+     "id": "AV-1667",
+     "type": "AV",
+     "instance": 1667,
+     "name": "occupancy offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s360",
+     "id": "AV-1668",
+     "type": "AV",
+     "instance": 1668,
+     "name": "minus demand limit",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s370",
+     "id": "AV-1669",
+     "type": "AV",
+     "instance": 1669,
+     "name": "minus occupancy offset (added to demand limit, 5.3.2.10.d.1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s380",
+     "id": "AV-1670",
+     "type": "AV",
+     "instance": 1670,
+     "name": "plus demand limit and occupancy offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s390",
+     "id": "AV-1671",
+     "type": "AV",
+     "instance": 1671,
+     "name": "window open heating setpoint (5.3.2.8)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "tclg",
+     "id": "AV-1672",
+     "type": "AV",
+     "instance": 1672,
+     "name": "Zone cooling setpoint",
+     "unit": "C",
+     "initial": 24,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "thtg",
+     "id": "AV-1673",
+     "type": "AV",
+     "instance": 1673,
+     "name": "Zone heating setpoint",
+     "unit": "C",
+     "initial": 21,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s410",
+     "id": "AV-1674",
+     "type": "AV",
+     "instance": 1674,
+     "name": "Tclg - separation",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s430",
+     "id": "BV-1632",
+     "type": "BV",
+     "instance": 1632,
+     "name": "override button pressed",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_active",
+     "id": "BV-1633",
+     "type": "BV",
+     "instance": 1633,
+     "name": "Local override active (call for Occupied Mode to zone group)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s440",
+     "id": "AV-1675",
+     "type": "AV",
+     "instance": 1675,
+     "name": "override seconds",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s450",
+     "id": "BV-1634",
+     "type": "BV",
+     "instance": 1634,
+     "name": "override run gate",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s460",
+     "id": "BV-1635",
+     "type": "BV",
+     "instance": 1635,
+     "name": "override timer 60 min (5.3.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    }
+   ],
+   "steps": [
+    {
+     "id": "zone_sp.01",
+     "text": "Occupied Mode, no adjustment",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 1
+      },
+      {
+       "key": "dl_level",
+       "value": 0
+      },
+      {
+       "key": "adj_clg",
+       "value": 0
+      },
+      {
+       "key": "adj_htg",
+       "value": 0
+      },
+      {
+       "key": "adj_sgl",
+       "value": 0
+      },
+      {
+       "key": "win_open",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "occupied heating 21",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "occupied cooling 24",
+       "ref_id": null,
+       "expect": 24.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.02",
+     "text": "Unoccupied Mode (6)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 6
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "unoccupied heating 16",
+       "ref_id": null,
+       "expect": 16.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "unoccupied cooling 32",
+       "ref_id": null,
+       "expect": 32.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.03",
+     "text": "Warm-up Mode (2)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 2
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "warm-up uses the occupied setpoints",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "",
+       "ref_id": null,
+       "expect": 24.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.04",
+     "text": "Cool-down Mode (3)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 3
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "",
+       "ref_id": null,
+       "expect": 24.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.05",
+     "text": "Setback Mode (4)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 4
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "setback: unoccupied setpoints",
+       "ref_id": null,
+       "expect": 16.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "",
+       "ref_id": null,
+       "expect": 32.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.06",
+     "text": "local cooling adjustment +1 K",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 1
+      },
+      {
+       "key": "adj_clg",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "24 + 1",
+       "ref_id": null,
+       "expect": 25.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.07",
+     "text": "adjustment +5 K is limited",
+     "operator": null,
+     "writes": [
+      {
+       "key": "adj_clg",
+       "value": 5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "limited at the occupied cooling high limit 27",
+       "ref_id": null,
+       "expect": 27.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.08",
+     "text": "demand limit level 1",
+     "operator": null,
+     "writes": [
+      {
+       "key": "adj_clg",
+       "value": 0
+      },
+      {
+       "key": "dl_level",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "21 - 0.5",
+       "ref_id": null,
+       "expect": 20.5
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "24 + 0.5",
+       "ref_id": null,
+       "expect": 24.5
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.09",
+     "text": "demand limit level 3 (not cumulative)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dl_level",
+       "value": 3
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "21 - 2",
+       "ref_id": null,
+       "expect": 19.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "24 + 2",
+       "ref_id": null,
+       "expect": 26.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.10",
+     "text": "window open",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dl_level",
+       "value": 0
+      },
+      {
+       "key": "win_open",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "window open heating setpoint 4",
+       "ref_id": null,
+       "expect": 4.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "window open cooling setpoint 49",
+       "ref_id": null,
+       "expect": 49.0
+      }
+     ]
+    },
+    {
+     "id": "zone_sp.11",
+     "text": "restore",
+     "operator": null,
+     "writes": [
+      {
+       "key": "win_open",
+       "value": 0
+      },
+      {
+       "key": "mode",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "thtg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "tclg",
+       "mode": "match",
+       "tol": 1e-05,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 24.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "thtg / tclg per Table 3.1.1.1 (21/24 occupied, 16/32 unoccupied), adjustment limits, demand limit, window."
+   ],
+   "timing": {
+    "total_wait_s": 33,
+    "est_total_s": 135,
+    "writes": 20,
+    "steps": 11
+   }
+  },
+  {
+   "id": "vav_loops",
+   "title": "VAV cooling-only loops fed by the zone setpoints (g36_zone_sp -> g36_vav_co_loops)",
+   "programs": [
+    "g36_zone_sp",
+    "g36_vav_co_loops"
+   ],
+   "zips": [
+    "system_smoke/g36_zone_sp.zip",
+    "system_smoke/g36_vav_co_loops.zip"
+   ],
+   "points": [
+    {
+     "key": "mode",
+     "id": "AV-1621",
+     "type": "AV",
+     "instance": 1621,
+     "name": "Zone group mode (1 Occ,2 WarmUp,3 CoolDown,4 Setback,5 Setup,6 Unocc)",
+     "unit": "enum",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dl_level",
+     "id": "AV-1622",
+     "type": "AV",
+     "instance": 1622,
+     "name": "Zone group demand-limit level (0 none, 1, 2, 3)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_clg",
+     "id": "AV-1623",
+     "type": "AV",
+     "instance": 1623,
+     "name": "Local cooling setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_htg",
+     "id": "AV-1624",
+     "type": "AV",
+     "instance": 1624,
+     "name": "Local heating setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "adj_sgl",
+     "id": "AV-1625",
+     "type": "AV",
+     "instance": 1625,
+     "name": "Local single-knob setpoint adjustment offset",
+     "unit": "K",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_open",
+     "id": "BV-1611",
+     "type": "BV",
+     "instance": 1611,
+     "name": "Window switch open (1 = open)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "populated",
+     "id": "BV-1612",
+     "type": "BV",
+     "instance": 1612,
+     "name": "Occupancy sensor populated (1 = people present)",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_btn",
+     "id": "BV-1613",
+     "type": "BV",
+     "instance": 1613,
+     "name": "Thermostat override button pressed",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_htg",
+     "id": "AV-1626",
+     "type": "AV",
+     "instance": 1626,
+     "name": "Occupied heating setpoint (Default Value - 21 C)",
+     "unit": "C",
+     "initial": 21,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_clg",
+     "id": "AV-1627",
+     "type": "AV",
+     "instance": 1627,
+     "name": "Occupied cooling setpoint (Default Value - 24 C)",
+     "unit": "C",
+     "initial": 24,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "un_htg",
+     "id": "AV-1628",
+     "type": "AV",
+     "instance": 1628,
+     "name": "Unoccupied heating setpoint (Default Value - 16 C)",
+     "unit": "C",
+     "initial": 16,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "un_clg",
+     "id": "AV-1629",
+     "type": "AV",
+     "instance": 1629,
+     "name": "Unoccupied cooling setpoint (Default Value - 32 C)",
+     "unit": "C",
+     "initial": 32,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "sep",
+     "id": "AV-1630",
+     "type": "AV",
+     "instance": 1630,
+     "name": "Minimum heating/cooling setpoint separation (5.3.2.4.a) (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "has_adj",
+     "id": "BV-1614",
+     "type": "BV",
+     "instance": 1614,
+     "name": "Zone has local setpoint adjustment (1 = yes, limits apply) (Default Value - 1)",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "single_adj",
+     "id": "BV-1615",
+     "type": "BV",
+     "instance": 1615,
+     "name": "Thermostat has a single setpoint adjustment (1 = yes) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_clg_lo",
+     "id": "AV-1631",
+     "type": "AV",
+     "instance": 1631,
+     "name": "Occupied cooling setpoint limit low (5.3.2.5.b.1) (Default Value - 22 C)",
+     "unit": "C",
+     "initial": 22,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_clg_hi",
+     "id": "AV-1632",
+     "type": "AV",
+     "instance": 1632,
+     "name": "Occupied cooling setpoint limit high (5.3.2.5.b.1) (Default Value - 27 C)",
+     "unit": "C",
+     "initial": 27,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_htg_lo",
+     "id": "AV-1633",
+     "type": "AV",
+     "instance": 1633,
+     "name": "Occupied heating setpoint limit low (5.3.2.5.b.2) (Default Value - 18 C)",
+     "unit": "C",
+     "initial": 18,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "lim_htg_hi",
+     "id": "AV-1634",
+     "type": "AV",
+     "instance": 1634,
+     "name": "Occupied heating setpoint limit high (5.3.2.5.b.2) (Default Value - 22 C)",
+     "unit": "C",
+     "initial": 22,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dl_exempt",
+     "id": "BV-1616",
+     "type": "BV",
+     "instance": 1616,
+     "name": "Zone exempt from demand-limit adjustment (1 = exempt) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_1",
+     "id": "AV-1635",
+     "type": "AV",
+     "instance": 1635,
+     "name": "Demand limit L1 cooling setpoint increase (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_2",
+     "id": "AV-1636",
+     "type": "AV",
+     "instance": 1636,
+     "name": "Demand limit L2 cooling setpoint increase (Default Value - 1 K)",
+     "unit": "K",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlc_3",
+     "id": "AV-1637",
+     "type": "AV",
+     "instance": 1637,
+     "name": "Demand limit L3 cooling setpoint increase (Default Value - 2 K)",
+     "unit": "K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_1",
+     "id": "AV-1638",
+     "type": "AV",
+     "instance": 1638,
+     "name": "Demand limit L1 heating setpoint decrease (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_2",
+     "id": "AV-1639",
+     "type": "AV",
+     "instance": 1639,
+     "name": "Demand limit L2 heating setpoint decrease (Default Value - 1 K)",
+     "unit": "K",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "dlh_3",
+     "id": "AV-1640",
+     "type": "AV",
+     "instance": 1640,
+     "name": "Demand limit L3 heating setpoint decrease (Default Value - 2 K)",
+     "unit": "K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_htg",
+     "id": "AV-1641",
+     "type": "AV",
+     "instance": 1641,
+     "name": "Window open heating setpoint (Default Value - 4 C)",
+     "unit": "C",
+     "initial": 4,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "win_clg",
+     "id": "AV-1642",
+     "type": "AV",
+     "instance": 1642,
+     "name": "Window open cooling setpoint (Default Value - 49 C)",
+     "unit": "C",
+     "initial": 49,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "has_occsens",
+     "id": "BV-1617",
+     "type": "BV",
+     "instance": 1617,
+     "name": "Zone has occupancy sensor (1 = yes) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_unpop_s",
+     "id": "AV-1643",
+     "type": "AV",
+     "instance": 1643,
+     "name": "Occupancy sensor unpopulated time before setback (Default Value - 300 s)",
+     "unit": "s",
+     "initial": 300,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_pop_s",
+     "id": "AV-1644",
+     "type": "AV",
+     "instance": 1644,
+     "name": "Occupancy sensor populated time before restore (Default Value - 60 s)",
+     "unit": "s",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "os_offset",
+     "id": "AV-1645",
+     "type": "AV",
+     "instance": 1645,
+     "name": "Occupancy sensor setback/setup offset (Default Value - 0.5 K)",
+     "unit": "K",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_min",
+     "id": "AV-1646",
+     "type": "AV",
+     "instance": 1646,
+     "name": "Local override duration (Default Value - 60 min)",
+     "unit": "min",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s10",
+     "id": "BV-1618",
+     "type": "BV",
+     "instance": 1618,
+     "name": "occupied setpoints active (Occ/WarmUp/CoolDown) 5.3.2.3.a",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s20",
+     "id": "BV-1619",
+     "type": "BV",
+     "instance": 1619,
+     "name": "Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s30",
+     "id": "AV-1647",
+     "type": "AV",
+     "instance": 1647,
+     "name": "unocc htg <= occ htg (5.3.2.4.b)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s40",
+     "id": "AV-1648",
+     "type": "AV",
+     "instance": 1648,
+     "name": "unocc clg >= occ clg (5.3.2.4.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s50",
+     "id": "AV-1649",
+     "type": "AV",
+     "instance": 1649,
+     "name": "heating adj source (5.3.2.5.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s60",
+     "id": "AV-1650",
+     "type": "AV",
+     "instance": 1650,
+     "name": "cooling adj source (5.3.2.5.c)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s70",
+     "id": "BV-1620",
+     "type": "BV",
+     "instance": 1620,
+     "name": "demand limit level > 0",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s80",
+     "id": "BV-1621",
+     "type": "BV",
+     "instance": 1621,
+     "name": "demand limit in effect for this zone",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "hold_h",
+     "id": "AV-1651",
+     "type": "AV",
+     "instance": 1651,
+     "name": "Local heating adjustment (frozen at demand-limit onset)",
+     "unit": "K",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "hold_c",
+     "id": "AV-1652",
+     "type": "AV",
+     "instance": 1652,
+     "name": "Local cooling adjustment (frozen at demand-limit onset)",
+     "unit": "K",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s110",
+     "id": "AV-1653",
+     "type": "AV",
+     "instance": 1653,
+     "name": "occ htg + adj",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s120",
+     "id": "AV-1654",
+     "type": "AV",
+     "instance": 1654,
+     "name": "limit occupied heating (5.3.2.5.b.2)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s130",
+     "id": "AV-1655",
+     "type": "AV",
+     "instance": 1655,
+     "name": "occ clg + adj",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s140",
+     "id": "AV-1656",
+     "type": "AV",
+     "instance": 1656,
+     "name": "limit occupied cooling (5.3.2.5.b.1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_htg_act",
+     "id": "AV-1657",
+     "type": "AV",
+     "instance": 1657,
+     "name": "Occupied heating setpoint incl. local adjustment",
+     "unit": "C",
+     "initial": 21,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "occ_clg_act",
+     "id": "AV-1658",
+     "type": "AV",
+     "instance": 1658,
+     "name": "Occupied cooling setpoint incl. local adjustment",
+     "unit": "C",
+     "initial": 24,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s170",
+     "id": "AV-1659",
+     "type": "AV",
+     "instance": 1659,
+     "name": "scheduled heating by mode (5.3.2.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s180",
+     "id": "AV-1660",
+     "type": "AV",
+     "instance": 1660,
+     "name": "scheduled cooling by mode (5.3.2.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s190",
+     "id": "BV-1622",
+     "type": "BV",
+     "instance": 1622,
+     "name": "Comparator 190",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s200",
+     "id": "BV-1623",
+     "type": "BV",
+     "instance": 1623,
+     "name": "Comparator 200",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s210",
+     "id": "AV-1661",
+     "type": "AV",
+     "instance": 1661,
+     "name": "Switch 210",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s220",
+     "id": "AV-1662",
+     "type": "AV",
+     "instance": 1662,
+     "name": "cooling increase for level (5.3.2.6, not cumulative)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s230",
+     "id": "BV-1624",
+     "type": "BV",
+     "instance": 1624,
+     "name": "Comparator 230",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s240",
+     "id": "BV-1625",
+     "type": "BV",
+     "instance": 1625,
+     "name": "Comparator 240",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s250",
+     "id": "AV-1663",
+     "type": "AV",
+     "instance": 1663,
+     "name": "Switch 250",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s260",
+     "id": "AV-1664",
+     "type": "AV",
+     "instance": 1664,
+     "name": "heating decrease for level (5.3.2.7, not cumulative)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s270",
+     "id": "AV-1665",
+     "type": "AV",
+     "instance": 1665,
+     "name": "cooling demand-limit offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s280",
+     "id": "AV-1666",
+     "type": "AV",
+     "instance": 1666,
+     "name": "heating demand-limit offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s290",
+     "id": "BV-1626",
+     "type": "BV",
+     "instance": 1626,
+     "name": "unpopulated",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s300",
+     "id": "BV-1627",
+     "type": "BV",
+     "instance": 1627,
+     "name": "unpopulated in Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s310",
+     "id": "BV-1628",
+     "type": "BV",
+     "instance": 1628,
+     "name": "unpopulated 5 min (5.3.2.9.a)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s320",
+     "id": "BV-1629",
+     "type": "BV",
+     "instance": 1629,
+     "name": "populated 1 min (5.3.2.9.b)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s330",
+     "id": "BV-1630",
+     "type": "BV",
+     "instance": 1630,
+     "name": "restore or leave Occupied Mode",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s340",
+     "id": "BV-1631",
+     "type": "BV",
+     "instance": 1631,
+     "name": "occupancy setback active",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s350",
+     "id": "AV-1667",
+     "type": "AV",
+     "instance": 1667,
+     "name": "occupancy offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s360",
+     "id": "AV-1668",
+     "type": "AV",
+     "instance": 1668,
+     "name": "minus demand limit",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s370",
+     "id": "AV-1669",
+     "type": "AV",
+     "instance": 1669,
+     "name": "minus occupancy offset (added to demand limit, 5.3.2.10.d.1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s380",
+     "id": "AV-1670",
+     "type": "AV",
+     "instance": 1670,
+     "name": "plus demand limit and occupancy offset",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s390",
+     "id": "AV-1671",
+     "type": "AV",
+     "instance": 1671,
+     "name": "window open heating setpoint (5.3.2.8)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "tclg",
+     "id": "AV-1672",
+     "type": "AV",
+     "instance": 1672,
+     "name": "Zone cooling setpoint",
+     "unit": "C",
+     "initial": 24,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "thtg",
+     "id": "AV-1673",
+     "type": "AV",
+     "instance": 1673,
+     "name": "Zone heating setpoint",
+     "unit": "C",
+     "initial": 21,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s410",
+     "id": "AV-1674",
+     "type": "AV",
+     "instance": 1674,
+     "name": "Tclg - separation",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s430",
+     "id": "BV-1632",
+     "type": "BV",
+     "instance": 1632,
+     "name": "override button pressed",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "ovr_active",
+     "id": "BV-1633",
+     "type": "BV",
+     "instance": 1633,
+     "name": "Local override active (call for Occupied Mode to zone group)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s440",
+     "id": "AV-1675",
+     "type": "AV",
+     "instance": 1675,
+     "name": "override seconds",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s450",
+     "id": "BV-1634",
+     "type": "BV",
+     "instance": 1634,
+     "name": "override run gate",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "g36_zone_sp:s460",
+     "id": "BV-1635",
+     "type": "BV",
+     "instance": 1635,
+     "name": "override timer 60 min (5.3.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_zone_sp"
+    },
+    {
+     "key": "tz",
+     "id": "AV-1676",
+     "type": "AV",
+     "instance": 1676,
+     "name": "Zone temperature",
+     "unit": "C",
+     "initial": 21,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vact",
+     "id": "AV-1677",
+     "type": "AV",
+     "instance": 1677,
+     "name": "Discharge airflow (measured)",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "sat",
+     "id": "AV-1678",
+     "type": "AV",
+     "instance": 1678,
+     "name": "AHU supply air temperature (measured)",
+     "unit": "C",
+     "initial": 13,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "sf_run",
+     "id": "BV-1636",
+     "type": "BV",
+     "instance": 1636,
+     "name": "AHU supply fan proven ON",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vmin_in",
+     "id": "AV-1679",
+     "type": "AV",
+     "instance": 1679,
+     "name": "Zone minimum airflow Vmin (from 5.2 ventilation)",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vmin_star_in",
+     "id": "AV-1680",
+     "type": "AV",
+     "instance": 1680,
+     "name": "Occupied minimum airflow Vmin* (from 5.2 ventilation)",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "tav_on",
+     "id": "BV-1637",
+     "type": "BV",
+     "instance": 1637,
+     "name": "Time-averaged ventilation (PWM) active, 5.2.2",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "tav_star",
+     "id": "AV-1681",
+     "type": "AV",
+     "instance": 1681,
+     "name": "TAV airflow setpoint Vspt* (5.2.2.2)",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "tav_closed",
+     "id": "BV-1638",
+     "type": "BV",
+     "instance": 1638,
+     "name": "TAV closed period active (5.2.2.1.f)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "tav_last",
+     "id": "AV-1682",
+     "type": "AV",
+     "instance": 1682,
+     "name": "Damper position of the previous TAV open period (5.2.2.1.f)",
+     "unit": "%",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "zone_loop_c",
+     "id": "AV-1683",
+     "type": "AV",
+     "instance": 1683,
+     "name": "Cooling loop output from the zones area (used when ext_loops = 1)",
+     "unit": "%",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "zone_loop_h",
+     "id": "AV-1684",
+     "type": "AV",
+     "instance": 1684,
+     "name": "Heating loop output from the zones area (used when ext_loops = 1)",
+     "unit": "%",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "kp_c",
+     "id": "AV-1685",
+     "type": "AV",
+     "instance": 1685,
+     "name": "Cooling loop Kp (Default Value - 25 %/K)",
+     "unit": "%/K",
+     "initial": 25,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ki_c",
+     "id": "AV-1686",
+     "type": "AV",
+     "instance": 1686,
+     "name": "Cooling loop Ki (Default Value - 2 %/min/K)",
+     "unit": "%/min/K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "kp_h",
+     "id": "AV-1687",
+     "type": "AV",
+     "instance": 1687,
+     "name": "Heating loop Kp (Default Value - 25 %/K)",
+     "unit": "%/K",
+     "initial": 25,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ki_h",
+     "id": "AV-1688",
+     "type": "AV",
+     "instance": 1688,
+     "name": "Heating loop Ki (Default Value - 2 %/min/K)",
+     "unit": "%/min/K",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "rate",
+     "id": "AV-1689",
+     "type": "AV",
+     "instance": 1689,
+     "name": "Loop output max rate of change (Default Value - 25 %/min)",
+     "unit": "%/min",
+     "initial": 25,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "en_dly",
+     "id": "AV-1690",
+     "type": "AV",
+     "instance": 1690,
+     "name": "Loop disable delay (zero output, wrong side of setpoint) (Default Value - 30 s)",
+     "unit": "s",
+     "initial": 30,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vc_max",
+     "id": "AV-1691",
+     "type": "AV",
+     "instance": 1691,
+     "name": "Vcool-max (designer) (Default Value - 300 L/s)",
+     "unit": "L/s",
+     "initial": 300,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vh_max",
+     "id": "AV-1692",
+     "type": "AV",
+     "instance": 1692,
+     "name": "Vheat-max (designer) (Default Value - 150 L/s)",
+     "unit": "L/s",
+     "initial": 150,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vmin",
+     "id": "AV-1693",
+     "type": "AV",
+     "instance": 1693,
+     "name": "Vmin scheduled (designer; used when ventilation inputs are not wired) (Default Value - 60 L/s)",
+     "unit": "L/s",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vmin_ext",
+     "id": "BV-1639",
+     "type": "BV",
+     "instance": 1639,
+     "name": "Use Vmin/Vmin* inputs from 5.2 ventilation (1) or the scheduled Vmin (0) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "sat_dt",
+     "id": "AV-1694",
+     "type": "AV",
+     "instance": 1694,
+     "name": "Heating SAT / DAT margin above room temperature (Default Value - 3 K)",
+     "unit": "K",
+     "initial": 3,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "kp_d",
+     "id": "AV-1695",
+     "type": "AV",
+     "instance": 1695,
+     "name": "Damper airflow loop Kp (Default Value - 0.5 %/%)",
+     "unit": "%/%",
+     "initial": 0.5,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ki_d",
+     "id": "AV-1696",
+     "type": "AV",
+     "instance": 1696,
+     "name": "Damper airflow loop Ki (Default Value - 2 %/min/%)",
+     "unit": "%/min/%",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "tav_rate",
+     "id": "AV-1697",
+     "type": "AV",
+     "instance": 1697,
+     "name": "Damper rate limit while TAV (PWM) is active (Default Value - 100000 %/min)",
+     "unit": "%/min",
+     "initial": 100000,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ext_loops",
+     "id": "BV-1640",
+     "type": "BV",
+     "instance": 1640,
+     "name": "Take cooling/heating loops from the zones area (1) or use this program's own loops (0) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vh_sched",
+     "id": "BV-1641",
+     "type": "BV",
+     "instance": 1641,
+     "name": "Vheat-max is scheduled (1) / not scheduled so Vheat-max = Vcool-max (0) (Default Value - 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "loop_c",
+     "id": "AV-1698",
+     "type": "AV",
+     "instance": 1698,
+     "name": "Cooling loop output",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "loop_h",
+     "id": "AV-1699",
+     "type": "AV",
+     "instance": 1699,
+     "name": "Heating loop output",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "s_clg",
+     "id": "BV-1642",
+     "type": "BV",
+     "instance": 1642,
+     "name": "Zone State is cooling",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "s_htg",
+     "id": "BV-1643",
+     "type": "BV",
+     "instance": 1643,
+     "name": "Zone State is heating",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "state",
+     "id": "AV-1700",
+     "type": "AV",
+     "instance": 1700,
+     "name": "Zone State (1 Heating, 2 Deadband, 3 Cooling)",
+     "unit": "enum",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ep_cmax",
+     "id": "AV-1701",
+     "type": "AV",
+     "instance": 1701,
+     "name": "Endpoint: cooling maximum",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ep_min",
+     "id": "AV-1702",
+     "type": "AV",
+     "instance": 1702,
+     "name": "Endpoint: minimum",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ep_hmax",
+     "id": "AV-1703",
+     "type": "AV",
+     "instance": 1703,
+     "name": "Endpoint: heating maximum",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vspt",
+     "id": "AV-1704",
+     "type": "AV",
+     "instance": 1704,
+     "name": "Active airflow setpoint",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "damper",
+     "id": "AV-1705",
+     "type": "AV",
+     "instance": 1705,
+     "name": "VAV damper position command",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s10",
+     "id": "BV-1644",
+     "type": "BV",
+     "instance": 1644,
+     "name": "mode = Occupied",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s20",
+     "id": "BV-1645",
+     "type": "BV",
+     "instance": 1645,
+     "name": "mode = Warmup",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s30",
+     "id": "BV-1646",
+     "type": "BV",
+     "instance": 1646,
+     "name": "mode = Cooldown",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s40",
+     "id": "BV-1647",
+     "type": "BV",
+     "instance": 1647,
+     "name": "mode = Setback",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s50",
+     "id": "BV-1648",
+     "type": "BV",
+     "instance": 1648,
+     "name": "mode = Setup",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s60",
+     "id": "BV-1649",
+     "type": "BV",
+     "instance": 1649,
+     "name": "mode = Unoccupied",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "own_loop_c",
+     "id": "AV-1706",
+     "type": "AV",
+     "instance": 1706,
+     "name": "Cooling loop output (own PI)",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "own_loop_h",
+     "id": "AV-1707",
+     "type": "AV",
+     "instance": 1707,
+     "name": "Heating loop output (own PI)",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s70",
+     "id": "AV-1708",
+     "type": "AV",
+     "instance": 1708,
+     "name": "rate limit per second (min -> s conversion)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s80",
+     "id": "BV-1650",
+     "type": "BV",
+     "instance": 1650,
+     "name": "Tz above cooling setpoint (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s90",
+     "id": "BV-1651",
+     "type": "BV",
+     "instance": 1651,
+     "name": "Tz above cooling setpoint",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s100",
+     "id": "BV-1652",
+     "type": "BV",
+     "instance": 1652,
+     "name": "Tz below cooling setpoint (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s110",
+     "id": "BV-1653",
+     "type": "BV",
+     "instance": 1653,
+     "name": "Tz below cooling setpoint",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s120",
+     "id": "BV-1654",
+     "type": "BV",
+     "instance": 1654,
+     "name": "cooling loop output nonzero (prev scan) (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s130",
+     "id": "BV-1655",
+     "type": "BV",
+     "instance": 1655,
+     "name": "cooling loop output nonzero (prev scan)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s140",
+     "id": "BV-1656",
+     "type": "BV",
+     "instance": 1656,
+     "name": "below setpoint and loop zero",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s150",
+     "id": "BV-1657",
+     "type": "BV",
+     "instance": 1657,
+     "name": "cooling loop disable timer",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s160",
+     "id": "BV-1658",
+     "type": "BV",
+     "instance": 1658,
+     "name": "cooling loop enabled",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s170",
+     "id": "AV-1709",
+     "type": "AV",
+     "instance": 1709,
+     "name": "Ki gated by enable (zero Ki parks integral at STUP = neutral, 5.1.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s180",
+     "id": "AV-1710",
+     "type": "AV",
+     "instance": 1710,
+     "name": "cooling PI (E = Tz - Tclg)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s190",
+     "id": "AV-1711",
+     "type": "AV",
+     "instance": 1711,
+     "name": "PID 50..100 -> 0..100 % [AV-1711]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s200",
+     "id": "AV-1712",
+     "type": "AV",
+     "instance": 1712,
+     "name": "clamp 0..100 [AV-1712]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s210",
+     "id": "AV-1713",
+     "type": "AV",
+     "instance": 1713,
+     "name": "cooling loop (0 when disabled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s230",
+     "id": "BV-1659",
+     "type": "BV",
+     "instance": 1659,
+     "name": "Tz below heating setpoint (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s240",
+     "id": "BV-1660",
+     "type": "BV",
+     "instance": 1660,
+     "name": "Tz below heating setpoint",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s250",
+     "id": "BV-1661",
+     "type": "BV",
+     "instance": 1661,
+     "name": "Tz above heating setpoint (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s260",
+     "id": "BV-1662",
+     "type": "BV",
+     "instance": 1662,
+     "name": "Tz above heating setpoint",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s270",
+     "id": "BV-1663",
+     "type": "BV",
+     "instance": 1663,
+     "name": "heating loop output nonzero (prev scan) (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s280",
+     "id": "BV-1664",
+     "type": "BV",
+     "instance": 1664,
+     "name": "heating loop output nonzero (prev scan)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s290",
+     "id": "BV-1665",
+     "type": "BV",
+     "instance": 1665,
+     "name": "above setpoint and loop zero",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s300",
+     "id": "BV-1666",
+     "type": "BV",
+     "instance": 1666,
+     "name": "heating loop disable timer",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s310",
+     "id": "BV-1667",
+     "type": "BV",
+     "instance": 1667,
+     "name": "heating loop enabled",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s320",
+     "id": "AV-1714",
+     "type": "AV",
+     "instance": 1714,
+     "name": "Ki gated by enable",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s330",
+     "id": "AV-1715",
+     "type": "AV",
+     "instance": 1715,
+     "name": "heating PI (E = Thtg - Tz)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s340",
+     "id": "AV-1716",
+     "type": "AV",
+     "instance": 1716,
+     "name": "PID 50..100 -> 0..100 % [AV-1716]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s350",
+     "id": "AV-1717",
+     "type": "AV",
+     "instance": 1717,
+     "name": "clamp 0..100 [AV-1717]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s360",
+     "id": "AV-1718",
+     "type": "AV",
+     "instance": 1718,
+     "name": "heating loop (0 when disabled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s400",
+     "id": "BV-1668",
+     "type": "BV",
+     "instance": 1668,
+     "name": "cooling loop nonzero (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s410",
+     "id": "BV-1669",
+     "type": "BV",
+     "instance": 1669,
+     "name": "cooling loop nonzero",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s420",
+     "id": "BV-1670",
+     "type": "BV",
+     "instance": 1670,
+     "name": "heating loop nonzero (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s430",
+     "id": "BV-1671",
+     "type": "BV",
+     "instance": 1671,
+     "name": "heating loop nonzero",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s460",
+     "id": "AV-1719",
+     "type": "AV",
+     "instance": 1719,
+     "name": "heating / deadband",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s480",
+     "id": "AV-1720",
+     "type": "AV",
+     "instance": 1720,
+     "name": "Vmin (3.1.2 / 5.2.1.3.d)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s490",
+     "id": "AV-1721",
+     "type": "AV",
+     "instance": 1721,
+     "name": "Vmin* (5.2.1.3.e/f)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s500",
+     "id": "BV-1672",
+     "type": "BV",
+     "instance": 1672,
+     "name": "Occupied/Cooldown/Setup",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s510",
+     "id": "BV-1673",
+     "type": "BV",
+     "instance": 1673,
+     "name": "Warmup/Setback",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s540",
+     "id": "AV-1722",
+     "type": "AV",
+     "instance": 1722,
+     "name": "Vheat-max (3.1.2.1.b: = Vcool-max if not scheduled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s550",
+     "id": "AV-1723",
+     "type": "AV",
+     "instance": 1723,
+     "name": "Vcool-max in Warmup/Setback",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s570",
+     "id": "AV-1724",
+     "type": "AV",
+     "instance": 1724,
+     "name": "cooling loop -> minimum..cooling maximum (5.5.5.1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s580",
+     "id": "BV-1674",
+     "type": "BV",
+     "instance": 1674,
+     "name": "AHU SAT > room temperature (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s590",
+     "id": "BV-1675",
+     "type": "BV",
+     "instance": 1675,
+     "name": "AHU SAT > room temperature",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s600",
+     "id": "AV-1725",
+     "type": "AV",
+     "instance": 1725,
+     "name": "no higher than minimum endpoint [AV-1725]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s610",
+     "id": "AV-1726",
+     "type": "AV",
+     "instance": 1726,
+     "name": "cooling cap (5.5.5.1.a)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s620",
+     "id": "AV-1727",
+     "type": "AV",
+     "instance": 1727,
+     "name": "heating loop -> minimum..heating maximum (5.5.5.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s630",
+     "id": "AV-1728",
+     "type": "AV",
+     "instance": 1728,
+     "name": "Tz + 3 K",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s640",
+     "id": "BV-1676",
+     "type": "BV",
+     "instance": 1676,
+     "name": "AHU SAT < room temperature + 3 K (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s650",
+     "id": "BV-1677",
+     "type": "BV",
+     "instance": 1677,
+     "name": "AHU SAT < room temperature + 3 K",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s660",
+     "id": "AV-1729",
+     "type": "AV",
+     "instance": 1729,
+     "name": "no higher than minimum endpoint [AV-1729]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s670",
+     "id": "AV-1730",
+     "type": "AV",
+     "instance": 1730,
+     "name": "heating cap (5.5.5.3.a)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s680",
+     "id": "AV-1731",
+     "type": "AV",
+     "instance": 1731,
+     "name": "deadband = minimum (5.5.5.2)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s690",
+     "id": "AV-1732",
+     "type": "AV",
+     "instance": 1732,
+     "name": "airflow by Zone State",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "vspt_pre",
+     "id": "AV-1733",
+     "type": "AV",
+     "instance": 1733,
+     "name": "Active airflow setpoint before TAV (to zones area TAV program)",
+     "unit": "L/s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s710",
+     "id": "AV-1734",
+     "type": "AV",
+     "instance": 1734,
+     "name": "TAV overrides Vspt (5.2.2.2)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ovr_flow",
+     "id": "AV-1735",
+     "type": "AV",
+     "instance": 1735,
+     "name": "Override: airflow setpoint (0 none, 1 zero, 2 Vcool-max, 3 Vmin)",
+     "unit": "enum",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g_ovr_flow",
+     "id": "AV-1736",
+     "type": "AV",
+     "instance": 1736,
+     "name": "Zone Group override: airflow setpoint",
+     "unit": "enum",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "prev_ovr_flow",
+     "id": "AV-1737",
+     "type": "AV",
+     "instance": 1737,
+     "name": "previous Zone Group override: airflow setpoint",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s720",
+     "id": "AV-1738",
+     "type": "AV",
+     "instance": 1738,
+     "name": "group - previous [AV-1738]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s730",
+     "id": "BV-1678",
+     "type": "BV",
+     "instance": 1678,
+     "name": "unchanged [BV-1678]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s740",
+     "id": "BV-1679",
+     "type": "BV",
+     "instance": 1679,
+     "name": "zone group switch changed (ovr_flow)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "ovr_damper",
+     "id": "AV-1739",
+     "type": "AV",
+     "instance": 1739,
+     "name": "Override: damper (0 none, 1 closed, 2 open)",
+     "unit": "enum",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g_ovr_damper",
+     "id": "AV-1740",
+     "type": "AV",
+     "instance": 1740,
+     "name": "Zone Group override: damper",
+     "unit": "enum",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "prev_ovr_damper",
+     "id": "AV-1741",
+     "type": "AV",
+     "instance": 1741,
+     "name": "previous Zone Group override: damper",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s760",
+     "id": "AV-1742",
+     "type": "AV",
+     "instance": 1742,
+     "name": "group - previous [AV-1742]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s770",
+     "id": "BV-1680",
+     "type": "BV",
+     "instance": 1680,
+     "name": "unchanged [BV-1680]",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s780",
+     "id": "BV-1681",
+     "type": "BV",
+     "instance": 1681,
+     "name": "zone group switch changed (ovr_damper)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s800",
+     "id": "BV-1682",
+     "type": "BV",
+     "instance": 1682,
+     "name": "override: zero",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s810",
+     "id": "BV-1683",
+     "type": "BV",
+     "instance": 1683,
+     "name": "override: Vcool-max",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s820",
+     "id": "BV-1684",
+     "type": "BV",
+     "instance": 1684,
+     "name": "override: Vmin",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s830",
+     "id": "AV-1743",
+     "type": "AV",
+     "instance": 1743,
+     "name": "override 3",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s840",
+     "id": "AV-1744",
+     "type": "AV",
+     "instance": 1744,
+     "name": "override 2",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s850",
+     "id": "AV-1745",
+     "type": "AV",
+     "instance": 1745,
+     "name": "override 1",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s870",
+     "id": "AV-1746",
+     "type": "AV",
+     "instance": 1746,
+     "name": "normalising flow (guard)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s880",
+     "id": "AV-1747",
+     "type": "AV",
+     "instance": 1747,
+     "name": "Vspt / Vcool-max",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s890",
+     "id": "AV-1748",
+     "type": "AV",
+     "instance": 1748,
+     "name": "Vspt %",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s900",
+     "id": "AV-1749",
+     "type": "AV",
+     "instance": 1749,
+     "name": "Vact / Vcool-max",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s910",
+     "id": "AV-1750",
+     "type": "AV",
+     "instance": 1750,
+     "name": "Vact %",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s920",
+     "id": "BV-1685",
+     "type": "BV",
+     "instance": 1685,
+     "name": "airflow setpoint > 0 (inclusive test)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s930",
+     "id": "BV-1686",
+     "type": "BV",
+     "instance": 1686,
+     "name": "airflow setpoint > 0",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s940",
+     "id": "BV-1687",
+     "type": "BV",
+     "instance": 1687,
+     "name": "damper loop enabled: setpoint > 0, not in a TAV closed period (5.2.2.1.f) and AHU supply fan proven ON (5.1.2, no windup)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s950",
+     "id": "AV-1751",
+     "type": "AV",
+     "instance": 1751,
+     "name": "Ki gated by setpoint > 0",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s960",
+     "id": "AV-1752",
+     "type": "AV",
+     "instance": 1752,
+     "name": "last open position -> integral start",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s970",
+     "id": "AV-1753",
+     "type": "AV",
+     "instance": 1753,
+     "name": "PID start value: last open-period position in TAV (5.2.2.1.f), else neutral (5.1.3)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s980",
+     "id": "AV-1754",
+     "type": "AV",
+     "instance": 1754,
+     "name": "damper PI (E = Vspt - Vact)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s990",
+     "id": "AV-1755",
+     "type": "AV",
+     "instance": 1755,
+     "name": "2P-LC 990",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1000",
+     "id": "AV-1756",
+     "type": "AV",
+     "instance": 1756,
+     "name": "clamp",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1010",
+     "id": "AV-1757",
+     "type": "AV",
+     "instance": 1757,
+     "name": "damper loop (0 when setpoint 0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1020",
+     "id": "AV-1758",
+     "type": "AV",
+     "instance": 1758,
+     "name": "TAV rate per second",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1030",
+     "id": "AV-1759",
+     "type": "AV",
+     "instance": 1759,
+     "name": "damper rate: unlimited while TAV (5.2.2.1.f)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1040",
+     "id": "AV-1760",
+     "type": "AV",
+     "instance": 1760,
+     "name": "damper rate limit (5.1.9; output 0 immediately when disabled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1050",
+     "id": "BV-1688",
+     "type": "BV",
+     "instance": 1688,
+     "name": "override: closed",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1060",
+     "id": "BV-1689",
+     "type": "BV",
+     "instance": 1689,
+     "name": "override: open",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    },
+    {
+     "key": "g36_vav_co_loops:s1070",
+     "id": "AV-1761",
+     "type": "AV",
+     "instance": 1761,
+     "name": "override open",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36_vav_co_loops"
+    }
+   ],
+   "steps": [
+    {
+     "id": "vav_loops.01",
+     "text": "occupied, Tz between 21 and 24, P-only loops, rate limit off",
+     "operator": null,
+     "writes": [
+      {
+       "key": "mode",
+       "value": 1
+      },
+      {
+       "key": "win_open",
+       "value": 0
+      },
+      {
+       "key": "dl_level",
+       "value": 0
+      },
+      {
+       "key": "adj_clg",
+       "value": 0
+      },
+      {
+       "key": "adj_htg",
+       "value": 0
+      },
+      {
+       "key": "tz",
+       "value": 22.5
+      },
+      {
+       "key": "ki_c",
+       "value": 0
+      },
+      {
+       "key": "ki_h",
+       "value": 0
+      },
+      {
+       "key": "ki_d",
+       "value": 0
+      },
+      {
+       "key": "rate",
+       "value": 100000
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_h",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "deadband = 2",
+       "ref_id": null,
+       "expect": 2.0
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.02",
+     "text": "Tz 1 K above the cooling setpoint",
+     "operator": null,
+     "writes": [
+      {
+       "key": "tz",
+       "value": 25
+      }
+     ],
+     "wait_s": 8,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "E = 1 K x Kp 25 -> PID 75 -> 50 %",
+       "ref_id": null,
+       "expect": 50.0
+      },
+      {
+       "key": "loop_h",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "cooling = 3",
+       "ref_id": null,
+       "expect": 3.0
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.03",
+     "text": "Tz 2 K above",
+     "operator": null,
+     "writes": [
+      {
+       "key": "tz",
+       "value": 26
+      }
+     ],
+     "wait_s": 8,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "100 % (clamped)",
+       "ref_id": null,
+       "expect": 100.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "",
+       "ref_id": null,
+       "expect": 3.0
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.04",
+     "text": "Tz 1 K below the heating setpoint",
+     "operator": null,
+     "writes": [
+      {
+       "key": "tz",
+       "value": 20
+      }
+     ],
+     "wait_s": 8,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "wrong side of the setpoint: 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_h",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Thtg 21 - 20 = 1 K -> 50 %",
+       "ref_id": null,
+       "expect": 50.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "heating = 1",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.05",
+     "text": "back to deadband",
+     "operator": null,
+     "writes": [
+      {
+       "key": "tz",
+       "value": 22.5
+      }
+     ],
+     "wait_s": 8,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_h",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 2.0
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.06",
+     "text": "rate limit 25 %/min on, Tz 2 K above (start)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rate",
+       "value": 25
+      },
+      {
+       "key": "tz",
+       "value": 26
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 4.0,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "Restrictor 25 %/min = 0.417 per s: after ~3 s about 1 %",
+       "ref_id": null,
+       "expect": 1.25
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.07",
+     "text": "Restrictor slope check: 30 s later",
+     "operator": null,
+     "writes": [],
+     "wait_s": 30,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 4.0,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "~14 % after ~33 s (0.417 per second); a per-cycle Restrictor would be at 100 %",
+       "ref_id": null,
+       "expect": 13.75
+      }
+     ]
+    },
+    {
+     "id": "vav_loops.08",
+     "text": "release: rate limit off, deadband",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rate",
+       "value": 100000
+      },
+      {
+       "key": "tz",
+       "value": 22.5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "vav_loops.09",
+     "text": "settle",
+     "operator": null,
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_c",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "back to 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_h",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "state",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 2.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Loop % = 2 x Kp x E with Ki 0; state 1 heating / 2 deadband / 3 cooling; the last two steps exercise the Restrictor rate limit (U05)."
+   ],
+   "timing": {
+    "total_wait_s": 80,
+    "est_total_s": 168,
+    "writes": 18,
+    "steps": 9
+   }
+  }
+ ]
+}

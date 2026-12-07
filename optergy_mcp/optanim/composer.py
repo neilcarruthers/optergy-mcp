@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import sys
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, "sprites")
@@ -184,17 +185,25 @@ def list_items():
             if not os.path.isdir(cd):
                 continue
             for f in sorted(os.listdir(cd)):
-                if f.endswith(".json") and os.path.exists(os.path.join(cd, f[:-5] + ".png")):
+                if f.endswith(".json") and not f.endswith(".meta.json") and os.path.exists(os.path.join(cd, f[:-5] + ".png")):
+                    sid = f[:-5]
                     with open(os.path.join(cd, f)) as fh:
-                        out.setdefault(f[:-5], {"category": cat, "anchors": json.load(fh), "png": os.path.join(cd, f[:-5] + ".png")})
+                        item = {"category": cat, "anchors": json.load(fh), "png": os.path.join(cd, sid + ".png"),
+                                "title": sid.replace("_", " "), "anims": []}
+                    meta = os.path.join(cd, sid + ".meta.json")
+                    if os.path.exists(meta):
+                        with open(meta) as fh:
+                            m = json.load(fh)
+                        item["title"], item["anims"] = m.get("title", item["title"]), m.get("anims", [])
+                    out.setdefault(sid, item)
     return out
 
 
-def load_item(item):
+def load_item(item, with_meta=False):
     hit = list_items().get(item)
     if not hit:
         raise LayoutError(f"unknown sprite {item!r}; known: {', '.join(sorted(list_items()))}")
-    return hit["png"], hit["anchors"]
+    return (hit["png"], hit["anchors"], hit["anims"]) if with_meta else (hit["png"], hit["anchors"])
 
 
 def px(an, x, y, s):
@@ -373,9 +382,12 @@ def compose(layout, outdir):
 
     nozzles = {}  # "<sprite id>.<anchor>" -> canvas point, for pipes to snap to
     for sp in layout.get("sprites", []):
-        png, anchors = load_item(sp["item"])
+        png, anchors, default_anims = load_item(sp["item"], with_meta=True)
         x, y, s = sp["x"], sp["y"], sp["size"]
         sid = sp.get("id") or sp.get("label") or sp["item"]
+        if sp.get("bind") is not None:  # one point drives every animation the sprite lists (e.g. pump status)
+            sp = {**sp, "anim": {**{a.split(":")[1]: {"kind": a.split(":")[0], "point": sp["bind"]}
+                                    for a in default_anims}, **(sp.get("anim") or {})}}
         for aname, an in anchors.items():
             cx, cy = x + s / 2, y + s / 2
             if "seg" in an:  # connection = the visible nozzle tip: walk in along the seg until the sprite is opaque
@@ -470,6 +482,18 @@ def compose(layout, outdir):
         q = f"d={cm.get('device', dev)}&o={cm.get('o', 2)}&i={cm.get('i', 12)}&n={cm.get('label', 'P864')}"
         widgets.append({"type": "html", "url": f"/images/{folder}/comms.svg?{q}", "x": cm["x"], "y": cm["y"],
                         "w": cm.get("w", 150), "h": cm.get("h", 20), "layer": 40, "title": "Comms"})
+    for ch in layout.get("charts", []):  # live mini trend (chart.svg); history kept per browser
+        o, i = _ref(ch["point"], "chart")
+        q = f"p={ch.get('device', dev)}%7C{o}%7C{i}%7C85%7C-1&u={quote(ch.get('unit', ''))}&m={int(ch.get('minutes', 120))}"
+        widgets.append({"type": "html", "url": f"/images/{folder}/chart.svg?{q}", "x": ch["x"], "y": ch["y"],
+                        "w": ch.get("w", 360), "h": ch.get("h", 160), "layer": 35, "title": ch.get("title", "Trend")})
+    for ck in layout.get("clocks", []):
+        widgets.append({"type": "html", "url": f"/images/{folder}/clock.svg?l={ck.get('locale', 'en-CA')}", "x": ck["x"],
+                        "y": ck["y"], "w": ck.get("w", 320), "h": ck.get("h", 90), "layer": 35, "title": "Clock"})
+    for tk in layout.get("tickers", []):
+        msgs = ";;".join(f"{a}|{b}" for a, b in tk.get("messages", []))
+        widgets.append({"type": "html", "url": f"/images/{folder}/ticker.svg?m={quote(msgs)}", "x": tk["x"], "y": tk["y"],
+                        "w": tk.get("w", 600), "h": tk.get("h", 110), "layer": 35, "title": "Notices"})
     for w in layout.get("widgets", []):
         widgets.append({"device": dev, **w})
     spec = {"name": name, "title": layout.get("title", name), "device": dev if dev is not None else -1,

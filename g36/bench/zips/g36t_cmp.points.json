@@ -1,0 +1,57 @@
+[
+ {
+  "id": "AV-1800",
+  "role": "in",
+  "key": "plus",
+  "name": "g36t_cmp - plus input",
+  "unit": "",
+  "default": 5,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_cmp"
+ },
+ {
+  "id": "AV-1801",
+  "role": "in",
+  "key": "minus",
+  "name": "g36t_cmp - minus input",
+  "unit": "",
+  "default": 10,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_cmp"
+ },
+ {
+  "id": "AV-1802",
+  "role": "in",
+  "key": "tdb",
+  "name": "g36t_cmp - trigger deadband",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_cmp"
+ },
+ {
+  "id": "AV-1803",
+  "role": "in",
+  "key": "rdb",
+  "name": "g36t_cmp - reset deadband",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_cmp"
+ },
+ {
+  "id": "BV-1800",
+  "role": "out",
+  "key": "q",
+  "name": "g36t_cmp - comparator output",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_cmp"
+ }
+]

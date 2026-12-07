@@ -1,0 +1,1821 @@
+{
+ "project": {
+  "name": "g36_vav_co_loops",
+  "title": "G36 VAV terminal unit cooling only - loops, endpoints, airflow, damper",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "Zone temperature",
+     "point": "AV-1676"
+    },
+    {
+     "type": "Input",
+     "name": "Zone cooling setpoint (active)",
+     "point": "AV-1672"
+    },
+    {
+     "type": "Input",
+     "name": "Zone heating setpoint (active)",
+     "point": "AV-1673"
+    },
+    {
+     "type": "Input",
+     "name": "Zone group mode (1 Occ,2 WarmUp,3 CoolDown,4 Setback,5 Setup,6 Unocc)",
+     "point": "AV-1621"
+    },
+    {
+     "type": "Input",
+     "name": "Discharge airflow (measured)",
+     "point": "AV-1677"
+    },
+    {
+     "type": "Input",
+     "name": "AHU supply air temperature (measured)",
+     "point": "AV-1678"
+    },
+    {
+     "type": "Input",
+     "name": "AHU supply fan proven ON",
+     "point": "BV-1636"
+    },
+    {
+     "type": "Input",
+     "name": "Zone minimum airflow Vmin (from 5.2 ventilation)",
+     "point": "AV-1679"
+    },
+    {
+     "type": "Input",
+     "name": "Occupied minimum airflow Vmin* (from 5.2 ventilation)",
+     "point": "AV-1680"
+    },
+    {
+     "type": "Input",
+     "name": "Time-averaged ventilation (PWM) active, 5.2.2",
+     "point": "BV-1637"
+    },
+    {
+     "type": "Input",
+     "name": "TAV airflow setpoint Vspt* (5.2.2.2)",
+     "point": "AV-1681"
+    },
+    {
+     "type": "Input",
+     "name": "TAV closed period active (5.2.2.1.f)",
+     "point": "BV-1638"
+    },
+    {
+     "type": "Input",
+     "name": "Damper position of the previous TAV open period (5.2.2.1.f)",
+     "point": "AV-1682"
+    },
+    {
+     "type": "Input",
+     "name": "Cooling loop output from the zones area (used when ext_loops = 1)",
+     "point": "AV-1683"
+    },
+    {
+     "type": "Input",
+     "name": "Heating loop output from the zones area (used when ext_loops = 1)",
+     "point": "AV-1684"
+    },
+    {
+     "type": "Input",
+     "name": "Cooling loop Kp (Default Value - 25)",
+     "point": "AV-1685"
+    },
+    {
+     "type": "Input",
+     "name": "Cooling loop Ki (Default Value - 2)",
+     "point": "AV-1686"
+    },
+    {
+     "type": "Input",
+     "name": "Heating loop Kp (Default Value - 25)",
+     "point": "AV-1687"
+    },
+    {
+     "type": "Input",
+     "name": "Heating loop Ki (Default Value - 2)",
+     "point": "AV-1688"
+    },
+    {
+     "type": "Input",
+     "name": "Loop output max rate of change (Default Value - 25)",
+     "point": "AV-1689"
+    },
+    {
+     "type": "Input",
+     "name": "Loop disable delay (zero output, wrong side of setpoint) (Default Value - 30)",
+     "point": "AV-1690"
+    },
+    {
+     "type": "Input",
+     "name": "Vcool-max (designer) (Default Value - 300)",
+     "point": "AV-1691"
+    },
+    {
+     "type": "Input",
+     "name": "Vheat-max (designer) (Default Value - 150)",
+     "point": "AV-1692"
+    },
+    {
+     "type": "Input",
+     "name": "Vmin scheduled (designer; used when ventilation inputs are not wired) (Default Value - 60)",
+     "point": "AV-1693"
+    },
+    {
+     "type": "Input",
+     "name": "Use Vmin/Vmin* inputs from 5.2 ventilation (1) or the scheduled Vmin (0) (Default Value - 0)",
+     "point": "BV-1639"
+    },
+    {
+     "type": "Input",
+     "name": "Heating SAT / DAT margin above room temperature (Default Value - 3)",
+     "point": "AV-1694"
+    },
+    {
+     "type": "Input",
+     "name": "Damper airflow loop Kp (Default Value - 0.5)",
+     "point": "AV-1695"
+    },
+    {
+     "type": "Input",
+     "name": "Damper airflow loop Ki (Default Value - 2)",
+     "point": "AV-1696"
+    },
+    {
+     "type": "Input",
+     "name": "Damper rate limit while TAV (PWM) is active (Default Value - 100000)",
+     "point": "AV-1697"
+    },
+    {
+     "type": "Input",
+     "name": "Take cooling/heating loops from the zones area (1) or use this program's own loops (0) (Default Value - 0)",
+     "point": "BV-1640"
+    },
+    {
+     "type": "Input",
+     "name": "Vheat-max is scheduled (1) / not scheduled so Vheat-max = Vcool-max (0) (Default Value - 0)",
+     "point": "BV-1641"
+    },
+    {
+     "type": "Output",
+     "name": "Cooling loop output",
+     "point": "AV-1698"
+    },
+    {
+     "type": "Output",
+     "name": "Heating loop output",
+     "point": "AV-1699"
+    },
+    {
+     "type": "Output",
+     "name": "Zone State is cooling",
+     "point": "BV-1642"
+    },
+    {
+     "type": "Output",
+     "name": "Zone State is heating",
+     "point": "BV-1643"
+    },
+    {
+     "type": "Output",
+     "name": "Zone State (1 Heating, 2 Deadband, 3 Cooling)",
+     "point": "AV-1700"
+    },
+    {
+     "type": "Output",
+     "name": "Endpoint: cooling maximum",
+     "point": "AV-1701"
+    },
+    {
+     "type": "Output",
+     "name": "Endpoint: minimum",
+     "point": "AV-1702"
+    },
+    {
+     "type": "Output",
+     "name": "Endpoint: heating maximum",
+     "point": "AV-1703"
+    },
+    {
+     "type": "Output",
+     "name": "Active airflow setpoint",
+     "point": "AV-1704"
+    },
+    {
+     "type": "Output",
+     "name": "VAV damper position command",
+     "point": "AV-1705"
+    }
+   ]
+  },
+  {
+   "name": "modes",
+   "title": "Modes",
+   "blocks": [
+    {
+     "type": "Within",
+     "seq": 10,
+     "name": "mode = Occupied",
+     "inputs": {
+      "High Limit": "1",
+      "Input": "AV-1621",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "BV-1644"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    },
+    {
+     "type": "Within",
+     "seq": 20,
+     "name": "mode = Warmup",
+     "inputs": {
+      "High Limit": "2",
+      "Input": "AV-1621",
+      "Low Limit": "2"
+     },
+     "outputs": {
+      "Output": "BV-1645"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    },
+    {
+     "type": "Within",
+     "seq": 30,
+     "name": "mode = Cooldown",
+     "inputs": {
+      "High Limit": "3",
+      "Input": "AV-1621",
+      "Low Limit": "3"
+     },
+     "outputs": {
+      "Output": "BV-1646"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    },
+    {
+     "type": "Within",
+     "seq": 40,
+     "name": "mode = Setback",
+     "inputs": {
+      "High Limit": "4",
+      "Input": "AV-1621",
+      "Low Limit": "4"
+     },
+     "outputs": {
+      "Output": "BV-1647"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    },
+    {
+     "type": "Within",
+     "seq": 50,
+     "name": "mode = Setup",
+     "inputs": {
+      "High Limit": "5",
+      "Input": "AV-1621",
+      "Low Limit": "5"
+     },
+     "outputs": {
+      "Output": "BV-1648"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    },
+    {
+     "type": "Within",
+     "seq": 60,
+     "name": "mode = Unoccupied",
+     "inputs": {
+      "High Limit": "6",
+      "Input": "AV-1621",
+      "Low Limit": "6"
+     },
+     "outputs": {
+      "Output": "BV-1649"
+     },
+     "note": "5.4.6 (zone group mode -> mode flags)"
+    }
+   ]
+  },
+  {
+   "name": "loops",
+   "title": "Loops",
+   "blocks": [
+    {
+     "type": "Division",
+     "seq": 70,
+     "name": "rate limit per second (min -> s conversion)",
+     "inputs": {
+      "Input": "AV-1689",
+      "Divisor": "60"
+     },
+     "outputs": {
+      "Output": "AV-1708"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 80,
+     "name": "Tz above cooling setpoint (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1672",
+      "Input": "AV-1676",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1650"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 90,
+     "name": "Tz above cooling setpoint",
+     "inputs": {
+      "Input 1": "!BV-1650",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1651"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 100,
+     "name": "Tz below cooling setpoint (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1676",
+      "Input": "AV-1672",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1652"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 110,
+     "name": "Tz below cooling setpoint",
+     "inputs": {
+      "Input 1": "!BV-1652",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1653"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 120,
+     "name": "cooling loop output nonzero (prev scan) (inclusive test)",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1706",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1654"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 130,
+     "name": "cooling loop output nonzero (prev scan)",
+     "inputs": {
+      "Input 1": "!BV-1654",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1655"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "AndGate",
+     "seq": 140,
+     "name": "below setpoint and loop zero",
+     "inputs": {
+      "Input 1": "BV-1653",
+      "Input 2": "!BV-1655"
+     },
+     "outputs": {
+      "Output": "BV-1656"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 150,
+     "name": "cooling loop disable timer",
+     "inputs": {
+      "Delay (sec)": "AV-1690",
+      "Input": "BV-1656"
+     },
+     "outputs": {
+      "Output": "BV-1657"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "LatchGate",
+     "seq": 160,
+     "name": "cooling loop enabled",
+     "inputs": {
+      "SET": "BV-1651",
+      "RESET": "BV-1657"
+     },
+     "outputs": {
+      "Output": "BV-1658"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 170,
+     "name": "Ki gated by enable (zero Ki parks integral at STUP = neutral, 5.1.3)",
+     "inputs": {
+      "Control": "BV-1658",
+      "ON": "AV-1686",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1709"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "PID",
+     "seq": 180,
+     "name": "cooling PI (E = Tz - Tclg)",
+     "inputs": {
+      "Kp": "AV-1685",
+      "Ki": "AV-1709",
+      "Kd": "0",
+      "SP": "AV-1672",
+      "FB": "AV-1676",
+      "I max": "50",
+      "I lim": "50",
+      "STUP": "0",
+      "Reset": "0"
+     },
+     "outputs": {
+      "Output": "AV-1710"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 190,
+     "name": "PID 50..100 -> 0..100 %",
+     "inputs": {
+      "Input": "AV-1710",
+      "OUT1": "0",
+      "IN1": "50",
+      "OUT2": "100",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1711"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 200,
+     "name": "clamp 0..100",
+     "inputs": {
+      "High Limit": "100",
+      "Input": "AV-1711",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1712"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 210,
+     "name": "cooling loop (0 when disabled)",
+     "inputs": {
+      "Control": "BV-1658",
+      "ON": "AV-1712",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1713"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "RestrictorBlock",
+     "seq": 220,
+     "name": "cooling loop rate limit",
+     "inputs": {
+      "Analog Data Input": "AV-1713",
+      "Binary Reset Input": "1",
+      "Maximum Up Count": "AV-1708",
+      "Maximum Down Count": "AV-1708"
+     },
+     "outputs": {
+      "Output": "AV-1706"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 230,
+     "name": "Tz below heating setpoint (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1676",
+      "Input": "AV-1673",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1659"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 240,
+     "name": "Tz below heating setpoint",
+     "inputs": {
+      "Input 1": "!BV-1659",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1660"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 250,
+     "name": "Tz above heating setpoint (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1673",
+      "Input": "AV-1676",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1661"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 260,
+     "name": "Tz above heating setpoint",
+     "inputs": {
+      "Input 1": "!BV-1661",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1662"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Within",
+     "seq": 270,
+     "name": "heating loop output nonzero (prev scan) (inclusive test)",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1707",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1663"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "OrGate",
+     "seq": 280,
+     "name": "heating loop output nonzero (prev scan)",
+     "inputs": {
+      "Input 1": "!BV-1663",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1664"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "AndGate",
+     "seq": 290,
+     "name": "above setpoint and loop zero",
+     "inputs": {
+      "Input 1": "BV-1662",
+      "Input 2": "!BV-1664"
+     },
+     "outputs": {
+      "Output": "BV-1665"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 300,
+     "name": "heating loop disable timer",
+     "inputs": {
+      "Delay (sec)": "AV-1690",
+      "Input": "BV-1665"
+     },
+     "outputs": {
+      "Output": "BV-1666"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "LatchGate",
+     "seq": 310,
+     "name": "heating loop enabled",
+     "inputs": {
+      "SET": "BV-1660",
+      "RESET": "BV-1666"
+     },
+     "outputs": {
+      "Output": "BV-1667"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 320,
+     "name": "Ki gated by enable",
+     "inputs": {
+      "Control": "BV-1667",
+      "ON": "AV-1688",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1714"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "PID",
+     "seq": 330,
+     "name": "heating PI (E = Thtg - Tz)",
+     "inputs": {
+      "Kp": "AV-1687",
+      "Ki": "AV-1714",
+      "Kd": "0",
+      "SP": "AV-1676",
+      "FB": "AV-1673",
+      "I max": "50",
+      "I lim": "50",
+      "STUP": "0",
+      "Reset": "0"
+     },
+     "outputs": {
+      "Output": "AV-1715"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 340,
+     "name": "PID 50..100 -> 0..100 %",
+     "inputs": {
+      "Input": "AV-1715",
+      "OUT1": "0",
+      "IN1": "50",
+      "OUT2": "100",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1716"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 350,
+     "name": "clamp 0..100",
+     "inputs": {
+      "High Limit": "100",
+      "Input": "AV-1716",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1717"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 360,
+     "name": "heating loop (0 when disabled)",
+     "inputs": {
+      "Control": "BV-1667",
+      "ON": "AV-1717",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1718"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "RestrictorBlock",
+     "seq": 370,
+     "name": "heating loop rate limit",
+     "inputs": {
+      "Analog Data Input": "AV-1718",
+      "Binary Reset Input": "1",
+      "Maximum Up Count": "AV-1708",
+      "Maximum Down Count": "AV-1708"
+     },
+     "outputs": {
+      "Output": "AV-1707"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 380,
+     "name": "cooling loop (own, or zones-area loop when ext_loops = 1)",
+     "inputs": {
+      "Control": "BV-1640",
+      "ON": "AV-1683",
+      "OFF": "AV-1706"
+     },
+     "outputs": {
+      "Output": "AV-1698"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    },
+    {
+     "type": "Switch",
+     "seq": 390,
+     "name": "heating loop (own, or zones-area loop when ext_loops = 1)",
+     "inputs": {
+      "Control": "BV-1640",
+      "ON": "AV-1684",
+      "OFF": "AV-1707"
+     },
+     "outputs": {
+      "Output": "AV-1699"
+     },
+     "note": "5.3.4.1-5.3.4.4, 5.1.3, 5.1.9"
+    }
+   ]
+  },
+  {
+   "name": "zone_state",
+   "title": "Zone State",
+   "blocks": [
+    {
+     "type": "Within",
+     "seq": 400,
+     "name": "cooling loop nonzero (inclusive test)",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1698",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1668"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "OrGate",
+     "seq": 410,
+     "name": "cooling loop nonzero",
+     "inputs": {
+      "Input 1": "!BV-1668",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1669"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "Within",
+     "seq": 420,
+     "name": "heating loop nonzero (inclusive test)",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1699",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1670"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "OrGate",
+     "seq": 430,
+     "name": "heating loop nonzero",
+     "inputs": {
+      "Input 1": "!BV-1670",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1671"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "AndGate",
+     "seq": 440,
+     "name": "Zone State cooling (5.3.5.2)",
+     "inputs": {
+      "Input 1": "BV-1669",
+      "Input 2": "!BV-1671"
+     },
+     "outputs": {
+      "Output": "BV-1642"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "AndGate",
+     "seq": 450,
+     "name": "Zone State heating (5.3.5.1)",
+     "inputs": {
+      "Input 1": "BV-1671",
+      "Input 2": "!BV-1669"
+     },
+     "outputs": {
+      "Output": "BV-1643"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "Switch",
+     "seq": 460,
+     "name": "heating / deadband",
+     "inputs": {
+      "Control": "BV-1643",
+      "ON": "1",
+      "OFF": "2"
+     },
+     "outputs": {
+      "Output": "AV-1719"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    },
+    {
+     "type": "Switch",
+     "seq": 470,
+     "name": "Zone State (5.3.5.3 deadband otherwise)",
+     "inputs": {
+      "Control": "BV-1642",
+      "ON": "3",
+      "OFF": "AV-1719"
+     },
+     "outputs": {
+      "Output": "AV-1700"
+     },
+     "note": "5.3.5.1-5.3.5.3"
+    }
+   ]
+  },
+  {
+   "name": "endpoints",
+   "title": "Endpoints",
+   "blocks": [
+    {
+     "type": "Switch",
+     "seq": 480,
+     "name": "Vmin (3.1.2 / 5.2.1.3.d)",
+     "inputs": {
+      "Control": "BV-1639",
+      "ON": "AV-1679",
+      "OFF": "AV-1693"
+     },
+     "outputs": {
+      "Output": "AV-1720"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 490,
+     "name": "Vmin* (5.2.1.3.e/f)",
+     "inputs": {
+      "Control": "BV-1639",
+      "ON": "AV-1680",
+      "OFF": "AV-1693"
+     },
+     "outputs": {
+      "Output": "AV-1721"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "OrGate",
+     "seq": 500,
+     "name": "Occupied/Cooldown/Setup",
+     "inputs": {
+      "Input 1": "BV-1644",
+      "Input 2": "BV-1646",
+      "Input 3": "BV-1648"
+     },
+     "outputs": {
+      "Output": "BV-1672"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "OrGate",
+     "seq": 510,
+     "name": "Warmup/Setback",
+     "inputs": {
+      "Input 1": "BV-1645",
+      "Input 2": "BV-1647"
+     },
+     "outputs": {
+      "Output": "BV-1673"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 520,
+     "name": "Cooling maximum: Vcool-max (Occ,Cooldown,Setup) else 0",
+     "inputs": {
+      "Control": "BV-1672",
+      "ON": "AV-1691",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1701"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 530,
+     "name": "Minimum: Vmin* (Occ) else 0",
+     "inputs": {
+      "Control": "BV-1644",
+      "ON": "AV-1721",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1702"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 540,
+     "name": "Vheat-max (3.1.2.1.b: = Vcool-max if not scheduled)",
+     "inputs": {
+      "Control": "BV-1641",
+      "ON": "AV-1692",
+      "OFF": "AV-1691"
+     },
+     "outputs": {
+      "Output": "AV-1722"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 550,
+     "name": "Vcool-max in Warmup/Setback",
+     "inputs": {
+      "Control": "BV-1673",
+      "ON": "AV-1691",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1723"
+     },
+     "note": "Table 5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 560,
+     "name": "Heating maximum: Vheat-max (Occ), Vcool-max (Warmup,Setback), 0 else",
+     "inputs": {
+      "Control": "BV-1644",
+      "ON": "AV-1722",
+      "OFF": "AV-1723"
+     },
+     "outputs": {
+      "Output": "AV-1703"
+     },
+     "note": "Table 5.5.4"
+    }
+   ]
+  },
+  {
+   "name": "airflow",
+   "title": "Airflow",
+   "blocks": [
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 570,
+     "name": "cooling loop -> minimum..cooling maximum (5.5.5.1)",
+     "inputs": {
+      "Input": "AV-1698",
+      "OUT1": "AV-1702",
+      "IN1": "0",
+      "OUT2": "AV-1701",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1724"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Within",
+     "seq": 580,
+     "name": "AHU SAT > room temperature (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1676",
+      "Input": "AV-1678",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1674"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "OrGate",
+     "seq": 590,
+     "name": "AHU SAT > room temperature",
+     "inputs": {
+      "Input 1": "!BV-1674",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1675"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 600,
+     "name": "no higher than minimum endpoint",
+     "inputs": {
+      "High Limit": "AV-1702",
+      "Input": "AV-1724",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1725"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Switch",
+     "seq": 610,
+     "name": "cooling cap (5.5.5.1.a)",
+     "inputs": {
+      "Control": "BV-1675",
+      "ON": "AV-1725",
+      "OFF": "AV-1724"
+     },
+     "outputs": {
+      "Output": "AV-1726"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 620,
+     "name": "heating loop -> minimum..heating maximum (5.5.5.3)",
+     "inputs": {
+      "Input": "AV-1699",
+      "OUT1": "AV-1702",
+      "IN1": "0",
+      "OUT2": "AV-1703",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1727"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Addition",
+     "seq": 630,
+     "name": "Tz + 3 K",
+     "inputs": {
+      "Input 1": "AV-1676",
+      "Input 2": "AV-1694"
+     },
+     "outputs": {
+      "Output": "AV-1728"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Within",
+     "seq": 640,
+     "name": "AHU SAT < room temperature + 3 K (inclusive test)",
+     "inputs": {
+      "High Limit": "AV-1678",
+      "Input": "AV-1728",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1676"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "OrGate",
+     "seq": 650,
+     "name": "AHU SAT < room temperature + 3 K",
+     "inputs": {
+      "Input 1": "!BV-1676",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1677"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 660,
+     "name": "no higher than minimum endpoint",
+     "inputs": {
+      "High Limit": "AV-1702",
+      "Input": "AV-1727",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1729"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Switch",
+     "seq": 670,
+     "name": "heating cap (5.5.5.3.a)",
+     "inputs": {
+      "Control": "BV-1677",
+      "ON": "AV-1729",
+      "OFF": "AV-1727"
+     },
+     "outputs": {
+      "Output": "AV-1730"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Switch",
+     "seq": 680,
+     "name": "deadband = minimum (5.5.5.2)",
+     "inputs": {
+      "Control": "BV-1643",
+      "ON": "AV-1730",
+      "OFF": "AV-1702"
+     },
+     "outputs": {
+      "Output": "AV-1731"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Switch",
+     "seq": 690,
+     "name": "airflow by Zone State",
+     "inputs": {
+      "Control": "BV-1642",
+      "ON": "AV-1726",
+      "OFF": "AV-1731"
+     },
+     "outputs": {
+      "Output": "AV-1732"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Output",
+     "name": "Active airflow setpoint before TAV (to zones area TAV program)",
+     "point": "AV-1733"
+    },
+    {
+     "type": "TransferData",
+     "seq": 700,
+     "name": "Vspt before TAV / overrides",
+     "inputs": {
+      "Input": "AV-1732"
+     },
+     "outputs": {
+      "Output": "AV-1733"
+     },
+     "note": "5.5.5"
+    },
+    {
+     "type": "Switch",
+     "seq": 710,
+     "name": "TAV overrides Vspt (5.2.2.2)",
+     "inputs": {
+      "Control": "BV-1637",
+      "ON": "AV-1681",
+      "OFF": "AV-1732"
+     },
+     "outputs": {
+      "Output": "AV-1734"
+     },
+     "note": "5.5.5"
+    }
+   ]
+  },
+  {
+   "name": "overrides",
+   "title": "Overrides",
+   "blocks": [
+    {
+     "type": "Output",
+     "name": "Override: airflow setpoint (0 none, 1 zero, 2 Vcool-max, 3 Vmin)",
+     "point": "AV-1735"
+    },
+    {
+     "type": "Input",
+     "name": "Zone Group override: airflow setpoint",
+     "point": "AV-1736"
+    },
+    {
+     "type": "Subtraction",
+     "seq": 720,
+     "name": "group - previous",
+     "inputs": {
+      "Input 1": "AV-1736",
+      "Input 2": "AV-1737"
+     },
+     "outputs": {
+      "Output": "AV-1738"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Within",
+     "seq": 730,
+     "name": "unchanged",
+     "inputs": {
+      "High Limit": "0.5",
+      "Input": "AV-1738",
+      "Low Limit": "-0.5"
+     },
+     "outputs": {
+      "Output": "BV-1678"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "OrGate",
+     "seq": 740,
+     "name": "zone group switch changed (ovr_flow)",
+     "inputs": {
+      "Input 1": "!BV-1678",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1679"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Switch",
+     "seq": 750,
+     "name": "zone-level switch <- group value when group changes (5.4.5) (ovr_flow)",
+     "inputs": {
+      "Control": "BV-1679",
+      "ON": "AV-1736",
+      "OFF": "AV-1735"
+     },
+     "outputs": {
+      "Output": "AV-1735"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Output",
+     "name": "Override: damper (0 none, 1 closed, 2 open)",
+     "point": "AV-1739"
+    },
+    {
+     "type": "Input",
+     "name": "Zone Group override: damper",
+     "point": "AV-1740"
+    },
+    {
+     "type": "Subtraction",
+     "seq": 760,
+     "name": "group - previous",
+     "inputs": {
+      "Input 1": "AV-1740",
+      "Input 2": "AV-1741"
+     },
+     "outputs": {
+      "Output": "AV-1742"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Within",
+     "seq": 770,
+     "name": "unchanged",
+     "inputs": {
+      "High Limit": "0.5",
+      "Input": "AV-1742",
+      "Low Limit": "-0.5"
+     },
+     "outputs": {
+      "Output": "BV-1680"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "OrGate",
+     "seq": 780,
+     "name": "zone group switch changed (ovr_damper)",
+     "inputs": {
+      "Input 1": "!BV-1680",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1681"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Switch",
+     "seq": 790,
+     "name": "zone-level switch <- group value when group changes (5.4.5) (ovr_damper)",
+     "inputs": {
+      "Control": "BV-1681",
+      "ON": "AV-1740",
+      "OFF": "AV-1739"
+     },
+     "outputs": {
+      "Output": "AV-1739"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Within",
+     "seq": 800,
+     "name": "override: zero",
+     "inputs": {
+      "High Limit": "1",
+      "Input": "AV-1735",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "BV-1682"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Within",
+     "seq": 810,
+     "name": "override: Vcool-max",
+     "inputs": {
+      "High Limit": "2",
+      "Input": "AV-1735",
+      "Low Limit": "2"
+     },
+     "outputs": {
+      "Output": "BV-1683"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Within",
+     "seq": 820,
+     "name": "override: Vmin",
+     "inputs": {
+      "High Limit": "3",
+      "Input": "AV-1735",
+      "Low Limit": "3"
+     },
+     "outputs": {
+      "Output": "BV-1684"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Switch",
+     "seq": 830,
+     "name": "override 3",
+     "inputs": {
+      "Control": "BV-1684",
+      "ON": "AV-1720",
+      "OFF": "AV-1734"
+     },
+     "outputs": {
+      "Output": "AV-1743"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Switch",
+     "seq": 840,
+     "name": "override 2",
+     "inputs": {
+      "Control": "BV-1683",
+      "ON": "AV-1691",
+      "OFF": "AV-1743"
+     },
+     "outputs": {
+      "Output": "AV-1744"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "Switch",
+     "seq": 850,
+     "name": "override 1",
+     "inputs": {
+      "Control": "BV-1682",
+      "ON": "0",
+      "OFF": "AV-1744"
+     },
+     "outputs": {
+      "Output": "AV-1745"
+     },
+     "note": "5.5.7.a-d"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 860,
+     "name": "active airflow setpoint Vspt (5.5.5, non-negative)",
+     "inputs": {
+      "High Limit": "99999",
+      "Input": "AV-1745",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1704"
+     },
+     "note": "5.5.7.a-d"
+    }
+   ]
+  },
+  {
+   "name": "damper",
+   "title": "Damper",
+   "blocks": [
+    {
+     "type": "HighLowLimiter",
+     "seq": 870,
+     "name": "normalising flow (guard)",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1691",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "AV-1746"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Division",
+     "seq": 880,
+     "name": "Vspt / Vcool-max",
+     "inputs": {
+      "Input": "AV-1704",
+      "Divisor": "AV-1746"
+     },
+     "outputs": {
+      "Output": "AV-1747"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 890,
+     "name": "Vspt %",
+     "inputs": {
+      "Input": "AV-1747",
+      "Multiplier": "100"
+     },
+     "outputs": {
+      "Output": "AV-1748"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Division",
+     "seq": 900,
+     "name": "Vact / Vcool-max",
+     "inputs": {
+      "Input": "AV-1677",
+      "Divisor": "AV-1746"
+     },
+     "outputs": {
+      "Output": "AV-1749"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 910,
+     "name": "Vact %",
+     "inputs": {
+      "Input": "AV-1749",
+      "Multiplier": "100"
+     },
+     "outputs": {
+      "Output": "AV-1750"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Within",
+     "seq": 920,
+     "name": "airflow setpoint > 0 (inclusive test)",
+     "inputs": {
+      "High Limit": "0",
+      "Input": "AV-1704",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1685"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "OrGate",
+     "seq": 930,
+     "name": "airflow setpoint > 0",
+     "inputs": {
+      "Input 1": "!BV-1685",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1686"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "AndGate",
+     "seq": 940,
+     "name": "damper loop enabled: setpoint > 0, not in a TAV closed period (5.2.2.1.f) and AHU supply fan proven ON (5.1.2, no windup)",
+     "inputs": {
+      "Input 1": "BV-1686",
+      "Input 2": "!BV-1638",
+      "Input 3": "BV-1636"
+     },
+     "outputs": {
+      "Output": "BV-1687"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 950,
+     "name": "Ki gated by setpoint > 0",
+     "inputs": {
+      "Control": "BV-1687",
+      "ON": "AV-1696",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1751"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Division",
+     "seq": 960,
+     "name": "last open position -> integral start",
+     "inputs": {
+      "Input": "AV-1682",
+      "Divisor": "2"
+     },
+     "outputs": {
+      "Output": "AV-1752"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 970,
+     "name": "PID start value: last open-period position in TAV (5.2.2.1.f), else neutral (5.1.3)",
+     "inputs": {
+      "Control": "BV-1637",
+      "ON": "AV-1752",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1753"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "PID",
+     "seq": 980,
+     "name": "damper PI (E = Vspt - Vact)",
+     "inputs": {
+      "Kp": "AV-1695",
+      "Ki": "AV-1751",
+      "Kd": "0",
+      "SP": "AV-1750",
+      "FB": "AV-1748",
+      "I max": "50",
+      "I lim": "50",
+      "STUP": "AV-1753",
+      "Reset": "0"
+     },
+     "outputs": {
+      "Output": "AV-1754"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 990,
+     "name": "",
+     "inputs": {
+      "Input": "AV-1754",
+      "OUT1": "0",
+      "IN1": "50",
+      "OUT2": "100",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1755"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 1000,
+     "name": "clamp",
+     "inputs": {
+      "High Limit": "100",
+      "Input": "AV-1755",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1756"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 1010,
+     "name": "damper loop (0 when setpoint 0)",
+     "inputs": {
+      "Control": "BV-1687",
+      "ON": "AV-1756",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1757"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Division",
+     "seq": 1020,
+     "name": "TAV rate per second",
+     "inputs": {
+      "Input": "AV-1697",
+      "Divisor": "60"
+     },
+     "outputs": {
+      "Output": "AV-1758"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Switch",
+     "seq": 1030,
+     "name": "damper rate: unlimited while TAV (5.2.2.1.f)",
+     "inputs": {
+      "Control": "BV-1637",
+      "ON": "AV-1758",
+      "OFF": "AV-1708"
+     },
+     "outputs": {
+      "Output": "AV-1759"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "RestrictorBlock",
+     "seq": 1040,
+     "name": "damper rate limit (5.1.9; output 0 immediately when disabled)",
+     "inputs": {
+      "Analog Data Input": "AV-1757",
+      "Binary Reset Input": "BV-1687",
+      "Maximum Up Count": "AV-1759",
+      "Maximum Down Count": "AV-1759"
+     },
+     "outputs": {
+      "Output": "AV-1760"
+     },
+     "note": "5.5.5.4"
+    },
+    {
+     "type": "Within",
+     "seq": 1050,
+     "name": "override: closed",
+     "inputs": {
+      "High Limit": "1",
+      "Input": "AV-1739",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "BV-1688"
+     },
+     "note": "5.5.7.d"
+    },
+    {
+     "type": "Within",
+     "seq": 1060,
+     "name": "override: open",
+     "inputs": {
+      "High Limit": "2",
+      "Input": "AV-1739",
+      "Low Limit": "2"
+     },
+     "outputs": {
+      "Output": "BV-1689"
+     },
+     "note": "5.5.7.d"
+    },
+    {
+     "type": "Switch",
+     "seq": 1070,
+     "name": "override open",
+     "inputs": {
+      "Control": "BV-1689",
+      "ON": "100",
+      "OFF": "AV-1760"
+     },
+     "outputs": {
+      "Output": "AV-1761"
+     },
+     "note": "5.5.7.d"
+    },
+    {
+     "type": "Switch",
+     "seq": 1080,
+     "name": "damper command",
+     "inputs": {
+      "Control": "BV-1688",
+      "ON": "0",
+      "OFF": "AV-1761"
+     },
+     "outputs": {
+      "Output": "AV-1705"
+     },
+     "note": "5.5.7.d"
+    },
+    {
+     "type": "TransferData",
+     "seq": 1090,
+     "name": "previous zone group value",
+     "inputs": {
+      "Input": "AV-1736"
+     },
+     "outputs": {
+      "Output": "AV-1737"
+     },
+     "note": "5.4.5"
+    },
+    {
+     "type": "TransferData",
+     "seq": 1100,
+     "name": "previous zone group value",
+     "inputs": {
+      "Input": "AV-1740"
+     },
+     "outputs": {
+      "Output": "AV-1741"
+     },
+     "note": "5.4.5"
+    }
+   ]
+  }
+ ]
+}

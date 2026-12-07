@@ -1,0 +1,1 @@
+{"id": "pump_duplex", "cat": "plant", "title": "Duplex pump set (lead/standby)", "anims": ["spin:wheel1", "spin:wheel2", "led:motor1", "led:motor2"]}

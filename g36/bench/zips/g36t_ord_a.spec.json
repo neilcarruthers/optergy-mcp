@@ -1,0 +1,142 @@
+{
+ "project": {
+  "name": "g36t_ord_a",
+  "title": "G36 live probe - execution order, program A",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "run (toggle while TRUE)",
+     "point": "BV-1835"
+    },
+    {
+     "type": "Output",
+     "name": "toggle A",
+     "point": "BV-1836"
+    },
+    {
+     "type": "TransferData",
+     "seq": 3010,
+     "name": "not t_a",
+     "inputs": {
+      "Input": "!BV-1836"
+     },
+     "outputs": {
+      "Output": "BV-1837"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 3020,
+     "name": "toggle a while run",
+     "inputs": {
+      "Control": "BV-1835",
+      "ON": "BV-1837",
+      "OFF": "BV-1836"
+     },
+     "outputs": {
+      "Output": "BV-1836"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "toggle B (read)",
+     "point": "BV-1838"
+    },
+    {
+     "type": "Input",
+     "name": "toggle C (read)",
+     "point": "BV-1839"
+    },
+    {
+     "type": "Output",
+     "name": "A's copy of toggle B",
+     "point": "BV-1840"
+    },
+    {
+     "type": "TransferData",
+     "seq": 3030,
+     "name": "copy t_b",
+     "inputs": {
+      "Input": "BV-1838"
+     },
+     "outputs": {
+      "Output": "BV-1840"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "A's copy of toggle C",
+     "point": "BV-1841"
+    },
+    {
+     "type": "TransferData",
+     "seq": 3040,
+     "name": "copy t_c",
+     "inputs": {
+      "Input": "BV-1839"
+     },
+     "outputs": {
+      "Output": "BV-1841"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "B's copy of toggle C (read)",
+     "point": "BV-1844"
+    },
+    {
+     "type": "Input",
+     "name": "C's copy of toggle B (read)",
+     "point": "BV-1847"
+    },
+    {
+     "type": "Output",
+     "name": "flag A1: B's copy of C differs from live C",
+     "point": "BV-1848"
+    },
+    {
+     "type": "ExclusiveOr",
+     "seq": 3050,
+     "name": "flag a1",
+     "inputs": {
+      "Input 1": "BV-1844",
+      "Input 2": "BV-1839"
+     },
+     "outputs": {
+      "Output": "BV-1848"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "flag A2: C's copy of B differs from live B",
+     "point": "BV-1849"
+    },
+    {
+     "type": "ExclusiveOr",
+     "seq": 3060,
+     "name": "flag a2",
+     "inputs": {
+      "Input 1": "BV-1847",
+      "Input 2": "BV-1838"
+     },
+     "outputs": {
+      "Output": "BV-1849"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

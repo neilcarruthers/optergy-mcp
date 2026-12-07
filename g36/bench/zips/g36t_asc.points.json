@@ -1,0 +1,46 @@
+[
+ {
+  "id": "BV-1831",
+  "role": "in",
+  "key": "in",
+  "name": "g36t_asc - input",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_asc"
+ },
+ {
+  "id": "AV-1854",
+  "role": "in",
+  "key": "on",
+  "name": "g36t_asc - On (minimum ON time)",
+  "unit": "s",
+  "default": 20,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_asc"
+ },
+ {
+  "id": "AV-1855",
+  "role": "in",
+  "key": "off",
+  "name": "g36t_asc - Off (minimum OFF time)",
+  "unit": "s",
+  "default": 25,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_asc"
+ },
+ {
+  "id": "BV-1832",
+  "role": "out",
+  "key": "q",
+  "name": "g36t_asc - ASC out",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_asc"
+ }
+]

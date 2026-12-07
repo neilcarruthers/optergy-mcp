@@ -1,0 +1,91 @@
+{
+ "project": {
+  "name": "g36t_runtime",
+  "title": "G36 live probe - Runtime accumulator",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "BV-1830"
+    },
+    {
+     "type": "Output",
+     "name": "Runtime(input) hours",
+     "point": "AV-1850"
+    },
+    {
+     "type": "Runtime",
+     "seq": 10,
+     "name": "runtime",
+     "inputs": {
+      "Input": "BV-1830"
+     },
+     "outputs": {
+      "Output": "AV-1850"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Runtime x 3600 (s)",
+     "point": "AV-1851"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 20,
+     "name": "runtime seconds",
+     "inputs": {
+      "Input": "AV-1850",
+      "Multiplier": "3600"
+     },
+     "outputs": {
+      "Output": "AV-1851"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Runtime(1) free-running clock hours",
+     "point": "AV-1852"
+    },
+    {
+     "type": "Runtime",
+     "seq": 30,
+     "name": "clock",
+     "inputs": {
+      "Input": "1"
+     },
+     "outputs": {
+      "Output": "AV-1852"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "clock x 3600 (s)",
+     "point": "AV-1853"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 40,
+     "name": "clock seconds",
+     "inputs": {
+      "Input": "AV-1852",
+      "Multiplier": "3600"
+     },
+     "outputs": {
+      "Output": "AV-1853"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

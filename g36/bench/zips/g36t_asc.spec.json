@@ -1,0 +1,50 @@
+{
+ "project": {
+  "name": "g36t_asc",
+  "title": "G36 live probe - Anti-Short-Cycle",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "BV-1831"
+    },
+    {
+     "type": "Input",
+     "name": "On (minimum ON time)",
+     "point": "AV-1854"
+    },
+    {
+     "type": "Input",
+     "name": "Off (minimum OFF time)",
+     "point": "AV-1855"
+    },
+    {
+     "type": "Output",
+     "name": "ASC out",
+     "point": "BV-1832"
+    },
+    {
+     "type": "AntiShortCycle",
+     "seq": 10,
+     "name": "ASC",
+     "inputs": {
+      "On": "AV-1854",
+      "In": "BV-1831",
+      "Off": "AV-1855"
+     },
+     "outputs": {
+      "Output": "BV-1832"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

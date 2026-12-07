@@ -1,0 +1,160 @@
+object_type,instance,name,units,initial_value,probe,program,role,tester_writes
+AV,1800,g36t_cmp - plus input,,5,cmp,g36t_cmp,input,yes
+AV,1801,g36t_cmp - minus input,,10,cmp,g36t_cmp,input,yes
+AV,1802,g36t_cmp - trigger deadband,,0,cmp,g36t_cmp,input,yes
+AV,1803,g36t_cmp - reset deadband,,0,cmp,g36t_cmp,input,yes
+AV,1804,g36t_within - high limit,,10,within,g36t_within,input,yes
+AV,1805,g36t_within - input,,7,within,g36t_within,input,yes
+AV,1806,g36t_within - low limit,,5,within,g36t_within,input,yes
+AV,1807,g36t_delay - delay (sec),s,10,delay,g36t_delay,input,yes
+AV,1808,g36t_dlong - delay 1 = 32778 s,s,32778,dlong,g36t_dlong,input,yes
+AV,1809,g36t_dlong - delay 2 = 65546 s,s,65546,dlong,g36t_dlong,input,yes
+AV,1810,g36t_dlong - delay 3 = 86400 s,s,86400,dlong,g36t_dlong,input,yes
+AV,1811,g36t_dlong - delay 4 = 604800 s,s,604800,dlong,g36t_dlong,input,yes
+AV,1812,g36t_dlong - delay 5 = 4294977 s,s,4294977,dlong,g36t_dlong,input,yes
+AV,1813,g36t_dlong - delay for the lowering test (s),s,604800,dlong,g36t_dlong,input,yes
+AV,1814,g36t_dlong - soak delay 24 h (s),s,86400,dlong,g36t_dlong,input,yes
+AV,1815,g36t_dlong - soak delay 7 d (s),s,604800,dlong,g36t_dlong,input,yes
+AV,1816,g36t_dlong - soak runtime h,,0,dlong,g36t_dlong,scratch,no
+AV,1817,g36t_dlong - soak elapsed (Runtime x 3600),s,0,dlong,g36t_dlong,output,no
+AV,1818,g36t_restr - analog input,,50,restr,g36t_restr,input,yes
+AV,1819,g36t_restr - max up count,,2,restr,g36t_restr,input,yes
+AV,1820,g36t_restr - max down count,,2,restr,g36t_restr,input,yes
+AV,1821,g36t_restr - restrictor output,,0,restr,g36t_restr,output,no
+AV,1822,g36t_pid - Kp,,5,pid,g36t_pid,input,yes
+AV,1823,g36t_pid - Ki per min (gated),,6,pid,g36t_pid,input,yes
+AV,1824,g36t_pid - measured,,20,pid,g36t_pid,input,yes
+AV,1825,g36t_pid - required,,22,pid,g36t_pid,input,yes
+AV,1826,g36t_pid - STUP,,0,pid,g36t_pid,input,yes
+AV,1827,g36t_pid - Ki gated by enable,,0,pid,g36t_pid,scratch,no
+AV,1828,"g36t_pid - PID swapped (SP=meas, FB=req)",,0,pid,g36t_pid,output,no
+AV,1829,"g36t_pid - PID direct (SP=req, FB=meas)",,0,pid,g36t_pid,output,no
+AV,1830,g36t_pid - 50..100 -> 0..100,,0,pid,g36t_pid,scratch,no
+AV,1831,g36t_pid - library loop % (LC2 + HLL),%,0,pid,g36t_pid,output,no
+AV,1832,g36t_pidloop - measured,,20,pidloop,g36t_pidloop,input,yes
+AV,1833,g36t_pidloop - required,,21,pidloop,g36t_pidloop,input,yes
+AV,1834,g36t_pidloop - Kp,,25,pidloop,g36t_pidloop,input,yes
+AV,1835,g36t_pidloop - Ki per min,,60,pidloop,g36t_pidloop,input,yes
+AV,1836,g36t_pidloop - f_Ki (0 when disabled),,0,pidloop,g36t_pidloop,scratch,no
+AV,1837,g36t_pidloop - f_PID,,0,pidloop,g36t_pidloop,scratch,no
+AV,1838,g36t_pidloop - f_50..100 -> 0..100,,0,pidloop,g36t_pidloop,scratch,no
+AV,1839,g36t_pidloop - f_clamp 0..100,,0,pidloop,g36t_pidloop,scratch,no
+AV,1840,g36t_pidloop - forward loop % (acts when meas < req),,0,pidloop,g36t_pidloop,output,no
+AV,1841,g36t_pidloop - r_Ki (0 when disabled),,0,pidloop,g36t_pidloop,scratch,no
+AV,1842,g36t_pidloop - r_PID,,0,pidloop,g36t_pidloop,scratch,no
+AV,1843,g36t_pidloop - r_50..100 -> 0..100,,0,pidloop,g36t_pidloop,scratch,no
+AV,1844,g36t_pidloop - r_clamp 0..100,,0,pidloop,g36t_pidloop,scratch,no
+AV,1845,g36t_pidloop - reverse loop % (acts when meas > req),,0,pidloop,g36t_pidloop,output,no
+AV,1846,g36t_lc2 - input,,50,lc2,g36t_lc2,input,yes
+AV,1847,"g36t_lc2 - LC2 (50->0, 100->100)",,0,lc2,g36t_lc2,output,no
+AV,1848,"g36t_lc2 - LC2 reversed (0->100, 100->0)",,0,lc2,g36t_lc2,output,no
+AV,1849,g36t_lc2 - Linear Converter 2*x - 10,,0,lc2,g36t_lc2,output,no
+AV,1850,g36t_runtime - Runtime(input) hours,h,0,runtime,g36t_runtime,output,yes
+AV,1851,g36t_runtime - Runtime x 3600 (s),s,0,runtime,g36t_runtime,output,no
+AV,1852,g36t_runtime - Runtime(1) free-running clock hours,h,0,runtime,g36t_runtime,output,no
+AV,1853,g36t_runtime - clock x 3600 (s),s,0,runtime,g36t_runtime,output,no
+AV,1854,g36t_asc - On (minimum ON time),s,20,asc,g36t_asc,input,yes
+AV,1855,g36t_asc - Off (minimum OFF time),s,25,asc,g36t_asc,input,yes
+AV,1856,g36t_scan - scan counter,#,0,scan,g36t_scan,output,no
+AV,1857,g36t_scan - count + 1,,0,scan,g36t_scan,scratch,no
+AV,1858,g36t_scan - count if run,,0,scan,g36t_scan,scratch,no
+AV,1859,g36t_scan - run time h,,0,scan,g36t_scan,scratch,no
+AV,1860,g36t_scan - run time seconds (Runtime x 3600),s,0,scan,g36t_scan,output,no
+AV,1861,g36t_repub - tester value (never written by the program),,0,repub,g36t_repub,input,yes
+AV,1862,g36t_repub - sample & hold of tester value,,0,repub,g36t_repub,output,no
+AV,1863,g36t_repub - echo of tester value,,0,repub,g36t_repub,output,no
+AV,1864,g36t_repub - scan counter (runs while run),#,0,repub,g36t_repub,output,no
+AV,1865,g36t_repub - count + 1,,0,repub,g36t_repub,scratch,no
+AV,1866,g36t_repub - runtime h,,0,repub,g36t_repub,scratch,no
+AV,1867,g36t_repub - Runtime x 3600 (s),s,0,repub,g36t_repub,output,no
+AV,1868,g36t_arith - x,,7,arith,g36t_arith,input,yes
+AV,1869,g36t_arith - y,,3,arith,g36t_arith,input,yes
+AV,1870,g36t_arith - HLL high limit,,10,arith,g36t_arith,input,yes
+AV,1871,g36t_arith - HLL low limit,,2,arith,g36t_arith,input,yes
+AV,1872,g36t_arith - x + y + 3,,0,arith,g36t_arith,output,no
+AV,1873,g36t_arith - x - y,,0,arith,g36t_arith,output,no
+AV,1874,g36t_arith - x * y,,0,arith,g36t_arith,output,no
+AV,1875,"g36t_arith - max(y,1)",,0,arith,g36t_arith,scratch,no
+AV,1876,"g36t_arith - x / max(y,1)",,0,arith,g36t_arith,output,no
+AV,1877,"g36t_arith - Switch(b1, x, y)",,0,arith,g36t_arith,output,no
+AV,1878,"g36t_arith - max(x,y) via HLL(9999,x,y)",,0,arith,g36t_arith,output,no
+AV,1879,"g36t_arith - min(x,y) via HLL(y,x,-9999)",,0,arith,g36t_arith,output,no
+AV,1880,"g36t_arith - HLL(h, x, l)",,0,arith,g36t_arith,output,no
+AV,1881,g36t_arith - x * b1 (BV as 0/1),,0,arith,g36t_arith,output,no
+AV,1882,g36t_arith - rising edges of b1 (counter),#,0,arith,g36t_arith,output,no
+AV,1883,g36t_arith - cnt + single shot,,0,arith,g36t_arith,scratch,no
+AV,1884,g36t_pulse - T (period) s,s,10,pulse,g36t_pulse,input,yes
+AV,1885,g36t_pulse - pulse as number,,0,pulse,g36t_pulse,scratch,no
+AV,1886,g36t_pulse - pulse counter,#,0,pulse,g36t_pulse,output,no
+AV,1887,g36t_pulse - cnt + pulse,,0,pulse,g36t_pulse,scratch,no
+BV,1800,g36t_cmp - comparator output,,0,cmp,g36t_cmp,output,no
+BV,1801,"g36t_within - Within(High, x, Low)",,0,within,g36t_within,output,no
+BV,1802,g36t_within - x <= hi helper,,0,within,g36t_within,scratch,no
+BV,1803,"g36t_within - x > hi (NOT Within(hi, x, -99999))",,0,within,g36t_within,output,no
+BV,1804,g36t_within - x == 5 (Within 5.5 .. 4.5),,0,within,g36t_within,output,no
+BV,1805,g36t_delay - input,,0,delay,g36t_delay,input,yes
+BV,1806,g36t_delay - Delay on Make out,,0,delay,g36t_delay,output,no
+BV,1807,g36t_delay - Delay on Break out,,0,delay,g36t_delay,output,no
+BV,1808,g36t_dlong - input,,0,dlong,g36t_dlong,input,yes
+BV,1809,g36t_dlong - DOM 32778 s out,,0,dlong,g36t_dlong,output,no
+BV,1810,g36t_dlong - DOB 32778 s out,,0,dlong,g36t_dlong,output,no
+BV,1811,g36t_dlong - DOM 65546 s out,,0,dlong,g36t_dlong,output,no
+BV,1812,g36t_dlong - DOB 65546 s out,,0,dlong,g36t_dlong,output,no
+BV,1813,g36t_dlong - DOM 86400 s out,,0,dlong,g36t_dlong,output,no
+BV,1814,g36t_dlong - DOB 86400 s out,,0,dlong,g36t_dlong,output,no
+BV,1815,g36t_dlong - DOM 604800 s out,,0,dlong,g36t_dlong,output,no
+BV,1816,g36t_dlong - DOB 604800 s out,,0,dlong,g36t_dlong,output,no
+BV,1817,g36t_dlong - DOM 4294977 s out,,0,dlong,g36t_dlong,output,no
+BV,1818,g36t_dlong - DOB 4294977 s out,,0,dlong,g36t_dlong,output,no
+BV,1819,g36t_dlong - DOM lowered while timing,,0,dlong,g36t_dlong,output,no
+BV,1820,g36t_dlong - soak input (optional 24 h / 7 d),,0,dlong,g36t_dlong,input,yes
+BV,1821,g36t_dlong - soak DOM 86400 s out,,0,dlong,g36t_dlong,output,no
+BV,1822,g36t_dlong - soak DOM 604800 s out,,0,dlong,g36t_dlong,output,no
+BV,1823,g36t_restr - reset input (TRUE = run),,0,restr,g36t_restr,input,yes
+BV,1824,g36t_pid - enable (Ki gate),,0,pid,g36t_pid,input,yes
+BV,1825,g36t_pidloop - loop enable,,0,pidloop,g36t_pidloop,input,yes
+BV,1826,g36t_latch - SET,,0,latch,g36t_latch,input,yes
+BV,1827,g36t_latch - RESET,,0,latch,g36t_latch,input,yes
+BV,1828,g36t_latch - latch Q,,0,latch,g36t_latch,output,no
+BV,1829,"g36t_latch - constant latch (SET=1, RESET=0)",,0,latch,g36t_latch,output,no
+BV,1830,g36t_runtime - input,,0,runtime,g36t_runtime,input,yes
+BV,1831,g36t_asc - input,,0,asc,g36t_asc,input,yes
+BV,1832,g36t_asc - ASC out,,0,asc,g36t_asc,output,no
+BV,1833,g36t_scan - run (count scans while TRUE),,0,scan,g36t_scan,input,yes
+BV,1834,g36t_scan - reset counter to 0,,1,scan,g36t_scan,input,yes
+BV,1835,g36t_ord_a - run (toggle while TRUE),,0,order,g36t_ord_a,input,yes
+BV,1836,g36t_ord_a - toggle A,,0,order,g36t_ord_a,output,no
+BV,1837,g36t_ord_a - not t_a,,0,order,g36t_ord_a,scratch,no
+BV,1838,g36t_ord_a - toggle B (read),,0,order,g36t_ord_a,output,no
+BV,1839,g36t_ord_a - toggle C (read),,0,order,g36t_ord_a,output,no
+BV,1840,g36t_ord_a - A's copy of toggle B,,0,order,g36t_ord_a,output,no
+BV,1841,g36t_ord_a - A's copy of toggle C,,0,order,g36t_ord_a,output,no
+BV,1842,g36t_ord_b - not t_b,,0,order,g36t_ord_b,scratch,no
+BV,1843,g36t_ord_b - B's copy of toggle A,,0,order,g36t_ord_b,output,no
+BV,1844,g36t_ord_b - B's copy of toggle C,,0,order,g36t_ord_a,output,no
+BV,1845,g36t_ord_c - not t_c,,0,order,g36t_ord_c,scratch,no
+BV,1846,g36t_ord_c - C's copy of toggle A,,0,order,g36t_ord_b,output,no
+BV,1847,g36t_ord_c - C's copy of toggle B,,0,order,g36t_ord_a,output,no
+BV,1848,g36t_ord_a - flag A1: B's copy of C differs from live C,,0,order,g36t_ord_a,output,no
+BV,1849,g36t_ord_a - flag A2: C's copy of B differs from live B,,0,order,g36t_ord_a,output,no
+BV,1850,g36t_ord_b - flag B1: A's copy of C differs from live C,,0,order,g36t_ord_b,output,no
+BV,1851,g36t_ord_b - flag B2: C's copy of A differs from live A,,0,order,g36t_ord_b,output,no
+BV,1852,g36t_ord_c - flag C1: A's copy of B differs from live B,,0,order,g36t_ord_c,output,no
+BV,1853,g36t_ord_c - flag C2: B's copy of A differs from live A,,0,order,g36t_ord_c,output,no
+BV,1854,g36t_repub - sample gate,,0,repub,g36t_repub,input,yes
+BV,1855,"g36t_repub - run (count scans, Runtime)",,0,repub,g36t_repub,input,yes
+BV,1856,g36t_repub - latch SET,,0,repub,g36t_repub,input,yes
+BV,1857,g36t_repub - latch RESET,,0,repub,g36t_repub,input,yes
+BV,1858,g36t_repub - latch Q,,0,repub,g36t_repub,output,no
+BV,1859,g36t_arith - b1,,0,arith,g36t_arith,input,yes
+BV,1860,g36t_arith - b2,,0,arith,g36t_arith,input,yes
+BV,1861,g36t_arith - reset event counter,,1,arith,g36t_arith,input,yes
+BV,1862,g36t_arith - b1 AND b2,,0,arith,g36t_arith,output,no
+BV,1863,g36t_arith - b1 OR b2,,0,arith,g36t_arith,output,no
+BV,1864,g36t_arith - b1 XOR b2,,0,arith,g36t_arith,output,no
+BV,1865,g36t_arith - NOT b1 (Transfer negated),,0,arith,g36t_arith,output,no
+BV,1866,g36t_arith - single shot b1,,0,arith,g36t_arith,scratch,no
+BV,1867,g36t_pulse - active,,0,pulse,g36t_pulse,input,yes
+BV,1868,g36t_pulse - reset counter,,1,pulse,g36t_pulse,input,yes
+BV,1869,g36t_pulse - pulse (one scan every T),,0,pulse,g36t_pulse,output,no
+BV,1870,g36t_pulse - timer run gate,,0,pulse,g36t_pulse,scratch,no

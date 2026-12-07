@@ -1,0 +1,82 @@
+{
+ "project": {
+  "name": "g36t_lc2",
+  "title": "G36 live probe - linear converters beyond range",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "AV-1846"
+    },
+    {
+     "type": "Output",
+     "name": "LC2 (50->0, 100->100)",
+     "point": "AV-1847"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 10,
+     "name": "LC2 50..100 -> 0..100",
+     "inputs": {
+      "Input": "AV-1846",
+      "OUT1": "0",
+      "IN1": "50",
+      "OUT2": "100",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1847"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "LC2 reversed (0->100, 100->0)",
+     "point": "AV-1848"
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 20,
+     "name": "LC2 reversed",
+     "inputs": {
+      "Input": "AV-1846",
+      "OUT1": "100",
+      "IN1": "0",
+      "OUT2": "0",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1848"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Linear Converter 2*x - 10",
+     "point": "AV-1849"
+    },
+    {
+     "type": "LinearConverter",
+     "seq": 30,
+     "name": "LC slope 2 zero -10",
+     "inputs": {
+      "Input": "AV-1846",
+      "Slope": "2",
+      "Zero": "-10"
+     },
+     "outputs": {
+      "Output": "AV-1849"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

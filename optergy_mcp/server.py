@@ -359,6 +359,55 @@ def ddc_read(path: str) -> dict:
     raise ToolError("expects a Programming Tool .zip or a Studio .ddc")
 
 
+# ================================================================ ASHRAE Guideline 36 programs
+G36 = Path(__file__).resolve().parent.parent / "g36"
+
+
+@tool(LOCAL)
+def g36_build(zones: int = 8, boxes: str | None = None, zone_devices: str | None = None, target: str = "proton") -> dict:
+    """Generate a Guideline 36-2021 program set (multiple-zone VAV AHU, VAV boxes, hot-water plant) for one job shape:
+    zones (<= 8 per AHU), boxes = comma list of rh/co per zone, zone_devices = '1:Z01,2:Z01,3:Z02', target proton (Proton-
+    hosted, "864":0) or p864. Writes importable zips, POINTS.csv and a pre-deployment report. Offline-verified only:
+    nothing in this library has run correctly on an Optergy engine yet; see g36/bench/LIVE_TEST_RESULTS.md."""
+    import subprocess
+
+    if target not in ("proton", "p864"):
+        raise ToolError("target is proton or p864")
+    shape = f"z{zones}" + (f"_{boxes.replace(',', '')}" if boxes else "") + f"_{target}"
+    out = OUT / f"g36_{shape}"
+    cmd = [sys.executable, str(G36 / "tools" / "build_system.py"), "--zones", str(int(zones)), "--out", str(out)]
+    if boxes:
+        cmd += ["--boxes", boxes]
+    if zone_devices:
+        cmd += ["--zone-devices", zone_devices]
+    env = dict(__import__("os").environ, G36_P864="1" if target == "p864" else "0")
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=G36, timeout=600)
+    if r.returncode != 0:
+        raise ToolError(f"build failed: {(r.stderr or r.stdout)[-800:]}")
+    sys.path.insert(0, str(G36 / "tools"))
+    import deploy_check
+
+    rep = deploy_check.check(str(out), target)
+    return {"summary": r.stdout.strip().splitlines()[-1], "folder": str(out), "devices": rep["devices"],
+            "findings": rep["findings"], "publish_order_first": rep["publish_order"][:5],
+            "after_each_publish": rep["after_each_publish"],
+            "status": "offline-verified; import one program at a time with Programming Tool > Import Project"}
+
+
+@tool(READ)
+def g36_conformance() -> dict:
+    """Clause-by-clause conformance counts of the Guideline 36 library per area (FULL / PARTIAL / NOT-IN-PT / N/A)."""
+    text = (G36 / "conformance" / "SUMMARY.md").read_text(encoding="utf-8")
+    rows = []
+    for line in text.splitlines():
+        cells = [c.strip(" *") for c in line.strip().strip("|").split("|")]
+        if len(cells) == 7 and cells[1].isdigit():
+            rows.append(dict(zip(["area", "rows", "full", "partial", "not_in_pt", "n_a", "full_pct"], cells)))
+    return {"areas": rows, "source": "g36/conformance/SUMMARY.md",
+            "caveat": "implemented in the block graph and checked by offline reference tests and a block simulator; "
+                      "not verified on an Optergy engine"}
+
+
 # ================================================================ graphics
 @tool(READ)
 def list_assets(animated_only: bool = False) -> dict:
@@ -402,12 +451,17 @@ def _bundle(name: str, xml: str, notes: list[str], spec: dict, image_root: str) 
 
 
 @tool(READ)
-def list_sprites() -> dict:
-    """3D equipment sprites for animated displays, with their animation anchors (disc = spin, seg = flow,
-    pt = glow/led/smoke/vapor/level by name)."""
-    return {"sprites": {k: {"category": v["category"], "anchors": {a: next(iter(b)) for a, b in v["anchors"].items()}}
-                        for k, v in composer.list_items().items()},
-            "kinds": sorted(composer.ANIMS)}
+def list_sprites(category: str | None = None) -> dict:
+    """3D equipment sprites (91: air, plant, component, electrical) with titles, their default animations and
+    anchors (disc = spin, seg = flow, pt = glow/led/smoke/vapor/level by name). Optional category filter."""
+    items = composer.list_items()
+    if category:
+        items = {k: v for k, v in items.items() if v["category"] == category}
+    return {"count": len(items),
+            "sprites": {k: {"title": v["title"], "category": v["category"], "anims": v["anims"],
+                            "anchors": {a: next(iter(b)) for a, b in v["anchors"].items()}} for k, v in items.items()},
+            "kinds": sorted(composer.ANIMS),
+            "hint": "'bind': '<point>' on a sprite wires all its listed anims to one point; 'anim' entries override"}
 
 
 @tool(LOCAL)

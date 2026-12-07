@@ -1,0 +1,1 @@
+{"id": "chiller", "cat": "plant", "title": "Water-cooled chiller", "anims": ["glow:evap", "flow:chw_out", "flow:chw_in", "flow:cw_out", "flow:cw_in", "led:panel"]}

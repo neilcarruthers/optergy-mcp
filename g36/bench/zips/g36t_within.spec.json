@@ -1,0 +1,101 @@
+{
+ "project": {
+  "name": "g36t_within",
+  "title": "G36 live probe - Within",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "high limit",
+     "point": "AV-1804"
+    },
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "AV-1805"
+    },
+    {
+     "type": "Input",
+     "name": "low limit",
+     "point": "AV-1806"
+    },
+    {
+     "type": "Output",
+     "name": "Within(High, x, Low)",
+     "point": "BV-1801"
+    },
+    {
+     "type": "Within",
+     "seq": 10,
+     "name": "within",
+     "inputs": {
+      "High Limit": "AV-1804",
+      "Input": "AV-1805",
+      "Low Limit": "AV-1806"
+     },
+     "outputs": {
+      "Output": "BV-1801"
+     },
+     "note": ""
+    },
+    {
+     "type": "Within",
+     "seq": 20,
+     "name": "x <= hi helper",
+     "inputs": {
+      "High Limit": "AV-1804",
+      "Input": "AV-1805",
+      "Low Limit": "-99999"
+     },
+     "outputs": {
+      "Output": "BV-1802"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x > hi (NOT Within(hi, x, -99999))",
+     "point": "BV-1803"
+    },
+    {
+     "type": "OrGate",
+     "seq": 30,
+     "name": "x > hi",
+     "inputs": {
+      "Input 1": "!BV-1802",
+      "Input 2": "0"
+     },
+     "outputs": {
+      "Output": "BV-1803"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x == 5 (Within 5.5 .. 4.5)",
+     "point": "BV-1804"
+    },
+    {
+     "type": "Within",
+     "seq": 40,
+     "name": "x == 5",
+     "inputs": {
+      "High Limit": "5.5",
+      "Input": "AV-1805",
+      "Low Limit": "4.5"
+     },
+     "outputs": {
+      "Output": "BV-1804"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

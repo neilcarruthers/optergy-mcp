@@ -7,3 +7,6 @@ data/
 *.log
 # local graphics kits and captured site displays stay local
 assets/local/
+
+# G36 build output (regenerate with g36/tools/build_system.py); importable_proton/ is the committed reference build
+g36/importable/

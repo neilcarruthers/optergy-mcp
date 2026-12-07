@@ -1,0 +1,62 @@
+{
+ "project": {
+  "name": "g36t_delay",
+  "title": "G36 live probe - Delay on Make / Break units",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "BV-1805"
+    },
+    {
+     "type": "Input",
+     "name": "delay (sec)",
+     "point": "AV-1807"
+    },
+    {
+     "type": "Output",
+     "name": "Delay on Make out",
+     "point": "BV-1806"
+    },
+    {
+     "type": "Output",
+     "name": "Delay on Break out",
+     "point": "BV-1807"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 10,
+     "name": "DOM",
+     "inputs": {
+      "Delay (sec)": "AV-1807",
+      "Input": "BV-1805"
+     },
+     "outputs": {
+      "Output": "BV-1806"
+     },
+     "note": ""
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 20,
+     "name": "DOB",
+     "inputs": {
+      "Delay (sec)": "AV-1807",
+      "Input": "BV-1805"
+     },
+     "outputs": {
+      "Output": "BV-1807"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "id": "AV-1818",
+  "role": "in",
+  "key": "x",
+  "name": "g36t_restr - analog input",
+  "unit": "",
+  "default": 50,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_restr"
+ },
+ {
+  "id": "BV-1823",
+  "role": "in",
+  "key": "rst",
+  "name": "g36t_restr - reset input (TRUE = run)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_restr"
+ },
+ {
+  "id": "AV-1819",
+  "role": "in",
+  "key": "up",
+  "name": "g36t_restr - max up count",
+  "unit": "",
+  "default": 2,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_restr"
+ },
+ {
+  "id": "AV-1820",
+  "role": "in",
+  "key": "dn",
+  "name": "g36t_restr - max down count",
+  "unit": "",
+  "default": 2,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_restr"
+ },
+ {
+  "id": "AV-1821",
+  "role": "out",
+  "key": "y",
+  "name": "g36t_restr - restrictor output",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_restr"
+ }
+]

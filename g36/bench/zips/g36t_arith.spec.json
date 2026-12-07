@@ -1,0 +1,347 @@
+{
+ "project": {
+  "name": "g36t_arith",
+  "title": "G36 live probe - Switch, min/max, HLL, arithmetic",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "x",
+     "point": "AV-1868"
+    },
+    {
+     "type": "Input",
+     "name": "y",
+     "point": "AV-1869"
+    },
+    {
+     "type": "Input",
+     "name": "HLL high limit",
+     "point": "AV-1870"
+    },
+    {
+     "type": "Input",
+     "name": "HLL low limit",
+     "point": "AV-1871"
+    },
+    {
+     "type": "Input",
+     "name": "b1",
+     "point": "BV-1859"
+    },
+    {
+     "type": "Input",
+     "name": "b2",
+     "point": "BV-1860"
+    },
+    {
+     "type": "Input",
+     "name": "reset event counter",
+     "point": "BV-1861"
+    },
+    {
+     "type": "Output",
+     "name": "x + y + 3",
+     "point": "AV-1872"
+    },
+    {
+     "type": "Addition",
+     "seq": 10,
+     "name": "add3",
+     "inputs": {
+      "Input 1": "AV-1868",
+      "Input 2": "AV-1869",
+      "Input 3": "3"
+     },
+     "outputs": {
+      "Output": "AV-1872"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x - y",
+     "point": "AV-1873"
+    },
+    {
+     "type": "Subtraction",
+     "seq": 20,
+     "name": "sub",
+     "inputs": {
+      "Input 1": "AV-1868",
+      "Input 2": "AV-1869"
+     },
+     "outputs": {
+      "Output": "AV-1873"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x * y",
+     "point": "AV-1874"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 30,
+     "name": "mul",
+     "inputs": {
+      "Input": "AV-1868",
+      "Multiplier": "AV-1869"
+     },
+     "outputs": {
+      "Output": "AV-1874"
+     },
+     "note": ""
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 40,
+     "name": "max(y,1)",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1869",
+      "Low Limit": "1"
+     },
+     "outputs": {
+      "Output": "AV-1875"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x / max(y,1)",
+     "point": "AV-1876"
+    },
+    {
+     "type": "Division",
+     "seq": 50,
+     "name": "div guarded",
+     "inputs": {
+      "Input": "AV-1868",
+      "Divisor": "AV-1875"
+     },
+     "outputs": {
+      "Output": "AV-1876"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "Switch(b1, x, y)",
+     "point": "AV-1877"
+    },
+    {
+     "type": "Switch",
+     "seq": 60,
+     "name": "switch",
+     "inputs": {
+      "Control": "BV-1859",
+      "ON": "AV-1868",
+      "OFF": "AV-1869"
+     },
+     "outputs": {
+      "Output": "AV-1877"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "max(x,y) via HLL(9999,x,y)",
+     "point": "AV-1878"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 70,
+     "name": "max",
+     "inputs": {
+      "High Limit": "9999",
+      "Input": "AV-1868",
+      "Low Limit": "AV-1869"
+     },
+     "outputs": {
+      "Output": "AV-1878"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "min(x,y) via HLL(y,x,-9999)",
+     "point": "AV-1879"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 80,
+     "name": "min",
+     "inputs": {
+      "High Limit": "AV-1869",
+      "Input": "AV-1868",
+      "Low Limit": "-9999"
+     },
+     "outputs": {
+      "Output": "AV-1879"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "HLL(h, x, l)",
+     "point": "AV-1880"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 90,
+     "name": "hll",
+     "inputs": {
+      "High Limit": "AV-1870",
+      "Input": "AV-1868",
+      "Low Limit": "AV-1871"
+     },
+     "outputs": {
+      "Output": "AV-1880"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "x * b1 (BV as 0/1)",
+     "point": "AV-1881"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 100,
+     "name": "mul by BV",
+     "inputs": {
+      "Input": "AV-1868",
+      "Multiplier": "BV-1859"
+     },
+     "outputs": {
+      "Output": "AV-1881"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "b1 AND b2",
+     "point": "BV-1862"
+    },
+    {
+     "type": "AndGate",
+     "seq": 110,
+     "name": "and",
+     "inputs": {
+      "Input 1": "BV-1859",
+      "Input 2": "BV-1860"
+     },
+     "outputs": {
+      "Output": "BV-1862"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "b1 OR b2",
+     "point": "BV-1863"
+    },
+    {
+     "type": "OrGate",
+     "seq": 120,
+     "name": "or",
+     "inputs": {
+      "Input 1": "BV-1859",
+      "Input 2": "BV-1860"
+     },
+     "outputs": {
+      "Output": "BV-1863"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "b1 XOR b2",
+     "point": "BV-1864"
+    },
+    {
+     "type": "ExclusiveOr",
+     "seq": 130,
+     "name": "xor",
+     "inputs": {
+      "Input 1": "BV-1859",
+      "Input 2": "BV-1860"
+     },
+     "outputs": {
+      "Output": "BV-1864"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "NOT b1 (Transfer negated)",
+     "point": "BV-1865"
+    },
+    {
+     "type": "TransferData",
+     "seq": 140,
+     "name": "not b1",
+     "inputs": {
+      "Input": "!BV-1859"
+     },
+     "outputs": {
+      "Output": "BV-1865"
+     },
+     "note": ""
+    },
+    {
+     "type": "SingleShot",
+     "seq": 150,
+     "name": "single shot b1",
+     "inputs": {
+      "Input": "BV-1859"
+     },
+     "outputs": {
+      "Output": "BV-1866"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "rising edges of b1 (counter)",
+     "point": "AV-1882"
+    },
+    {
+     "type": "Addition",
+     "seq": 160,
+     "name": "cnt + single shot",
+     "inputs": {
+      "Input 1": "AV-1882",
+      "Input 2": "BV-1866"
+     },
+     "outputs": {
+      "Output": "AV-1883"
+     },
+     "note": ""
+    },
+    {
+     "type": "Switch",
+     "seq": 170,
+     "name": "reset or count",
+     "inputs": {
+      "Control": "BV-1861",
+      "ON": "0",
+      "OFF": "AV-1883"
+     },
+     "outputs": {
+      "Output": "AV-1882"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

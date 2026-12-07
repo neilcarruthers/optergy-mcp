@@ -1,0 +1,56 @@
+{
+ "project": {
+  "name": "g36t_cmp",
+  "title": "G36 live probe - Comparator boundary",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "plus input",
+     "point": "AV-1800"
+    },
+    {
+     "type": "Input",
+     "name": "minus input",
+     "point": "AV-1801"
+    },
+    {
+     "type": "Input",
+     "name": "trigger deadband",
+     "point": "AV-1802"
+    },
+    {
+     "type": "Input",
+     "name": "reset deadband",
+     "point": "AV-1803"
+    },
+    {
+     "type": "Output",
+     "name": "comparator output",
+     "point": "BV-1800"
+    },
+    {
+     "type": "Comparator",
+     "seq": 10,
+     "name": "comparator",
+     "inputs": {
+      "Trigger DB": "AV-1802",
+      "Plus Input": "AV-1800",
+      "Minus Input": "AV-1801",
+      "Reset DB": "AV-1803"
+     },
+     "outputs": {
+      "Output": "BV-1800"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

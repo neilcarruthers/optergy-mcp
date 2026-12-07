@@ -1,0 +1,1 @@
+{"id": "ahu_return_fan", "cat": "air", "title": "AHU with return fan section", "anims": ["spin:fan", "spin:rfan", "glow:coil_h", "glow:coil_c"]}

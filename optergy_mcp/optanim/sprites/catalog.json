@@ -1,0 +1,3075 @@
+[
+ {
+  "id": "ahu",
+  "cat": "air",
+  "title": "Air handling unit (draw-through)",
+  "anims": [
+   "spin:fan",
+   "flow:oa_in",
+   "flow:sa_out",
+   "glow:coil_h",
+   "glow:coil_c"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.596,
+      0.6127
+     ],
+     [
+      -0.057699999999999974,
+      -0.022800000000000042
+     ],
+     [
+      0.0,
+      0.06799999999999995
+     ]
+    ]
+   },
+   "coil_h": {
+    "pt": [
+     0.3705,
+     0.5188
+    ]
+   },
+   "coil_c": {
+    "pt": [
+     0.4627,
+     0.5553
+    ]
+   },
+   "oa_in": {
+    "seg": [
+     [
+      0.1615,
+      0.3324
+     ],
+     [
+      0.2595,
+      0.3712
+     ]
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.7954,
+      0.5741
+     ],
+     [
+      0.8876,
+      0.6106
+     ]
+    ]
+   },
+   "damper": {
+    "pt": [
+     0.2043,
+     0.4521
+    ]
+   }
+  },
+  "png": "air/ahu.png"
+ },
+ {
+  "id": "ahu_no_heat",
+  "cat": "air",
+  "title": "Air handling unit, cooling only (heating coil recoloured)",
+  "anims": [
+   "spin:fan",
+   "flow:oa_in",
+   "flow:sa_out",
+   "glow:coil_h",
+   "glow:coil_c"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.596,
+      0.6127
+     ],
+     [
+      -0.057699999999999974,
+      -0.022800000000000042
+     ],
+     [
+      0.0,
+      0.06799999999999995
+     ]
+    ]
+   },
+   "coil_h": {
+    "pt": [
+     0.3705,
+     0.5188
+    ]
+   },
+   "coil_c": {
+    "pt": [
+     0.4627,
+     0.5553
+    ]
+   },
+   "oa_in": {
+    "seg": [
+     [
+      0.1615,
+      0.3324
+     ],
+     [
+      0.2595,
+      0.3712
+     ]
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.7954,
+      0.5741
+     ],
+     [
+      0.8876,
+      0.6106
+     ]
+    ]
+   },
+   "damper": {
+    "pt": [
+     0.2043,
+     0.4521
+    ]
+   }
+  },
+  "png": "air/ahu_no_heat.png"
+ },
+ {
+  "id": "ahu_return_fan",
+  "cat": "air",
+  "title": "AHU with return fan section",
+  "anims": [
+   "spin:fan",
+   "spin:rfan",
+   "glow:coil_h",
+   "glow:coil_c"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.6172,
+      0.6645
+     ],
+     [
+      -0.05030000000000001,
+      -0.01990000000000003
+     ],
+     [
+      0.0,
+      0.05940000000000001
+     ]
+    ]
+   },
+   "rfan": {
+    "disc": [
+     [
+      0.1361,
+      0.4739
+     ],
+     [
+      -0.0504,
+      -0.019899999999999973
+     ],
+     [
+      0.0,
+      0.05940000000000001
+     ]
+    ]
+   },
+   "coil_h": {
+    "pt": [
+     0.4263,
+     0.5844
+    ]
+   },
+   "coil_c": {
+    "pt": [
+     0.5046,
+     0.6154
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.7996,
+      0.6225
+     ],
+     [
+      0.8892,
+      0.658
+     ]
+    ]
+   }
+  },
+  "png": "air/ahu_return_fan.png"
+ },
+ {
+  "id": "ahu_vertical",
+  "cat": "air",
+  "title": "Vertical air handler / furnace-style",
+  "anims": [
+   "spin:fan",
+   "glow:coil"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.4123,
+      0.5129
+     ],
+     [
+      -0.044899999999999995,
+      -0.017800000000000038
+     ],
+     [
+      0.0,
+      0.05289999999999995
+     ]
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.4147,
+     0.71
+    ]
+   }
+  },
+  "png": "air/ahu_vertical.png"
+ },
+ {
+  "id": "chilled_beam",
+  "cat": "air",
+  "title": "Active chilled beam",
+  "anims": [
+   "glow:coil",
+   "flow:air"
+  ],
+  "anchors": {
+   "coil": {
+    "pt": [
+     0.5,
+     0.5456
+    ]
+   },
+   "air": {
+    "seg": [
+     [
+      0.5364,
+      0.5364
+     ],
+     [
+      0.62,
+      0.7817
+     ]
+    ]
+   }
+  },
+  "png": "air/chilled_beam.png"
+ },
+ {
+  "id": "crac",
+  "cat": "air",
+  "title": "Computer room air conditioner (CRAC/CRAH)",
+  "anims": [
+   "spin:fan",
+   "led:led",
+   "glow:coil"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.3405,
+      0.3956
+     ],
+     [
+      -0.05740000000000001,
+      -0.022699999999999998
+     ],
+     [
+      0.0,
+      0.0676
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.5174,
+     0.7316
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.3455,
+     0.6635
+    ]
+   }
+  },
+  "png": "air/crac.png"
+ },
+ {
+  "id": "dehumidifier",
+  "cat": "air",
+  "title": "Dehumidifier",
+  "anims": [
+   "spin:fan",
+   "led:led"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.3802,
+      0.499
+     ],
+     [
+      -0.10799999999999998,
+      -0.042800000000000005
+     ],
+     [
+      0.0,
+      0.12749999999999995
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.3849,
+     0.7514
+    ]
+   }
+  },
+  "png": "air/dehumidifier.png"
+ },
+ {
+  "id": "diffuser",
+  "cat": "air",
+  "title": "Ceiling supply diffuser",
+  "anims": [
+   "flow:air"
+  ],
+  "anchors": {
+   "air": {
+    "seg": [
+     [
+      0.5,
+      0.537
+     ],
+     [
+      0.5,
+      1.1386
+     ]
+    ]
+   }
+  },
+  "png": "air/diffuser.png"
+ },
+ {
+  "id": "doas",
+  "cat": "air",
+  "title": "Dedicated outdoor air unit (DOAS)",
+  "anims": [
+   "spin:fan",
+   "flow:oa_in",
+   "flow:sa_out",
+   "glow:coil_c"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.5916,
+      0.6137
+     ],
+     [
+      -0.05910000000000004,
+      -0.023500000000000076
+     ],
+     [
+      0.0,
+      0.06969999999999998
+     ]
+    ]
+   },
+   "coil_c": {
+    "pt": [
+     0.4586,
+     0.5554
+    ]
+   },
+   "oa_in": {
+    "seg": [
+     [
+      0.1322,
+      0.3004
+     ],
+     [
+      0.2712,
+      0.3555
+     ]
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.8795,
+      0.5965
+     ],
+     [
+      1.0186,
+      0.6516
+     ]
+    ]
+   }
+  },
+  "png": "air/doas.png"
+ },
+ {
+  "id": "duct_smoke_detector",
+  "cat": "air",
+  "title": "Duct smoke detector",
+  "anims": [
+   "led:alarm"
+  ],
+  "anchors": {
+   "alarm": {
+    "pt": [
+     0.4474,
+     0.2244
+    ]
+   }
+  },
+  "png": "air/duct_smoke_detector.png"
+ },
+ {
+  "id": "erv",
+  "cat": "air",
+  "title": "Energy recovery ventilator",
+  "anims": [
+   "flow:oa_in",
+   "flow:ea_out",
+   "flow:sa_out",
+   "flow:ra_in",
+   "spin:wheel"
+  ],
+  "anchors": {
+   "wheel": {
+    "disc": [
+     [
+      0.3814,
+      0.5621
+     ],
+     [
+      -0.06220000000000003,
+      -0.024600000000000066
+     ],
+     [
+      0.0,
+      0.07339999999999991
+     ]
+    ]
+   },
+   "oa_in": {
+    "seg": [
+     [
+      0.1485,
+      0.307
+     ],
+     [
+      0.2474,
+      0.3462
+     ]
+    ]
+   },
+   "ra_in": {
+    "seg": [
+     [
+      0.0403,
+      0.3637
+     ],
+     [
+      0.1393,
+      0.4029
+     ]
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.8693,
+      0.5926
+     ],
+     [
+      0.9683,
+      0.6318
+     ]
+    ]
+   },
+   "ea_out": {
+    "seg": [
+     [
+      0.7612,
+      0.6493
+     ],
+     [
+      0.8601,
+      0.6885
+     ]
+    ]
+   }
+  },
+  "png": "air/erv.png"
+ },
+ {
+  "id": "exhaust_fan_inline",
+  "cat": "air",
+  "title": "In-line duct fan",
+  "anims": [
+   "flow:in",
+   "flow:out",
+   "led:led"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      0.04,
+      0.348
+     ],
+     [
+      0.1815,
+      0.4041
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8185,
+      0.6564
+     ],
+     [
+      0.96,
+      0.7125
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4585,
+     0.4059
+    ]
+   }
+  },
+  "png": "air/exhaust_fan_inline.png"
+ },
+ {
+  "id": "fcu",
+  "cat": "air",
+  "title": "Fan coil unit (ceiling)",
+  "anims": [
+   "spin:fan",
+   "glow:coil"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.2455,
+      0.5216
+     ],
+     [
+      -0.062200000000000005,
+      -0.024599999999999955
+     ],
+     [
+      0.0,
+      0.07340000000000002
+     ]
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.5667,
+     0.6834
+    ]
+   }
+  },
+  "png": "air/fcu.png"
+ },
+ {
+  "id": "fire_damper",
+  "cat": "air",
+  "title": "Fire / smoke damper",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.7355,
+     0.6492
+    ]
+   }
+  },
+  "png": "air/fire_damper.png"
+ },
+ {
+  "id": "heatpump",
+  "cat": "air",
+  "title": "Air-source heat pump (outdoor)",
+  "anims": [
+   "spin:fan1",
+   "spin:fan2"
+  ],
+  "anchors": {
+   "fan1": {
+    "disc": [
+     [
+      0.3828,
+      0.4451
+     ],
+     [
+      -0.0756,
+      -0.02999999999999997
+     ],
+     [
+      0.0,
+      0.0892
+     ]
+    ]
+   },
+   "fan2": {
+    "disc": [
+     [
+      0.3828,
+      0.6777
+     ],
+     [
+      -0.0756,
+      -0.029899999999999927
+     ],
+     [
+      0.0,
+      0.08920000000000006
+     ]
+    ]
+   }
+  },
+  "png": "air/heatpump.png"
+ },
+ {
+  "id": "humidifier",
+  "cat": "air",
+  "title": "Steam humidifier",
+  "anims": [
+   "vapor:plume",
+   "led:led"
+  ],
+  "anchors": {
+   "plume": {
+    "pt": [
+     0.5909,
+     0.196
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4187,
+     0.4647
+    ]
+   }
+  },
+  "png": "air/humidifier.png"
+ },
+ {
+  "id": "louver",
+  "cat": "air",
+  "title": "Intake / exhaust louver",
+  "anims": [
+   "flow:air"
+  ],
+  "anchors": {
+   "air": {
+    "seg": [
+     [
+      0.293,
+      0.6085
+     ],
+     [
+      0.7835,
+      0.3514
+     ]
+    ]
+   }
+  },
+  "png": "air/louver.png"
+ },
+ {
+  "id": "makeup_air",
+  "cat": "air",
+  "title": "Gas-fired makeup air unit (roof)",
+  "anims": [
+   "spin:fan",
+   "glow:burner",
+   "flow:sa_out"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.5614,
+      0.654
+     ],
+     [
+      -0.06059999999999999,
+      -0.02400000000000002
+     ],
+     [
+      0.0,
+      0.07150000000000001
+     ]
+    ]
+   },
+   "burner": {
+    "pt": [
+     0.3921,
+     0.5835
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.8365,
+      0.6975
+     ],
+     [
+      0.9772,
+      0.7532
+     ]
+    ]
+   }
+  },
+  "png": "air/makeup_air.png"
+ },
+ {
+  "id": "ptac",
+  "cat": "air",
+  "title": "PTAC / through-wall unit",
+  "anims": [
+   "spin:fan",
+   "led:led"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.1964,
+      0.5038
+     ],
+     [
+      -0.0431,
+      -0.017100000000000004
+     ],
+     [
+      0.0,
+      0.050799999999999956
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.599,
+     0.61
+    ]
+   }
+  },
+  "png": "air/ptac.png"
+ },
+ {
+  "id": "radiant_panel",
+  "cat": "air",
+  "title": "Radiant ceiling / wall panel",
+  "anims": [
+   "glow:panel"
+  ],
+  "anchors": {
+   "panel": {
+    "pt": [
+     0.4872,
+     0.5067
+    ]
+   }
+  },
+  "png": "air/radiant_panel.png"
+ },
+ {
+  "id": "rtu",
+  "cat": "air",
+  "title": "Rooftop unit (packaged)",
+  "anims": [
+   "spin:fan1",
+   "spin:fan2",
+   "flow:sa_out"
+  ],
+  "anchors": {
+   "fan1": {
+    "disc": [
+     [
+      0.3345,
+      0.2235
+     ],
+     [
+      0.07389999999999997,
+      -0.03870000000000001
+     ],
+     [
+      -0.08500000000000002,
+      -0.03370000000000001
+     ]
+    ]
+   },
+   "fan2": {
+    "disc": [
+     [
+      0.6095,
+      0.3324
+     ],
+     [
+      0.07389999999999997,
+      -0.03869999999999996
+     ],
+     [
+      -0.08500000000000008,
+      -0.03359999999999996
+     ]
+    ]
+   },
+   "sa_out": {
+    "seg": [
+     [
+      0.7661,
+      0.6704
+     ],
+     [
+      0.9036,
+      0.7249
+     ]
+    ]
+   }
+  },
+  "png": "air/rtu.png"
+ },
+ {
+  "id": "split_indoor",
+  "cat": "air",
+  "title": "Split system indoor wall unit",
+  "anims": [
+   "led:led",
+   "flow:air"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.6894,
+     0.6087
+    ]
+   },
+   "air": {
+    "seg": [
+     [
+      0.3803,
+      0.6977
+     ],
+     [
+      0.2341,
+      1.0848
+     ]
+    ]
+   }
+  },
+  "png": "air/split_indoor.png"
+ },
+ {
+  "id": "split_outdoor",
+  "cat": "air",
+  "title": "Split system outdoor condenser",
+  "anims": [
+   "spin:fan"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.3016,
+      0.4847
+     ],
+     [
+      -0.12919999999999998,
+      -0.05120000000000002
+     ],
+     [
+      0.0,
+      0.15249999999999997
+     ]
+    ]
+   }
+  },
+  "png": "air/split_outdoor.png"
+ },
+ {
+  "id": "unit_heater",
+  "cat": "air",
+  "title": "Hot water unit heater",
+  "anims": [
+   "spin:fan",
+   "glow:coil",
+   "flow:air"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.3974,
+      0.6602
+     ],
+     [
+      -0.09909999999999997,
+      -0.0393
+     ],
+     [
+      0.0,
+      0.1169
+     ]
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.4288,
+     0.8244
+    ]
+   },
+   "air": {
+    "seg": [
+     [
+      0.3896,
+      0.8768
+     ],
+     [
+      0.2779,
+      1.1362
+     ]
+    ]
+   }
+  },
+  "png": "air/unit_heater.png"
+ },
+ {
+  "id": "vav",
+  "cat": "air",
+  "title": "VAV box with hot-water reheat",
+  "anims": [
+   "flow:in",
+   "flow:out",
+   "glow:coil",
+   "led:led"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      0.0669,
+      0.3618
+     ],
+     [
+      0.2774,
+      0.4452
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8828,
+      0.6851
+     ],
+     [
+      1.067,
+      0.7581
+     ]
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.611,
+     0.6216
+    ]
+   },
+   "led": {
+    "pt": [
+     0.3747,
+     0.5421
+    ]
+   }
+  },
+  "png": "air/vav.png"
+ },
+ {
+  "id": "vav_cooling",
+  "cat": "air",
+  "title": "VAV box, cooling only",
+  "anims": [
+   "flow:in",
+   "flow:out",
+   "led:led"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      0.0677,
+      0.314
+     ],
+     [
+      0.3028,
+      0.4072
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8908,
+      0.6401
+     ],
+     [
+      1.0966,
+      0.7217
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4115,
+     0.5153
+    ]
+   }
+  },
+  "png": "air/vav_cooling.png"
+ },
+ {
+  "id": "vav_fan_series",
+  "cat": "air",
+  "title": "Series fan-powered VAV box",
+  "anims": [
+   "spin:fan",
+   "flow:in",
+   "flow:out",
+   "glow:coil",
+   "led:led"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      0.0748,
+      0.3252
+     ],
+     [
+      0.2568,
+      0.3973
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8708,
+      0.6405
+     ],
+     [
+      1.03,
+      0.7036
+     ]
+    ]
+   },
+   "fan": {
+    "disc": [
+     [
+      0.4278,
+      0.5378
+     ],
+     [
+      -0.029500000000000026,
+      -0.011699999999999933
+     ],
+     [
+      0.0,
+      0.03490000000000004
+     ]
+    ]
+   },
+   "coil": {
+    "pt": [
+     0.6374,
+     0.5954
+    ]
+   },
+   "led": {
+    "pt": [
+     0.2874,
+     0.4671
+    ]
+   }
+  },
+  "png": "air/vav_fan_series.png"
+ },
+ {
+  "id": "vrf_cassette",
+  "cat": "air",
+  "title": "Ceiling cassette indoor unit",
+  "anims": [
+   "spin:fan",
+   "flow:air",
+   "led:led"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.5,
+      0.5278
+     ],
+     [
+      -0.06369999999999998,
+      0.033299999999999996
+     ],
+     [
+      -0.07319999999999999,
+      -0.029000000000000026
+     ]
+    ]
+   },
+   "air": {
+    "seg": [
+     [
+      0.5,
+      0.537
+     ],
+     [
+      0.5,
+      0.8578
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.5239,
+     0.6683
+    ]
+   }
+  },
+  "png": "air/vrf_cassette.png"
+ },
+ {
+  "id": "vrf_outdoor",
+  "cat": "air",
+  "title": "VRF outdoor unit (multi-fan)",
+  "anims": [
+   "spin:fan1",
+   "spin:fan2"
+  ],
+  "anchors": {
+   "fan1": {
+    "disc": [
+     [
+      0.3323,
+      0.1632
+     ],
+     [
+      0.0801,
+      -0.04210000000000001
+     ],
+     [
+      -0.0923,
+      -0.03660000000000002
+     ]
+    ]
+   },
+   "fan2": {
+    "disc": [
+     [
+      0.5764,
+      0.2599
+     ],
+     [
+      0.08009999999999995,
+      -0.042100000000000026
+     ],
+     [
+      -0.09230000000000005,
+      -0.03660000000000002
+     ]
+    ]
+   }
+  },
+  "png": "air/vrf_outdoor.png"
+ },
+ {
+  "id": "actuator",
+  "cat": "component",
+  "title": "Damper / valve actuator",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.3306,
+     0.4832
+    ]
+   }
+  },
+  "png": "component/actuator.png"
+ },
+ {
+  "id": "balancing_valve",
+  "cat": "component",
+  "title": "Balancing valve",
+  "anims": [],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.5,
+     0.603
+    ]
+   }
+  },
+  "png": "component/balancing_valve.png"
+ },
+ {
+  "id": "butterfly_valve",
+  "cat": "component",
+  "title": "Butterfly valve with actuator",
+  "anims": [
+   "glow:body",
+   "led:led"
+  ],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.5,
+     0.6408
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4399,
+     0.3165
+    ]
+   },
+   "in": {
+    "seg": [
+     [
+      -0.0655,
+      0.4168
+     ],
+     [
+      0.1858,
+      0.5164
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8142,
+      0.7653
+     ],
+     [
+      1.0655,
+      0.8649
+     ]
+    ]
+   }
+  },
+  "png": "component/butterfly_valve.png"
+ },
+ {
+  "id": "check_valve",
+  "cat": "component",
+  "title": "Check valve",
+  "anims": [],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "png": "component/check_valve.png"
+ },
+ {
+  "id": "coil",
+  "cat": "component",
+  "title": "Heating / cooling coil",
+  "anims": [
+   "glow:coil"
+  ],
+  "anchors": {
+   "coil": {
+    "pt": [
+     0.4473,
+     0.5276
+    ]
+   }
+  },
+  "png": "component/coil.png"
+ },
+ {
+  "id": "controller",
+  "cat": "component",
+  "title": "DDC controller enclosure",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.6449,
+     0.4105
+    ]
+   }
+  },
+  "png": "component/controller.png"
+ },
+ {
+  "id": "current_switch",
+  "cat": "component",
+  "title": "Current switch / status sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.5049,
+     0.7151
+    ]
+   }
+  },
+  "png": "component/current_switch.png"
+ },
+ {
+  "id": "damper",
+  "cat": "component",
+  "title": "Control damper with actuator",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "blades": {
+    "pt": [
+     0.4114,
+     0.4805
+    ]
+   },
+   "led": {
+    "pt": [
+     0.6973,
+     0.6303
+    ]
+   }
+  },
+  "png": "component/damper.png"
+ },
+ {
+  "id": "fan_axial",
+  "cat": "component",
+  "title": "Axial fan",
+  "anims": [
+   "spin:fan"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.4367,
+      0.5332
+     ],
+     [
+      -0.20879999999999999,
+      -0.0827
+     ],
+     [
+      0.0,
+      0.24619999999999997
+     ]
+    ]
+   }
+  },
+  "png": "component/fan_axial.png"
+ },
+ {
+  "id": "fan_centrifugal",
+  "cat": "component",
+  "title": "Centrifugal (scroll) fan",
+  "anims": [
+   "spin:wheel",
+   "flow:out"
+  ],
+  "anchors": {
+   "wheel": {
+    "disc": [
+     [
+      0.3129,
+      0.5492
+     ],
+     [
+      -0.09060000000000001,
+      -0.03590000000000004
+     ],
+     [
+      0.0,
+      0.1068
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.7004,
+      0.4847
+     ],
+     [
+      0.9107,
+      0.568
+     ]
+    ]
+   }
+  },
+  "png": "component/fan_centrifugal.png"
+ },
+ {
+  "id": "fan_roof",
+  "cat": "component",
+  "title": "Roof exhaust fan",
+  "anims": [
+   "flow:out"
+  ],
+  "anchors": {
+   "out": {
+    "seg": [
+     [
+      0.5,
+      0.2161
+     ],
+     [
+      0.5,
+      -0.153
+     ]
+    ]
+   }
+  },
+  "png": "component/fan_roof.png"
+ },
+ {
+  "id": "filter",
+  "cat": "component",
+  "title": "Pleated filter bank",
+  "anims": [
+   "glow:media"
+  ],
+  "anchors": {
+   "media": {
+    "pt": [
+     0.4311,
+     0.5361
+    ]
+   }
+  },
+  "png": "component/filter.png"
+ },
+ {
+  "id": "freezestat",
+  "cat": "component",
+  "title": "Freezestat",
+  "anims": [
+   "led:alarm"
+  ],
+  "anchors": {
+   "alarm": {
+    "pt": [
+     0.4312,
+     0.2916
+    ]
+   }
+  },
+  "png": "component/freezestat.png"
+ },
+ {
+  "id": "prv",
+  "cat": "component",
+  "title": "Pressure relief / safety valve",
+  "anims": [],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.4693,
+     0.4934
+    ]
+   }
+  },
+  "png": "component/prv.png"
+ },
+ {
+  "id": "sensor_airflow",
+  "cat": "component",
+  "title": "Airflow measuring station",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.7493,
+     0.6329
+    ]
+   }
+  },
+  "png": "component/sensor_airflow.png"
+ },
+ {
+  "id": "sensor_co2",
+  "cat": "component",
+  "title": "CO2 sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4174,
+     0.474
+    ]
+   }
+  },
+  "png": "component/sensor_co2.png"
+ },
+ {
+  "id": "sensor_humidity",
+  "cat": "component",
+  "title": "Humidity / RH sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.6159,
+     0.4347
+    ]
+   }
+  },
+  "png": "component/sensor_humidity.png"
+ },
+ {
+  "id": "sensor_oat",
+  "cat": "component",
+  "title": "Outdoor air temperature sensor (shielded)",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.3846,
+     0.7477
+    ]
+   }
+  },
+  "png": "component/sensor_oat.png"
+ },
+ {
+  "id": "sensor_occupancy",
+  "cat": "component",
+  "title": "Occupancy sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.6647,
+     0.5403
+    ]
+   }
+  },
+  "png": "component/sensor_occupancy.png"
+ },
+ {
+  "id": "sensor_pitot",
+  "cat": "component",
+  "title": "Static pressure probe (duct)",
+  "anims": [],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4525,
+     0.2457
+    ]
+   }
+  },
+  "png": "component/sensor_pitot.png"
+ },
+ {
+  "id": "sensor_pressure",
+  "cat": "component",
+  "title": "Differential pressure sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.262,
+     0.4721
+    ]
+   }
+  },
+  "png": "component/sensor_pressure.png"
+ },
+ {
+  "id": "sensor_temp",
+  "cat": "component",
+  "title": "Duct temperature sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4526,
+     0.2213
+    ]
+   }
+  },
+  "png": "component/sensor_temp.png"
+ },
+ {
+  "id": "sensor_well",
+  "cat": "component",
+  "title": "Water temperature sensor (thermowell)",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4619,
+     0.3305
+    ]
+   }
+  },
+  "png": "component/sensor_well.png"
+ },
+ {
+  "id": "thermostat",
+  "cat": "component",
+  "title": "Wall thermostat / room sensor",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4071,
+     0.4818
+    ]
+   }
+  },
+  "png": "component/thermostat.png"
+ },
+ {
+  "id": "thermostat_digital",
+  "cat": "component",
+  "title": "Digital thermostat (large display)",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4377,
+     0.4695
+    ]
+   }
+  },
+  "png": "component/thermostat_digital.png"
+ },
+ {
+  "id": "valve_2way",
+  "cat": "component",
+  "title": "2-way control valve with actuator",
+  "anims": [
+   "glow:body",
+   "led:led"
+  ],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.5,
+     0.6625
+    ]
+   },
+   "led": {
+    "pt": [
+     0.5,
+     0.2194
+    ]
+   },
+   "in": {
+    "seg": [
+     [
+      -0.0008,
+      0.4641
+     ],
+     [
+      0.3748,
+      0.6129
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.6252,
+      0.7121
+     ],
+     [
+      1.0008,
+      0.8609
+     ]
+    ]
+   }
+  },
+  "png": "component/valve_2way.png"
+ },
+ {
+  "id": "valve_3way",
+  "cat": "component",
+  "title": "3-way mixing valve with actuator",
+  "anims": [
+   "glow:body"
+  ],
+  "anchors": {
+   "body": {
+    "pt": [
+     0.5,
+     0.5059
+    ]
+   },
+   "a": {
+    "seg": [
+     [
+      0.0966,
+      0.3461
+     ],
+     [
+      0.3992,
+      0.466
+     ]
+    ]
+   },
+   "b": {
+    "seg": [
+     [
+      0.6008,
+      0.5459
+     ],
+     [
+      0.9034,
+      0.6658
+     ]
+    ]
+   },
+   "ab": {
+    "seg": [
+     [
+      0.5,
+      0.6844
+     ],
+     [
+      0.5,
+      0.9818
+     ]
+    ]
+   }
+  },
+  "png": "component/valve_3way.png"
+ },
+ {
+  "id": "vfd",
+  "cat": "component",
+  "title": "Variable frequency drive",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4247,
+     0.3351
+    ]
+   }
+  },
+  "png": "component/vfd.png"
+ },
+ {
+  "id": "vfd_wall",
+  "cat": "component",
+  "title": "VFD (wall-mount, small)",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.3916,
+     0.4174
+    ]
+   }
+  },
+  "png": "component/vfd_wall.png"
+ },
+ {
+  "id": "weather_station",
+  "cat": "component",
+  "title": "Weather station mast",
+  "anims": [
+   "spin:cups"
+  ],
+  "anchors": {
+   "cups": {
+    "disc": [
+     [
+      0.4893,
+      0.1102
+     ],
+     [
+      0.037299999999999944,
+      -0.019500000000000003
+     ],
+     [
+      -0.042899999999999994,
+      -0.017
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4551,
+     0.3219
+    ]
+   }
+  },
+  "png": "component/weather_station.png"
+ },
+ {
+  "id": "ats",
+  "cat": "electrical",
+  "title": "Automatic transfer switch",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4221,
+     0.3409
+    ]
+   }
+  },
+  "png": "electrical/ats.png"
+ },
+ {
+  "id": "battery_bank",
+  "cat": "electrical",
+  "title": "Battery rack",
+  "anims": [
+   "led:led",
+   "level:bank"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4315,
+     0.2501
+    ]
+   },
+   "bank": {
+    "pt": [
+     0.4315,
+     0.5359
+    ]
+   }
+  },
+  "png": "electrical/battery_bank.png"
+ },
+ {
+  "id": "disconnect",
+  "cat": "electrical",
+  "title": "Safety disconnect switch",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4244,
+     0.7694
+    ]
+   }
+  },
+  "png": "electrical/disconnect.png"
+ },
+ {
+  "id": "ev_charger",
+  "cat": "electrical",
+  "title": "EV charger",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4195,
+     0.3606
+    ]
+   }
+  },
+  "png": "electrical/ev_charger.png"
+ },
+ {
+  "id": "generator",
+  "cat": "electrical",
+  "title": "Standby generator",
+  "anims": [
+   "smoke:stack",
+   "led:led"
+  ],
+  "anchors": {
+   "stack": {
+    "pt": [
+     0.7411,
+     0.2617
+    ]
+   },
+   "led": {
+    "pt": [
+     0.2174,
+     0.4923
+    ]
+   }
+  },
+  "png": "electrical/generator.png"
+ },
+ {
+  "id": "inverter",
+  "cat": "electrical",
+  "title": "PV / battery inverter",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4209,
+     0.4375
+    ]
+   }
+  },
+  "png": "electrical/inverter.png"
+ },
+ {
+  "id": "meter",
+  "cat": "electrical",
+  "title": "Energy meter",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4299,
+     0.4099
+    ]
+   }
+  },
+  "png": "electrical/meter.png"
+ },
+ {
+  "id": "motor",
+  "cat": "electrical",
+  "title": "Electric motor",
+  "anims": [
+   "spin:fan",
+   "led:led"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.7916,
+      0.6155
+     ],
+     [
+      -0.03799999999999992,
+      0.019999999999999907
+     ],
+     [
+      0.0,
+      0.05159999999999998
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.3637,
+     0.2807
+    ]
+   }
+  },
+  "png": "electrical/motor.png"
+ },
+ {
+  "id": "panel",
+  "cat": "electrical",
+  "title": "Electrical distribution panel",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.4527,
+     0.284
+    ]
+   }
+  },
+  "png": "electrical/panel.png"
+ },
+ {
+  "id": "solar_pv",
+  "cat": "electrical",
+  "title": "Solar PV array (2x3)",
+  "anims": [
+   "glow:panel"
+  ],
+  "anchors": {
+   "panel": {
+    "pt": [
+     0.4765,
+     0.4893
+    ]
+   }
+  },
+  "png": "electrical/solar_pv.png"
+ },
+ {
+  "id": "switchgear",
+  "cat": "electrical",
+  "title": "Switchgear lineup (3 sections)",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.262,
+     0.3133
+    ]
+   }
+  },
+  "png": "electrical/switchgear.png"
+ },
+ {
+  "id": "transformer",
+  "cat": "electrical",
+  "title": "Dry-type transformer",
+  "anims": [
+   "led:led",
+   "glow:core"
+  ],
+  "anchors": {
+   "core": {
+    "pt": [
+     0.3836,
+     0.5388
+    ]
+   },
+   "led": {
+    "pt": [
+     0.5127,
+     0.4385
+    ]
+   }
+  },
+  "png": "electrical/transformer.png"
+ },
+ {
+  "id": "ups",
+  "cat": "electrical",
+  "title": "UPS cabinet",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.333,
+     0.4151
+    ]
+   }
+  },
+  "png": "electrical/ups.png"
+ },
+ {
+  "id": "air_separator",
+  "cat": "plant",
+  "title": "Air separator",
+  "anims": [
+   "flow:in",
+   "flow:out"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      0.0369,
+      0.3881
+     ],
+     [
+      0.2222,
+      0.4615
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.7778,
+      0.6816
+     ],
+     [
+      0.9631,
+      0.755
+     ]
+    ]
+   }
+  },
+  "png": "plant/air_separator.png"
+ },
+ {
+  "id": "boiler",
+  "cat": "plant",
+  "title": "Hot water boiler (gas)",
+  "anims": [
+   "glow:burner",
+   "flow:supply",
+   "flow:return",
+   "smoke:stack"
+  ],
+  "anchors": {
+   "burner": {
+    "pt": [
+     0.413,
+     0.7762
+    ]
+   },
+   "stack": {
+    "pt": [
+     0.6348,
+     0.1796
+    ]
+   },
+   "supply": {
+    "seg": [
+     [
+      0.5648,
+      0.4676
+     ],
+     [
+      0.3915,
+      0.3989
+     ]
+    ]
+   },
+   "return": {
+    "seg": [
+     [
+      0.3915,
+      0.6034
+     ],
+     [
+      0.5648,
+      0.6721
+     ]
+    ]
+   }
+  },
+  "png": "plant/boiler.png"
+ },
+ {
+  "id": "boiler_condensing",
+  "cat": "plant",
+  "title": "Condensing boiler (wall-hung)",
+  "anims": [
+   "glow:burner",
+   "flow:supply",
+   "flow:return",
+   "led:led"
+  ],
+  "anchors": {
+   "burner": {
+    "pt": [
+     0.4335,
+     0.612
+    ]
+   },
+   "led": {
+    "pt": [
+     0.437,
+     0.444
+    ]
+   },
+   "supply": {
+    "seg": [
+     [
+      0.4431,
+      0.8364
+     ],
+     [
+      0.4431,
+      0.9552
+     ]
+    ]
+   },
+   "return": {
+    "seg": [
+     [
+      0.4834,
+      0.9711
+     ],
+     [
+      0.4834,
+      0.8524
+     ]
+    ]
+   }
+  },
+  "png": "plant/boiler_condensing.png"
+ },
+ {
+  "id": "boiler_firetube",
+  "cat": "plant",
+  "title": "Firetube boiler (horizontal)",
+  "anims": [
+   "glow:burner",
+   "smoke:stack",
+   "flow:supply",
+   "flow:return",
+   "led:led"
+  ],
+  "anchors": {
+   "burner": {
+    "pt": [
+     0.3334,
+     0.5592
+    ]
+   },
+   "stack": {
+    "pt": [
+     0.7014,
+     0.3251
+    ]
+   },
+   "led": {
+    "pt": [
+     0.1918,
+     0.4836
+    ]
+   },
+   "supply": {
+    "seg": [
+     [
+      0.5726,
+      0.426
+     ],
+     [
+      0.5726,
+      0.3392
+     ]
+    ]
+   },
+   "return": {
+    "seg": [
+     [
+      0.6222,
+      0.6024
+     ],
+     [
+      0.6062,
+      0.6107
+     ]
+    ]
+   }
+  },
+  "png": "plant/boiler_firetube.png"
+ },
+ {
+  "id": "buffer_tank",
+  "cat": "plant",
+  "title": "Buffer / storage tank",
+  "anims": [
+   "level:tank",
+   "glow:tank"
+  ],
+  "anchors": {
+   "tank": {
+    "pt": [
+     0.3251,
+     0.5389
+    ]
+   },
+   "tank_top": {
+    "pt": [
+     0.4484,
+     0.231
+    ]
+   },
+   "tank_bot": {
+    "pt": [
+     0.4484,
+     0.6871
+    ]
+   }
+  },
+  "png": "plant/buffer_tank.png"
+ },
+ {
+  "id": "chiller",
+  "cat": "plant",
+  "title": "Water-cooled chiller",
+  "anims": [
+   "glow:evap",
+   "flow:chw_out",
+   "flow:chw_in",
+   "flow:cw_out",
+   "flow:cw_in",
+   "led:panel"
+  ],
+  "anchors": {
+   "evap": {
+    "pt": [
+     0.4069,
+     0.5609
+    ]
+   },
+   "chw_in": {
+    "seg": [
+     [
+      0.1037,
+      0.5285
+     ],
+     [
+      0.153,
+      0.5027
+     ]
+    ]
+   },
+   "chw_out": {
+    "seg": [
+     [
+      0.5498,
+      0.6598
+     ],
+     [
+      0.5005,
+      0.6857
+     ]
+    ]
+   },
+   "cw_in": {
+    "seg": [
+     [
+      0.498,
+      0.3219
+     ],
+     [
+      0.4488,
+      0.3477
+     ]
+    ]
+   },
+   "cw_out": {
+    "seg": [
+     [
+      0.8455,
+      0.5049
+     ],
+     [
+      0.8948,
+      0.4791
+     ]
+    ]
+   },
+   "panel": {
+    "pt": [
+     0.0725,
+     0.4084
+    ]
+   }
+  },
+  "png": "plant/chiller.png"
+ },
+ {
+  "id": "chiller_air",
+  "cat": "plant",
+  "title": "Air-cooled chiller",
+  "anims": [
+   "spin:fan1",
+   "spin:fan2",
+   "spin:fan3",
+   "flow:chw_in",
+   "flow:chw_out",
+   "led:panel"
+  ],
+  "anchors": {
+   "fan1": {
+    "disc": [
+     [
+      0.3211,
+      0.2484
+     ],
+     [
+      0.06419999999999998,
+      -0.03370000000000001
+     ],
+     [
+      -0.0739,
+      -0.02930000000000002
+     ]
+    ]
+   },
+   "fan2": {
+    "disc": [
+     [
+      0.4969,
+      0.318
+     ],
+     [
+      0.06430000000000002,
+      -0.03360000000000002
+     ],
+     [
+      -0.07380000000000003,
+      -0.029200000000000004
+     ]
+    ]
+   },
+   "fan3": {
+    "disc": [
+     [
+      0.6728,
+      0.3877
+     ],
+     [
+      0.06420000000000003,
+      -0.03370000000000001
+     ],
+     [
+      -0.07389999999999997,
+      -0.029299999999999993
+     ]
+    ]
+   },
+   "chw_in": {
+    "seg": [
+     [
+      0.4472,
+      0.3835
+     ],
+     [
+      0.3861,
+      0.4155
+     ]
+    ]
+   },
+   "chw_out": {
+    "seg": [
+     [
+      0.4388,
+      0.4364
+     ],
+     [
+      0.5,
+      0.4044
+     ]
+    ]
+   },
+   "panel": {
+    "pt": [
+     0.62,
+     0.6331
+    ]
+   }
+  },
+  "png": "plant/chiller_air.png"
+ },
+ {
+  "id": "cooling_tower",
+  "cat": "plant",
+  "title": "Cooling tower (induced draft)",
+  "anims": [
+   "spin:fan",
+   "flow:water_in",
+   "vapor:plume"
+  ],
+  "anchors": {
+   "fan": {
+    "disc": [
+     [
+      0.4416,
+      0.2114
+     ],
+     [
+      0.09589999999999999,
+      -0.05030000000000001
+     ],
+     [
+      -0.1104,
+      -0.04370000000000002
+     ]
+    ]
+   },
+   "plume": {
+    "pt": [
+     0.4416,
+     0.1452
+    ]
+   },
+   "water_in": {
+    "seg": [
+     [
+      0.8297,
+      0.7392
+     ],
+     [
+      0.7093,
+      0.6916
+     ]
+    ]
+   }
+  },
+  "png": "plant/cooling_tower.png"
+ },
+ {
+  "id": "dhw_tank",
+  "cat": "plant",
+  "title": "Domestic hot water heater",
+  "anims": [
+   "glow:tank"
+  ],
+  "anchors": {
+   "tank": {
+    "pt": [
+     0.4119,
+     0.6264
+    ]
+   }
+  },
+  "png": "plant/dhw_tank.png"
+ },
+ {
+  "id": "dry_cooler",
+  "cat": "plant",
+  "title": "Dry cooler / fluid cooler",
+  "anims": [
+   "spin:fan1",
+   "spin:fan2",
+   "flow:in",
+   "flow:out"
+  ],
+  "anchors": {
+   "fan1": {
+    "disc": [
+     [
+      0.4089,
+      0.2967
+     ],
+     [
+      0.08600000000000002,
+      -0.04510000000000003
+     ],
+     [
+      -0.0988,
+      -0.03920000000000001
+     ]
+    ]
+   },
+   "fan2": {
+    "disc": [
+     [
+      0.6951,
+      0.41
+     ],
+     [
+      0.08599999999999997,
+      -0.044999999999999984
+     ],
+     [
+      -0.0988,
+      -0.03909999999999997
+     ]
+    ]
+   },
+   "in": {
+    "seg": [
+     [
+      0.1256,
+      0.2079
+     ],
+     [
+      0.3077,
+      0.28
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.172,
+      0.3512
+     ],
+     [
+      -0.0101,
+      0.279
+     ]
+    ]
+   }
+  },
+  "png": "plant/dry_cooler.png"
+ },
+ {
+  "id": "expansion_tank",
+  "cat": "plant",
+  "title": "Expansion tank",
+  "anims": [
+   "level:tank"
+  ],
+  "anchors": {
+   "tank": {
+    "pt": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "png": "plant/expansion_tank.png"
+ },
+ {
+  "id": "flow_meter",
+  "cat": "plant",
+  "title": "Flow / BTU meter (inline)",
+  "anims": [
+   "flow:in",
+   "flow:out",
+   "led:led"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      -0.1388,
+      0.358
+     ],
+     [
+      0.1302,
+      0.4645
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8698,
+      0.7576
+     ],
+     [
+      1.1388,
+      0.8641
+     ]
+    ]
+   },
+   "led": {
+    "pt": [
+     0.4532,
+     0.3817
+    ]
+   }
+  },
+  "png": "plant/flow_meter.png"
+ },
+ {
+  "id": "hx_plate",
+  "cat": "plant",
+  "title": "Plate heat exchanger",
+  "anims": [
+   "flow:hot_in",
+   "flow:hot_out",
+   "flow:cold_in",
+   "flow:cold_out"
+  ],
+  "anchors": {
+   "hot_in": {
+    "seg": [
+     [
+      0.636,
+      0.0584
+     ],
+     [
+      0.5072,
+      0.1258
+     ]
+    ]
+   },
+   "hot_out": {
+    "seg": [
+     [
+      0.5072,
+      0.5626
+     ],
+     [
+      0.636,
+      0.4951
+     ]
+    ]
+   },
+   "cold_in": {
+    "seg": [
+     [
+      0.8952,
+      0.5978
+     ],
+     [
+      0.7664,
+      0.6653
+     ]
+    ]
+   },
+   "cold_out": {
+    "seg": [
+     [
+      0.7664,
+      0.2285
+     ],
+     [
+      0.8952,
+      0.161
+     ]
+    ]
+   }
+  },
+  "png": "plant/hx_plate.png"
+ },
+ {
+  "id": "ice_tank",
+  "cat": "plant",
+  "title": "Ice thermal storage tank",
+  "anims": [
+   "level:tank",
+   "glow:tank"
+  ],
+  "anchors": {
+   "tank": {
+    "pt": [
+     0.2545,
+     0.5855
+    ]
+   }
+  },
+  "png": "plant/ice_tank.png"
+ },
+ {
+  "id": "pump_base",
+  "cat": "plant",
+  "title": "Base-mounted pump",
+  "anims": [
+   "spin:wheel",
+   "flow:in",
+   "flow:out",
+   "led:motor"
+  ],
+  "anchors": {
+   "wheel": {
+    "disc": [
+     [
+      0.5121,
+      0.6497
+     ],
+     [
+      -0.0595,
+      -0.023500000000000076
+     ],
+     [
+      0.0,
+      0.07009999999999994
+     ]
+    ]
+   },
+   "in": {
+    "seg": [
+     [
+      0.9555,
+      0.7272
+     ],
+     [
+      0.7377,
+      0.6409
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.6188,
+      0.3368
+     ],
+     [
+      0.6188,
+      0.1032
+     ]
+    ]
+   },
+   "motor": {
+    "pt": [
+     0.2598,
+     0.5086
+    ]
+   }
+  },
+  "png": "plant/pump_base.png"
+ },
+ {
+  "id": "pump_duplex",
+  "cat": "plant",
+  "title": "Duplex pump set (lead/standby)",
+  "anims": [
+   "spin:wheel1",
+   "spin:wheel2",
+   "led:motor1",
+   "led:motor2"
+  ],
+  "anchors": {
+   "wheel1": {
+    "disc": [
+     [
+      0.451,
+      0.7097
+     ],
+     [
+      -0.04189999999999999,
+      -0.016599999999999948
+     ],
+     [
+      0.0,
+      0.0494
+     ]
+    ]
+   },
+   "wheel2": {
+    "disc": [
+     [
+      0.6527,
+      0.604
+     ],
+     [
+      -0.04189999999999994,
+      -0.016599999999999948
+     ],
+     [
+      0.0,
+      0.0494
+     ]
+    ]
+   },
+   "motor1": {
+    "pt": [
+     0.2793,
+     0.6365
+    ]
+   },
+   "motor2": {
+    "pt": [
+     0.4755,
+     0.5338
+    ]
+   }
+  },
+  "png": "plant/pump_duplex.png"
+ },
+ {
+  "id": "pump_inline",
+  "cat": "plant",
+  "title": "In-line circulator pump",
+  "anims": [
+   "flow:in",
+   "flow:out",
+   "led:motor"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      -0.0786,
+      0.3731
+     ],
+     [
+      0.2428,
+      0.5005
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.7572,
+      0.7043
+     ],
+     [
+      1.0786,
+      0.8316
+     ]
+    ]
+   },
+   "motor": {
+    "pt": [
+     0.4161,
+     0.4416
+    ]
+   }
+  },
+  "png": "plant/pump_inline.png"
+ },
+ {
+  "id": "solar_thermal",
+  "cat": "plant",
+  "title": "Solar thermal collector",
+  "anims": [
+   "glow:panel",
+   "flow:in",
+   "flow:out"
+  ],
+  "anchors": {
+   "panel": {
+    "pt": [
+     0.5,
+     0.4742
+    ]
+   },
+   "in": {
+    "seg": [
+     [
+      0.1031,
+      0.3487
+     ],
+     [
+      0.234,
+      0.3812
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8229,
+      0.6146
+     ],
+     [
+      0.9538,
+      0.6857
+     ]
+    ]
+   }
+  },
+  "png": "plant/solar_thermal.png"
+ },
+ {
+  "id": "strainer",
+  "cat": "plant",
+  "title": "Y-strainer",
+  "anims": [
+   "flow:in",
+   "flow:out"
+  ],
+  "anchors": {
+   "in": {
+    "seg": [
+     [
+      -0.1747,
+      0.1111
+     ],
+     [
+      0.1252,
+      0.2299
+     ]
+    ]
+   },
+   "out": {
+    "seg": [
+     [
+      0.8748,
+      0.5269
+     ],
+     [
+      1.1747,
+      0.6457
+     ]
+    ]
+   }
+  },
+  "png": "plant/strainer.png"
+ },
+ {
+  "id": "water_softener",
+  "cat": "plant",
+  "title": "Water softener / treatment",
+  "anims": [
+   "led:led"
+  ],
+  "anchors": {
+   "led": {
+    "pt": [
+     0.2783,
+     0.267
+    ]
+   }
+  },
+  "png": "plant/water_softener.png"
+ }
+]

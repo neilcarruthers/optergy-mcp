@@ -1,0 +1,90 @@
+[
+ {
+  "id": "BV-1867",
+  "role": "in",
+  "key": "active",
+  "name": "g36t_pulse - active",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "AV-1884",
+  "role": "in",
+  "key": "per",
+  "name": "g36t_pulse - T (period) s",
+  "unit": "s",
+  "default": 10,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "BV-1868",
+  "role": "in",
+  "key": "rst",
+  "name": "g36t_pulse - reset counter",
+  "unit": "",
+  "default": 1,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "BV-1869",
+  "role": "scr",
+  "key": "pulse",
+  "name": "g36t_pulse - pulse (one scan every T)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "BV-1870",
+  "role": "scr",
+  "key": "s10",
+  "name": "g36t_pulse - timer run gate",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "AV-1885",
+  "role": "scr",
+  "key": "s30",
+  "name": "g36t_pulse - pulse as number",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "AV-1886",
+  "role": "out",
+  "key": "cnt",
+  "name": "g36t_pulse - pulse counter",
+  "unit": "#",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pulse"
+ },
+ {
+  "id": "AV-1887",
+  "role": "scr",
+  "key": "s40",
+  "name": "g36t_pulse - cnt + pulse",
+  "unit": "",
+  "default": 0,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_pulse"
+ }
+]

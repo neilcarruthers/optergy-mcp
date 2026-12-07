@@ -1,0 +1,125 @@
+[
+ {
+  "id": "BV-1835",
+  "role": "in",
+  "key": "run",
+  "name": "g36t_ord_a - run (toggle while TRUE)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1836",
+  "role": "out",
+  "key": "t_a",
+  "name": "g36t_ord_a - toggle A",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1837",
+  "role": "scr",
+  "key": "s3010",
+  "name": "g36t_ord_a - not t_a",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1838",
+  "role": "in",
+  "key": "t_b",
+  "name": "g36t_ord_a - toggle B (read)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1839",
+  "role": "in",
+  "key": "t_c",
+  "name": "g36t_ord_a - toggle C (read)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1840",
+  "role": "out",
+  "key": "ca_b",
+  "name": "g36t_ord_a - A's copy of toggle B",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1841",
+  "role": "out",
+  "key": "ca_c",
+  "name": "g36t_ord_a - A's copy of toggle C",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1844",
+  "role": "in*",
+  "key": "cb_c",
+  "name": "g36t_ord_b - B's copy of toggle C",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_b",
+  "shared_from": "g36t_ord_b"
+ },
+ {
+  "id": "BV-1847",
+  "role": "in*",
+  "key": "cc_b",
+  "name": "g36t_ord_c - C's copy of toggle B",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_c",
+  "shared_from": "g36t_ord_c"
+ },
+ {
+  "id": "BV-1848",
+  "role": "out",
+  "key": "f_a1",
+  "name": "g36t_ord_a - flag A1: B's copy of C differs from live C",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ },
+ {
+  "id": "BV-1849",
+  "role": "out",
+  "key": "f_a2",
+  "name": "g36t_ord_a - flag A2: C's copy of B differs from live B",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_ord_a"
+ }
+]

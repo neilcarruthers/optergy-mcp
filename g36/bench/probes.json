@@ -1,0 +1,8095 @@
+{
+ "meta": {
+  "generated_by": "bench/build_bench.py",
+  "offline_only": true,
+  "sim": "tools/ddcsim.py + Restrictor model (bench/benchsim.py)",
+  "sim_dt_s": 0.2,
+  "write_gap_s": 1.0,
+  "bands": {
+   "av": [
+    1800,
+    1899
+   ],
+   "bv": [
+    1800,
+    1899
+   ]
+  },
+  "demo_points_avoided": {
+   "av": [
+    "1000-1046",
+    "1501-1543"
+   ]
+  },
+  "device": "Local Device",
+  "publish_target": "Local Device ONLY",
+  "reading_modes": {
+   "match": "|observed - expect| <= tol",
+   "record": "record the observed value; expect shows the model value for comparison (no pass/fail)",
+   "delta": "observed(reading) - observed(reading at step ref_id) must be within tol of expect",
+   "same_as": "observed must equal the observed reading at step ref_id within tol"
+  },
+  "verdicts": {
+   "CONFIRMED": "every unconfirmed reading matched the model",
+   "DIFFERS": "an unconfirmed reading differs from the model: record observed value, not an error",
+   "UNEXPECTED": "a reading WITHOUT the unconfirmed flag differs: stop, report (operator error or serious surprise)"
+  }
+ },
+ "unconfirmed_items": {
+  "U01": "Comparator exact boundary: Plus == Minus + TDB (turn on) and Plus == Minus - RDB (turn off); model: strict, so hold at equality",
+  "U02": "Within: inclusive at Low and High; behaviour when Low > High; High = Low (equality idiom)",
+  "U03": "Delay on Make / Break: delay unit is seconds; DOB rises immediately; timers restart/retrigger; delay 0 passes at once",
+  "U04": "Long delays: values above 16-bit / 32-bit-ms limits do not wrap (32778, 65546, 86400 = 24 h, 604800 = 7 d, 4294977); lowering the delay while timing cuts the timer short; (optional soak) 24 h and 7 d actually expire",
+  "U05": "Restrictor: Max Up / Max Down are per SECOND (not per cycle); output is 0 while Reset is FALSE and ramps from 0 when Reset goes TRUE; floors at the input",
+  "U06": "PID: Ki = 0 parks the integral at STUP; swapped-pin idiom (SP <- measured, FB <- required) gives Out = 50 + Kp*(req - meas); Ki is per minute; I max rate limit; Out clamped 0..100",
+  "U07": "PID neutral restart used by every library loop: Ki switched to 0 and Reset = NOT enable, then re-enable starts from the neutral integral",
+  "U08": "Two-Point Linear Converter and Linear Converter beyond the defined range: extrapolate (model) or clamp",
+  "U09": "Latch Gate truth table (Reset wins), and the constant-input init latch used by T&R (SET=1, RESET=0)",
+  "U10": "Runtime: counts real-time hours (compare with wall clock), holds when input is FALSE, and whether writing the output resets it",
+  "U11": "Anti-Short-Cycle: pin meaning (On = minimum ON, Off = minimum OFF) and units (seconds)",
+  "U12": "PT scan (cycle) time: scans per second of a counter incremented once per scan; model 0.2 s",
+  "U13": "Execution order between programs sharing a point: does a consumer see the producer's value the same scan or the next, and is the order set by program order or by sequence number",
+  "U14": "Values written to an AV by a program (and Runtime / Latch / tester parameters) are preserved when the program is republished",
+  "U15": "Switch / High-Low Limiter (min, max, High < Low) / arithmetic blocks / BV used as 0-1 in Multiplication / Single Shot count behave as the model",
+  "U16": "T&R timer pattern DOM(T, NOT pulse AND active) -> pulse gives a one-scan pulse every T seconds (no lock-up, no double pulse)"
+ },
+ "not_tested": [
+  "Retention over power loss (Latch Gate, Runtime, Increment, held AVs): CANNOT be tested live in this session (needs a controller power cycle); marked NOT TESTED.",
+  "Delay-block Count ('Show Timer') pin: units and AV binding (the generator leaves it empty; not exercised).",
+  "Full 24 h / 7 day expiry of a delay inside a 3 minute probe: only the optional soak step (g36t_dlong, deferred 24 h and 7 d) can show it; the in-probe steps only prove no wrap/early fire.",
+  "Divide-by-zero result and Two-Point LC with IN1 == IN2 (library guards every divisor; deliberately not probed).",
+  "Floating Motor, PWM, Increment/Decrement, State Detector (not used by the library).",
+  "Write-priority of PT output writes (P9 assumed): the probes read present values only."
+ ],
+ "probes": [
+  {
+   "id": "cmp",
+   "title": "Comparator at exact equality and at the TDB / RDB edges",
+   "programs": [
+    "g36t_cmp"
+   ],
+   "zips": [
+    "zips/g36t_cmp.zip"
+   ],
+   "unconfirmed": [
+    "U01"
+   ],
+   "av_range": [
+    1800,
+    1803
+   ],
+   "bv_range": [
+    1800,
+    1800
+   ],
+   "points": [
+    {
+     "key": "plus",
+     "id": "AV-1800",
+     "type": "AV",
+     "instance": 1800,
+     "name": "g36t_cmp - plus input",
+     "unit": "",
+     "initial": 5,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_cmp"
+    },
+    {
+     "key": "minus",
+     "id": "AV-1801",
+     "type": "AV",
+     "instance": 1801,
+     "name": "g36t_cmp - minus input",
+     "unit": "",
+     "initial": 10,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_cmp"
+    },
+    {
+     "key": "tdb",
+     "id": "AV-1802",
+     "type": "AV",
+     "instance": 1802,
+     "name": "g36t_cmp - trigger deadband",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_cmp"
+    },
+    {
+     "key": "rdb",
+     "id": "AV-1803",
+     "type": "AV",
+     "instance": 1803,
+     "name": "g36t_cmp - reset deadband",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_cmp"
+    },
+    {
+     "key": "q",
+     "id": "BV-1800",
+     "type": "BV",
+     "instance": 1800,
+     "name": "g36t_cmp - comparator output",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_cmp"
+    }
+   ],
+   "steps": [
+    {
+     "id": "cmp.01",
+     "text": "start state: Plus below Minus -> FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 5
+      },
+      {
+       "key": "minus",
+       "value": 10
+      },
+      {
+       "key": "tdb",
+       "value": 0
+      },
+      {
+       "key": "rdb",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.02",
+     "text": "U01 equality turn-on boundary",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 10
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "Plus == Minus, TDB 0: model strict '>' keeps FALSE; '>=' would give TRUE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.03",
+     "text": "clearly above: TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 10.5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.04",
+     "text": "U01 equality turn-off boundary",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 10
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "Plus == Minus - RDB(0) while TRUE: model strict '<' holds TRUE; '<=' would reset to FALSE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.05",
+     "text": "clearly below: FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 9.5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.06",
+     "text": "U01 TDB edge",
+     "operator": null,
+     "writes": [
+      {
+       "key": "tdb",
+       "value": 1
+      },
+      {
+       "key": "plus",
+       "value": 11
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "Plus == Minus + TDB exactly; model keeps FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.07",
+     "text": "above Minus+TDB: TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 11.5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.08",
+     "text": "U01 RDB edge",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rdb",
+       "value": 1
+      },
+      {
+       "key": "plus",
+       "value": 9
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U01",
+       "note": "Plus == Minus - RDB exactly while TRUE; model holds TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.09",
+     "text": "below Minus-RDB: FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 8.5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "cmp.10",
+     "text": "hysteresis hold (FALSE side)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "plus",
+       "value": 10.5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "inside the dead band while FALSE: holds FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Steps without an `unc` flag must match the model exactly; if one does not, STOP and report (operator error or a different problem).",
+    "U01 readings: observed == model => strict inequalities confirmed. Observed != model => record which equality case flipped (>= or <=)."
+   ],
+   "notes": "Float equality of 10 and 11 is exact, so the equality cases are reliable.",
+   "validator_warnings": {
+    "g36t_cmp": []
+   },
+   "timing": {
+    "total_wait_s": 30,
+    "est_total_s": 110,
+    "writes": 15,
+    "steps": 10,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "within",
+   "title": "Within inclusivity, Low > High and the library's > / == idioms",
+   "programs": [
+    "g36t_within"
+   ],
+   "zips": [
+    "zips/g36t_within.zip"
+   ],
+   "unconfirmed": [
+    "U02"
+   ],
+   "av_range": [
+    1804,
+    1806
+   ],
+   "bv_range": [
+    1801,
+    1804
+   ],
+   "points": [
+    {
+     "key": "hi",
+     "id": "AV-1804",
+     "type": "AV",
+     "instance": 1804,
+     "name": "g36t_within - high limit",
+     "unit": "",
+     "initial": 10,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_within"
+    },
+    {
+     "key": "x",
+     "id": "AV-1805",
+     "type": "AV",
+     "instance": 1805,
+     "name": "g36t_within - input",
+     "unit": "",
+     "initial": 7,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_within"
+    },
+    {
+     "key": "lo",
+     "id": "AV-1806",
+     "type": "AV",
+     "instance": 1806,
+     "name": "g36t_within - low limit",
+     "unit": "",
+     "initial": 5,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_within"
+    },
+    {
+     "key": "w",
+     "id": "BV-1801",
+     "type": "BV",
+     "instance": 1801,
+     "name": "g36t_within - Within(High, x, Low)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_within"
+    },
+    {
+     "key": "g36t_within:s20",
+     "id": "BV-1802",
+     "type": "BV",
+     "instance": 1802,
+     "name": "g36t_within - x <= hi helper",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_within"
+    },
+    {
+     "key": "gt",
+     "id": "BV-1803",
+     "type": "BV",
+     "instance": 1803,
+     "name": "g36t_within - x > hi (NOT Within(hi, x, -99999))",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_within"
+    },
+    {
+     "key": "eq5",
+     "id": "BV-1804",
+     "type": "BV",
+     "instance": 1804,
+     "name": "g36t_within - x == 5 (Within 5.5 .. 4.5)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_within"
+    }
+   ],
+   "steps": [
+    {
+     "id": "within.01",
+     "text": "inside",
+     "operator": null,
+     "writes": [
+      {
+       "key": "hi",
+       "value": 10
+      },
+      {
+       "key": "lo",
+       "value": 5
+      },
+      {
+       "key": "x",
+       "value": 7
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "gt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "eq5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "within.02",
+     "text": "U02 equals Low",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "x == Low: inclusive -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "eq5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "within.03",
+     "text": "U02 equals High",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 10
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "x == High: inclusive -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "gt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "gt is FALSE only if Within is inclusive at High",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "within.04",
+     "text": "just above High",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 10.001
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "gt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "10.001 > 10 -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "within.05",
+     "text": "just below Low",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 4.999
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "eq5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "within.06",
+     "text": "U02 Low > High, x between",
+     "operator": null,
+     "writes": [
+      {
+       "key": "hi",
+       "value": 3
+      },
+      {
+       "key": "lo",
+       "value": 8
+      },
+      {
+       "key": "x",
+       "value": 5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "Low (8) > High (3): model FALSE for any x; engine might swap",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "within.07",
+     "text": "U02 Low > High, x == High",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 3
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "x == High with Low > High; model FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "within.08",
+     "text": "U02 High == Low == x",
+     "operator": null,
+     "writes": [
+      {
+       "key": "hi",
+       "value": 5
+      },
+      {
+       "key": "lo",
+       "value": 5
+      },
+      {
+       "key": "x",
+       "value": 5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U02",
+       "note": "High == Low == x: equality idiom, model TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "within.09",
+     "text": "High == Low, x off by 0.2: FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 5.2
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "w",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Unflagged readings must match; U02 readings: record observed vs model."
+   ],
+   "notes": "",
+   "validator_warnings": {
+    "g36t_within": []
+   },
+   "timing": {
+    "total_wait_s": 19,
+    "est_total_s": 97,
+    "writes": 15,
+    "steps": 9,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "delay",
+   "title": "Delay on Make / Break units, restart/retrigger and zero delay",
+   "programs": [
+    "g36t_delay"
+   ],
+   "zips": [
+    "zips/g36t_delay.zip"
+   ],
+   "unconfirmed": [
+    "U03"
+   ],
+   "av_range": [
+    1807,
+    1807
+   ],
+   "bv_range": [
+    1805,
+    1807
+   ],
+   "points": [
+    {
+     "key": "dly",
+     "id": "AV-1807",
+     "type": "AV",
+     "instance": 1807,
+     "name": "g36t_delay - delay (sec)",
+     "unit": "s",
+     "initial": 10,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_delay"
+    },
+    {
+     "key": "in",
+     "id": "BV-1805",
+     "type": "BV",
+     "instance": 1805,
+     "name": "g36t_delay - input",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_delay"
+    },
+    {
+     "key": "dom",
+     "id": "BV-1806",
+     "type": "BV",
+     "instance": 1806,
+     "name": "g36t_delay - Delay on Make out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_delay"
+    },
+    {
+     "key": "dob",
+     "id": "BV-1807",
+     "type": "BV",
+     "instance": 1807,
+     "name": "g36t_delay - Delay on Break out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_delay"
+    }
+   ],
+   "steps": [
+    {
+     "id": "delay.01",
+     "text": "idle",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      },
+      {
+       "key": "dly",
+       "value": 10
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "delay.02",
+     "text": "U03 DOM not yet / DOB immediate",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 4,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "4 s into a 10 s delay: still FALSE (a ms unit would already be TRUE)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "DOB follows a rising input immediately",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.03",
+     "text": "U03 DOM expired at ~10 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 11,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "15 s after the rise: TRUE if the unit is seconds (FALSE if minutes)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.04",
+     "text": "U03 DOM immediate drop / DOB holding",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 4,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "DOM drops immediately",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "4 s into the 10 s break delay: still TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.05",
+     "text": "U03 DOB expired at ~10 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 11,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "15 s after the fall: FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "delay.06",
+     "text": "restart test: first high period, 6 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 6,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.07",
+     "text": "input drops for 2 s before DOM expired",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "DOB holding",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.08",
+     "text": "U03 DOM restart + DOB retrigger",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 6,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "6 s into the SECOND high period; a timer that kept its elapsed time would be TRUE (12 s)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "DOB was retriggered; it never dropped",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.09",
+     "text": "U03 DOM expires after restart",
+     "operator": null,
+     "writes": [],
+     "wait_s": 9,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "15 s into the second high period: TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.10",
+     "text": "DOB break, 6 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 6,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "6 s into break delay: still TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.11",
+     "text": "input returns before DOB expired",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.12",
+     "text": "U03 DOB retrigger restarts",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 6,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "6 s into a NEW break delay; a timer that kept its elapsed time would be FALSE (12 s)",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.13",
+     "text": "U03 DOB expires again",
+     "operator": null,
+     "writes": [],
+     "wait_s": 9,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "15 s into the break delay: FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "delay.14",
+     "text": "zero delay, idle",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dly",
+       "value": 0
+      },
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "z0",
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "delay.15",
+     "text": "U03 zero delay DOM",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "delay 0: DOM passes at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "delay.16",
+     "text": "U03 zero delay DOB",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dom",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U03",
+       "note": "delay 0: DOB drops at once",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "If the first U03 DOM reading is TRUE at 4 s the unit is not seconds (record the time it rose) and the rest of the probe is meaningless: record, stop this probe, continue with the next.",
+    "If DOM is still FALSE at 15 s, record the rising time (stopwatch) to identify the unit (e.g. minutes)."
+   ],
+   "notes": "dly = 10 s. All time checks have >= 3 s margin; hold the waits within +-2 s.",
+   "validator_warnings": {
+    "g36t_delay": []
+   },
+   "timing": {
+    "total_wait_s": 84,
+    "est_total_s": 172,
+    "writes": 14,
+    "steps": 16,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "dlong",
+   "title": "Delay blocks with 16-bit/32-bit wrap values, 24 h and 7 d (plus optional soak)",
+   "programs": [
+    "g36t_dlong"
+   ],
+   "zips": [
+    "zips/g36t_dlong.zip"
+   ],
+   "unconfirmed": [
+    "U04"
+   ],
+   "av_range": [
+    1808,
+    1817
+   ],
+   "bv_range": [
+    1808,
+    1822
+   ],
+   "points": [
+    {
+     "key": "d1",
+     "id": "AV-1808",
+     "type": "AV",
+     "instance": 1808,
+     "name": "g36t_dlong - delay 1 = 32778 s",
+     "unit": "s",
+     "initial": 32778,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d2",
+     "id": "AV-1809",
+     "type": "AV",
+     "instance": 1809,
+     "name": "g36t_dlong - delay 2 = 65546 s",
+     "unit": "s",
+     "initial": 65546,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d3",
+     "id": "AV-1810",
+     "type": "AV",
+     "instance": 1810,
+     "name": "g36t_dlong - delay 3 = 86400 s",
+     "unit": "s",
+     "initial": 86400,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d4",
+     "id": "AV-1811",
+     "type": "AV",
+     "instance": 1811,
+     "name": "g36t_dlong - delay 4 = 604800 s",
+     "unit": "s",
+     "initial": 604800,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d5",
+     "id": "AV-1812",
+     "type": "AV",
+     "instance": 1812,
+     "name": "g36t_dlong - delay 5 = 4294977 s",
+     "unit": "s",
+     "initial": 4294977,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dly",
+     "id": "AV-1813",
+     "type": "AV",
+     "instance": 1813,
+     "name": "g36t_dlong - delay for the lowering test (s)",
+     "unit": "s",
+     "initial": 604800,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d24",
+     "id": "AV-1814",
+     "type": "AV",
+     "instance": 1814,
+     "name": "g36t_dlong - soak delay 24 h (s)",
+     "unit": "s",
+     "initial": 86400,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "d7",
+     "id": "AV-1815",
+     "type": "AV",
+     "instance": 1815,
+     "name": "g36t_dlong - soak delay 7 d (s)",
+     "unit": "s",
+     "initial": 604800,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "g36t_dlong:s140",
+     "id": "AV-1816",
+     "type": "AV",
+     "instance": 1816,
+     "name": "g36t_dlong - soak runtime h",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "soak_clk_s",
+     "id": "AV-1817",
+     "type": "AV",
+     "instance": 1817,
+     "name": "g36t_dlong - soak elapsed (Runtime x 3600)",
+     "unit": "s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "in",
+     "id": "BV-1808",
+     "type": "BV",
+     "instance": 1808,
+     "name": "g36t_dlong - input",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom1",
+     "id": "BV-1809",
+     "type": "BV",
+     "instance": 1809,
+     "name": "g36t_dlong - DOM 32778 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dob1",
+     "id": "BV-1810",
+     "type": "BV",
+     "instance": 1810,
+     "name": "g36t_dlong - DOB 32778 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom2",
+     "id": "BV-1811",
+     "type": "BV",
+     "instance": 1811,
+     "name": "g36t_dlong - DOM 65546 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dob2",
+     "id": "BV-1812",
+     "type": "BV",
+     "instance": 1812,
+     "name": "g36t_dlong - DOB 65546 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom3",
+     "id": "BV-1813",
+     "type": "BV",
+     "instance": 1813,
+     "name": "g36t_dlong - DOM 86400 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dob3",
+     "id": "BV-1814",
+     "type": "BV",
+     "instance": 1814,
+     "name": "g36t_dlong - DOB 86400 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom4",
+     "id": "BV-1815",
+     "type": "BV",
+     "instance": 1815,
+     "name": "g36t_dlong - DOM 604800 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dob4",
+     "id": "BV-1816",
+     "type": "BV",
+     "instance": 1816,
+     "name": "g36t_dlong - DOB 604800 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom5",
+     "id": "BV-1817",
+     "type": "BV",
+     "instance": 1817,
+     "name": "g36t_dlong - DOM 4294977 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dob5",
+     "id": "BV-1818",
+     "type": "BV",
+     "instance": 1818,
+     "name": "g36t_dlong - DOB 4294977 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "dom_cut",
+     "id": "BV-1819",
+     "type": "BV",
+     "instance": 1819,
+     "name": "g36t_dlong - DOM lowered while timing",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "soak_in",
+     "id": "BV-1820",
+     "type": "BV",
+     "instance": 1820,
+     "name": "g36t_dlong - soak input (optional 24 h / 7 d)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "soak24",
+     "id": "BV-1821",
+     "type": "BV",
+     "instance": 1821,
+     "name": "g36t_dlong - soak DOM 86400 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    },
+    {
+     "key": "soak7",
+     "id": "BV-1822",
+     "type": "BV",
+     "instance": 1822,
+     "name": "g36t_dlong - soak DOM 604800 s out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_dlong"
+    }
+   ],
+   "steps": [
+    {
+     "id": "dlong.01",
+     "text": "idle",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      },
+      {
+       "key": "soak_in",
+       "value": 0
+      },
+      {
+       "key": "dly",
+       "value": 604800
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "dom_cut",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dom1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob1",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "record only: DOB output state at first start is not defined",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.02",
+     "text": "U04 five long DOM values, no early fire after 12 s; DOB all TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 12,
+     "coarse": false,
+     "deferred": null,
+     "tag": "run",
+     "read": [
+      {
+       "key": "dom1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "32778 s: no early fire after 12 s (16-bit signed wrap would fire at once)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dom2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "65546 s: no early fire after 12 s (16-bit unsigned wrap (= 10 s) would fire at 10 s)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dom3",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "86400 s: no early fire after 12 s (24 h value)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dom4",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "604800 s: no early fire after 12 s (7 d value)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dom5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "4294977 s: no early fire after 12 s (32-bit millisecond wrap (= 9.7 s) would fire at ~10 s)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "dob1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "DOB follows the rising input at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "DOB follows the rising input at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob3",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "DOB follows the rising input at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob4",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "DOB follows the rising input at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "DOB follows the rising input at once",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dom_cut",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "7 d delay, 12 s: FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.03",
+     "text": "U04 lower the delay while timing",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dly",
+       "value": 5
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "cut",
+     "read": [
+      {
+       "key": "dom_cut",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "delay lowered to 5 s while 15 s have elapsed: cuts the timer short -> TRUE; if FALSE the engine reloads or ignores the elapsed time",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.04",
+     "text": "U04 five long DOB values: still holding 12 s after the fall",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 12,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "dob1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "32778 s: DOB still TRUE 12 s after the fall (16-bit signed wrap would fire at once)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "65546 s: DOB still TRUE 12 s after the fall (16-bit unsigned wrap (= 10 s) would fire at 10 s)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob3",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "86400 s: DOB still TRUE 12 s after the fall (24 h value)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob4",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "604800 s: DOB still TRUE 12 s after the fall (7 d value)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dob5",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "4294977 s: DOB still TRUE 12 s after the fall (32-bit millisecond wrap (= 9.7 s) would fire at ~10 s)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "dom_cut",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "DOM drops with the input",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.05",
+     "text": "restore",
+     "operator": null,
+     "writes": [
+      {
+       "key": "dly",
+       "value": 604800
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "dlong.06",
+     "text": "OPTIONAL SOAK start (leave running)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "soak_in",
+       "value": 1
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": "soak0",
+     "read": [
+      {
+       "key": "soak24",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "soak7",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "soak_clk_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "baseline (Runtime cannot be reset; later readings are deltas)",
+       "ref_id": null,
+       "expect": 5.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.07",
+     "text": "OPTIONAL SOAK +24 h 5 min",
+     "operator": null,
+     "writes": [],
+     "wait_s": 86700,
+     "coarse": true,
+     "deferred": "24 h",
+     "tag": null,
+     "read": [
+      {
+       "key": "soak24",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "24 h 5 min after soak start: TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "soak7",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "still FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "soak_clk_s",
+       "mode": "delta",
+       "tol": 900,
+       "unconfirmed": false,
+       "item": null,
+       "note": "~ 24 h 5 min elapsed",
+       "ref_id": "dlong.06",
+       "expect": 86700.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.08",
+     "text": "OPTIONAL SOAK +7 d 5 min",
+     "operator": null,
+     "writes": [],
+     "wait_s": 518400,
+     "coarse": true,
+     "deferred": "7 d",
+     "tag": null,
+     "read": [
+      {
+       "key": "soak24",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "soak7",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U04",
+       "note": "7 d 5 min after soak start: TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "dlong.09",
+     "text": "OPTIONAL SOAK end: set soak_in = 0 (releases the timers)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "soak_in",
+       "value": 0
+      }
+     ],
+     "wait_s": 0,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    }
+   ],
+   "pass_rules": [
+    "Readings flagged U04 must equal the model (no early fire / no early drop). Any early fire => that delay value is NOT usable; record the value.",
+    "Lowering the delay mid-timer: record observed; the library never lowers a running delay but the T&R / alarm delays are AV parameters an operator can edit.",
+    "Soak steps are OPTIONAL and deferred (not part of the 3 minute run): start the soak at the end of the session, leave g36t_dlong running and read soak24 after 24 h 5 min and soak7 after 7 d 5 min."
+   ],
+   "notes": "All five long values run in parallel on one input. A full 24 h / 7 d expiry cannot be shown inside the probe; only the optional soak shows it.",
+   "validator_warnings": {
+    "g36t_dlong": []
+   },
+   "timing": {
+    "total_wait_s": 31,
+    "est_total_s": 67,
+    "writes": 7,
+    "steps": 5,
+    "deferred_steps": [
+     "dlong.07",
+     "dlong.08"
+    ],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "restr",
+   "title": "Restrictor: units (per second vs per cycle), reset behaviour, start value",
+   "programs": [
+    "g36t_restr"
+   ],
+   "zips": [
+    "zips/g36t_restr.zip"
+   ],
+   "unconfirmed": [
+    "U05"
+   ],
+   "av_range": [
+    1818,
+    1821
+   ],
+   "bv_range": [
+    1823,
+    1823
+   ],
+   "points": [
+    {
+     "key": "x",
+     "id": "AV-1818",
+     "type": "AV",
+     "instance": 1818,
+     "name": "g36t_restr - analog input",
+     "unit": "",
+     "initial": 50,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_restr"
+    },
+    {
+     "key": "up",
+     "id": "AV-1819",
+     "type": "AV",
+     "instance": 1819,
+     "name": "g36t_restr - max up count",
+     "unit": "",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_restr"
+    },
+    {
+     "key": "dn",
+     "id": "AV-1820",
+     "type": "AV",
+     "instance": 1820,
+     "name": "g36t_restr - max down count",
+     "unit": "",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_restr"
+    },
+    {
+     "key": "y",
+     "id": "AV-1821",
+     "type": "AV",
+     "instance": 1821,
+     "name": "g36t_restr - restrictor output",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_restr"
+    },
+    {
+     "key": "rst",
+     "id": "BV-1823",
+     "type": "BV",
+     "instance": 1823,
+     "name": "g36t_restr - reset input (TRUE = run)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_restr"
+    }
+   ],
+   "steps": [
+    {
+     "id": "restr.01",
+     "text": "U05 output while Reset FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 50
+      },
+      {
+       "key": "rst",
+       "value": 0
+      },
+      {
+       "key": "up",
+       "value": 2
+      },
+      {
+       "key": "dn",
+       "value": 2
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "Reset FALSE: output forced to 0 (as printed in the Help Guide)",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "restr.02",
+     "text": "U05 ramp up 5 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": "r5",
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 4,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "5 s after Reset TRUE with Max Up 2: ~10 if per second (50 at once or ~250 limited by input if per cycle); also shows whether it starts from 0",
+       "ref_id": null,
+       "expect": 10.0
+      }
+     ]
+    },
+    {
+     "id": "restr.03",
+     "text": "U05 ramp up 10 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": "r10",
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 7,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "~20 (slope 2 per second)",
+       "ref_id": null,
+       "expect": 20.0
+      }
+     ]
+    },
+    {
+     "id": "restr.04",
+     "text": "U05 ramp up 20 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 10,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "~40",
+       "ref_id": null,
+       "expect": 40.0
+      }
+     ]
+    },
+    {
+     "id": "restr.05",
+     "text": "U05 ramp down 5 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 0
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 10,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "down at 2 per second from ~40: ~30",
+       "ref_id": null,
+       "expect": 30.0
+      }
+     ]
+    },
+    {
+     "id": "restr.06",
+     "text": "U05 reaches the input and stops",
+     "operator": null,
+     "writes": [],
+     "wait_s": 20,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "floored at the input (0)",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "restr.07",
+     "text": "U05 rate change picked up",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 30
+      },
+      {
+       "key": "up",
+       "value": 5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 10,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "Max Up changed to 5: ~10-12 after 2-3 s",
+       "ref_id": null,
+       "expect": 12.0
+      }
+     ]
+    },
+    {
+     "id": "restr.08",
+     "text": "reaches 30",
+     "operator": null,
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "reaches the input 30 and holds",
+       "ref_id": null,
+       "expect": 30.0
+      }
+     ]
+    },
+    {
+     "id": "restr.09",
+     "text": "U05 reset FALSE clears output",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rst",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "Reset FALSE again: output 0 at once",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "restr.10",
+     "text": "U05 restart from 0",
+     "operator": null,
+     "writes": [
+      {
+       "key": "up",
+       "value": 2
+      },
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y",
+       "mode": "match",
+       "tol": 5,
+       "unconfirmed": true,
+       "item": "U05",
+       "note": "restarts from 0 (not from the old value 30 and not at the input): ~6",
+       "ref_id": null,
+       "expect": 6.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Compute the slope from two readings and the wall-clock time between them (results sheet has a time column): model slope = Max Up (2) per second.",
+    "U05 pass = observed within tolerance of the model. If the output jumps to the input at once, Max Up/Down are per CYCLE (about 5 cycles per second): record the slope (value change per second divided by 2)."
+   ],
+   "notes": "Note which unit: the VAV loops (rate limit 25 %/min = 0.4167/s) rely on per-second counts.",
+   "validator_warnings": {
+    "g36t_restr": []
+   },
+   "timing": {
+    "total_wait_s": 65,
+    "est_total_s": 129,
+    "writes": 11,
+    "steps": 10,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "pid",
+   "title": "PID: Ki = 0 parks the integral at STUP, swapped-pin idiom, Ki/min, I max, clamping",
+   "programs": [
+    "g36t_pid"
+   ],
+   "zips": [
+    "zips/g36t_pid.zip"
+   ],
+   "unconfirmed": [
+    "U06"
+   ],
+   "av_range": [
+    1822,
+    1831
+   ],
+   "bv_range": [
+    1824,
+    1824
+   ],
+   "points": [
+    {
+     "key": "kp",
+     "id": "AV-1822",
+     "type": "AV",
+     "instance": 1822,
+     "name": "g36t_pid - Kp",
+     "unit": "",
+     "initial": 5,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "ki",
+     "id": "AV-1823",
+     "type": "AV",
+     "instance": 1823,
+     "name": "g36t_pid - Ki per min (gated)",
+     "unit": "",
+     "initial": 6,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "meas",
+     "id": "AV-1824",
+     "type": "AV",
+     "instance": 1824,
+     "name": "g36t_pid - measured",
+     "unit": "",
+     "initial": 20,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "req",
+     "id": "AV-1825",
+     "type": "AV",
+     "instance": 1825,
+     "name": "g36t_pid - required",
+     "unit": "",
+     "initial": 22,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "stup",
+     "id": "AV-1826",
+     "type": "AV",
+     "instance": 1826,
+     "name": "g36t_pid - STUP",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "g36t_pid:s10",
+     "id": "AV-1827",
+     "type": "AV",
+     "instance": 1827,
+     "name": "g36t_pid - Ki gated by enable",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "lib",
+     "id": "AV-1828",
+     "type": "AV",
+     "instance": 1828,
+     "name": "g36t_pid - PID swapped (SP=meas, FB=req)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "dir",
+     "id": "AV-1829",
+     "type": "AV",
+     "instance": 1829,
+     "name": "g36t_pid - PID direct (SP=req, FB=meas)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "g36t_pid:s40",
+     "id": "AV-1830",
+     "type": "AV",
+     "instance": 1830,
+     "name": "g36t_pid - 50..100 -> 0..100",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "pct",
+     "id": "AV-1831",
+     "type": "AV",
+     "instance": 1831,
+     "name": "g36t_pid - library loop % (LC2 + HLL)",
+     "unit": "%",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pid"
+    },
+    {
+     "key": "en",
+     "id": "BV-1824",
+     "type": "BV",
+     "instance": 1824,
+     "name": "g36t_pid - enable (Ki gate)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pid"
+    }
+   ],
+   "steps": [
+    {
+     "id": "pid.01",
+     "text": "U06 P-only, swapped vs direct",
+     "operator": null,
+     "writes": [
+      {
+       "key": "kp",
+       "value": 5
+      },
+      {
+       "key": "ki",
+       "value": 6
+      },
+      {
+       "key": "meas",
+       "value": 20
+      },
+      {
+       "key": "req",
+       "value": 22
+      },
+      {
+       "key": "stup",
+       "value": 0
+      },
+      {
+       "key": "en",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Ki gated to 0, STUP 0: Out = 50 + 5*(22-20) = 60",
+       "ref_id": null,
+       "expect": 60.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "direct wiring: Out = 50 + 5*(20-22) = 40",
+       "ref_id": null,
+       "expect": 40.0
+      },
+      {
+       "key": "pct",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "(60-50)*2 = 20 %",
+       "ref_id": null,
+       "expect": 20.0
+      }
+     ]
+    },
+    {
+     "id": "pid.02",
+     "text": "U06 STUP parking with Ki = 0",
+     "operator": null,
+     "writes": [
+      {
+       "key": "stup",
+       "value": 10
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Ki = 0 parks I at STUP = 10 -> 70",
+       "ref_id": null,
+       "expect": 70.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "40 + 10 = 50",
+       "ref_id": null,
+       "expect": 50.0
+      }
+     ]
+    },
+    {
+     "id": "pid.03",
+     "text": "STUP back to 0",
+     "operator": null,
+     "writes": [
+      {
+       "key": "stup",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "back to 60",
+       "ref_id": null,
+       "expect": 60.0
+      }
+     ]
+    },
+    {
+     "id": "pid.04",
+     "text": "U06 integral rate",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 1
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": "i10",
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.7,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Ki 6 /min, E 2: I grows 0.2 per second -> ~62 after 10 s",
+       "ref_id": null,
+       "expect": 62.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.7,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "40 - 2 = 38",
+       "ref_id": null,
+       "expect": 38.0
+      }
+     ]
+    },
+    {
+     "id": "pid.05",
+     "text": "U06 integral rate (20 s)",
+     "operator": null,
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.9,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "~64",
+       "ref_id": null,
+       "expect": 64.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.9,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "~36",
+       "ref_id": null,
+       "expect": 36.0
+      }
+     ]
+    },
+    {
+     "id": "pid.06",
+     "text": "U06 Ki = 0 resets I to STUP",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Ki gated to 0 again: integral returns to STUP (0) -> 60",
+       "ref_id": null,
+       "expect": 60.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "40",
+       "ref_id": null,
+       "expect": 40.0
+      }
+     ]
+    },
+    {
+     "id": "pid.07",
+     "text": "U06 output clamps 0..100",
+     "operator": null,
+     "writes": [
+      {
+       "key": "meas",
+       "value": 0
+      },
+      {
+       "key": "req",
+       "value": 100
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "50 + 5*100 clamps to 100",
+       "ref_id": null,
+       "expect": 100.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "50 - 500 clamps to 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "pct",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 100.0
+      }
+     ]
+    },
+    {
+     "id": "pid.08",
+     "text": "back to the 2 K error",
+     "operator": null,
+     "writes": [
+      {
+       "key": "meas",
+       "value": 20
+      },
+      {
+       "key": "req",
+       "value": 22
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 60.0
+      }
+     ]
+    },
+    {
+     "id": "pid.09",
+     "text": "U06 I max rate limit",
+     "operator": null,
+     "writes": [
+      {
+       "key": "ki",
+       "value": 60
+      },
+      {
+       "key": "en",
+       "value": 1
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 2.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "Ki 60/min would add 2 per second; I max 50/min limits it to 0.83 per second -> ~68.3",
+       "ref_id": null,
+       "expect": 68.333333
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 2.5,
+       "unconfirmed": true,
+       "item": "U06",
+       "note": "~31.7",
+       "ref_id": null,
+       "expect": 31.666667
+      }
+     ]
+    },
+    {
+     "id": "pid.10",
+     "text": "restore (Ki gated off)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      },
+      {
+       "key": "ki",
+       "value": 6
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "lib",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 60.0
+      },
+      {
+       "key": "dir",
+       "mode": "match",
+       "tol": 0.5,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 40.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "U06 readings are compared with the model within the printed tolerance (tolerance covers +-2 s of operator timing for the integral steps).",
+    "If STUP parking or the swap sign differs, record all four values of the first two steps; the whole library's loop idiom depends on them."
+   ],
+   "notes": "Imax and Ilim are constants 50 and 50 inside the block, as in the library.",
+   "validator_warnings": {
+    "g36t_pid": []
+   },
+   "timing": {
+    "total_wait_s": 51,
+    "est_total_s": 143,
+    "writes": 18,
+    "steps": 10,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "pidloop",
+   "title": "Library loop_pi: disabled output 0, neutral integral on re-enable, forward and reverse",
+   "programs": [
+    "g36t_pidloop"
+   ],
+   "zips": [
+    "zips/g36t_pidloop.zip"
+   ],
+   "unconfirmed": [
+    "U07"
+   ],
+   "av_range": [
+    1832,
+    1845
+   ],
+   "bv_range": [
+    1825,
+    1825
+   ],
+   "points": [
+    {
+     "key": "meas",
+     "id": "AV-1832",
+     "type": "AV",
+     "instance": 1832,
+     "name": "g36t_pidloop - measured",
+     "unit": "",
+     "initial": 20,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "req",
+     "id": "AV-1833",
+     "type": "AV",
+     "instance": 1833,
+     "name": "g36t_pidloop - required",
+     "unit": "",
+     "initial": 21,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "kp",
+     "id": "AV-1834",
+     "type": "AV",
+     "instance": 1834,
+     "name": "g36t_pidloop - Kp",
+     "unit": "",
+     "initial": 25,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "ki",
+     "id": "AV-1835",
+     "type": "AV",
+     "instance": 1835,
+     "name": "g36t_pidloop - Ki per min",
+     "unit": "",
+     "initial": 60,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s10",
+     "id": "AV-1836",
+     "type": "AV",
+     "instance": 1836,
+     "name": "g36t_pidloop - f_Ki (0 when disabled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s20",
+     "id": "AV-1837",
+     "type": "AV",
+     "instance": 1837,
+     "name": "g36t_pidloop - f_PID",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s30",
+     "id": "AV-1838",
+     "type": "AV",
+     "instance": 1838,
+     "name": "g36t_pidloop - f_50..100 -> 0..100",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s40",
+     "id": "AV-1839",
+     "type": "AV",
+     "instance": 1839,
+     "name": "g36t_pidloop - f_clamp 0..100",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "loop_f",
+     "id": "AV-1840",
+     "type": "AV",
+     "instance": 1840,
+     "name": "g36t_pidloop - forward loop % (acts when meas < req)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s60",
+     "id": "AV-1841",
+     "type": "AV",
+     "instance": 1841,
+     "name": "g36t_pidloop - r_Ki (0 when disabled)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s70",
+     "id": "AV-1842",
+     "type": "AV",
+     "instance": 1842,
+     "name": "g36t_pidloop - r_PID",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s80",
+     "id": "AV-1843",
+     "type": "AV",
+     "instance": 1843,
+     "name": "g36t_pidloop - r_50..100 -> 0..100",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "g36t_pidloop:s90",
+     "id": "AV-1844",
+     "type": "AV",
+     "instance": 1844,
+     "name": "g36t_pidloop - r_clamp 0..100",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "loop_r",
+     "id": "AV-1845",
+     "type": "AV",
+     "instance": 1845,
+     "name": "g36t_pidloop - reverse loop % (acts when meas > req)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pidloop"
+    },
+    {
+     "key": "en",
+     "id": "BV-1825",
+     "type": "BV",
+     "instance": 1825,
+     "name": "g36t_pidloop - loop enable",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pidloop"
+    }
+   ],
+   "steps": [
+    {
+     "id": "pidloop.01",
+     "text": "U07 disabled -> 0",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      },
+      {
+       "key": "meas",
+       "value": 20
+      },
+      {
+       "key": "req",
+       "value": 21
+      },
+      {
+       "key": "kp",
+       "value": 25
+      },
+      {
+       "key": "ki",
+       "value": 60
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "disabled: 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "disabled: 0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.02",
+     "text": "U07 enabled, error 1 K",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 3,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "forward E = +1, Kp 25: (25 + I)*2 = ~51 % rising",
+       "ref_id": null,
+       "expect": 55.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "reverse E = -1 -> negative -> clamped 0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.03",
+     "text": "U07 integral winds up",
+     "operator": null,
+     "writes": [],
+     "wait_s": 17,
+     "coarse": false,
+     "deferred": null,
+     "tag": "wound",
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 6,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "20 s enabled: I limited to 0.83 per second (I max 50/min) -> ~83 %",
+       "ref_id": null,
+       "expect": 83.333333
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.04",
+     "text": "U07 disable -> 0 at once",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "0 at once",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.05",
+     "text": "U07 neutral restart (forward)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "restart",
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 5,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "neutral restart: ~55 %; a retained integral would show ~88 %",
+       "ref_id": null,
+       "expect": 55.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.06",
+     "text": "disable",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.07",
+     "text": "swap the error sign while disabled",
+     "operator": null,
+     "writes": [
+      {
+       "key": "meas",
+       "value": 22
+      },
+      {
+       "key": "req",
+       "value": 21
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.08",
+     "text": "U07 reverse loop acts",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "forward E = -1 -> 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 5,
+       "unconfirmed": true,
+       "item": "U07",
+       "note": "reverse E = +1 -> ~55 %",
+       "ref_id": null,
+       "expect": 55.0
+      }
+     ]
+    },
+    {
+     "id": "pidloop.09",
+     "text": "disable (finish)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "en",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "loop_f",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "loop_r",
+       "mode": "match",
+       "tol": 0.1,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Pass: U07 readings within tolerance of the model. The key discriminator is the 'neutral restart' step: ~55 % (model) vs ~88 % (integral retained)."
+   ],
+   "notes": "This probe uses tools/prog_general.loop_pi() unchanged, i.e. exactly the loop structure the zones, VAV and AHU programs use.",
+   "validator_warnings": {
+    "g36t_pidloop": []
+   },
+   "timing": {
+    "total_wait_s": 40,
+    "est_total_s": 110,
+    "writes": 13,
+    "steps": 9,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "lc2",
+   "title": "Two-Point Linear Converter and Linear Converter beyond their defined range",
+   "programs": [
+    "g36t_lc2"
+   ],
+   "zips": [
+    "zips/g36t_lc2.zip"
+   ],
+   "unconfirmed": [
+    "U08"
+   ],
+   "av_range": [
+    1846,
+    1849
+   ],
+   "bv_range": null,
+   "points": [
+    {
+     "key": "x",
+     "id": "AV-1846",
+     "type": "AV",
+     "instance": 1846,
+     "name": "g36t_lc2 - input",
+     "unit": "",
+     "initial": 50,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_lc2"
+    },
+    {
+     "key": "y1",
+     "id": "AV-1847",
+     "type": "AV",
+     "instance": 1847,
+     "name": "g36t_lc2 - LC2 (50->0, 100->100)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_lc2"
+    },
+    {
+     "key": "y2",
+     "id": "AV-1848",
+     "type": "AV",
+     "instance": 1848,
+     "name": "g36t_lc2 - LC2 reversed (0->100, 100->0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_lc2"
+    },
+    {
+     "key": "y3",
+     "id": "AV-1849",
+     "type": "AV",
+     "instance": 1849,
+     "name": "g36t_lc2 - Linear Converter 2*x - 10",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_lc2"
+    }
+   ],
+   "steps": [
+    {
+     "id": "lc2.01",
+     "text": "IN1 point",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 50
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 50.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 90.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.02",
+     "text": "x = 75 (mid-range)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 75
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 50.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 25.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 140.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.03",
+     "text": "x = 100 (IN2 point)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 100
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 100.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 190.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.04",
+     "text": "U08 x = 120 (above IN2)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 120
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "extrapolates linearly in the model; a clamping engine would stop at 0 / 100",
+       "ref_id": null,
+       "expect": 140.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": -20.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 230.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.05",
+     "text": "U08 x = 200 (far above IN2)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 200
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "extrapolates linearly in the model; a clamping engine would stop at 0 / 100",
+       "ref_id": null,
+       "expect": 300.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": -100.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 390.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.06",
+     "text": "U08 x = 25 (below IN1)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 25
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "extrapolates linearly in the model; a clamping engine would stop at 0 / 100",
+       "ref_id": null,
+       "expect": -50.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 75.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 40.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.07",
+     "text": "U08 x = 0 (far below IN1)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "extrapolates linearly in the model; a clamping engine would stop at 0 / 100",
+       "ref_id": null,
+       "expect": -100.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 100.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": -10.0
+      }
+     ]
+    },
+    {
+     "id": "lc2.08",
+     "text": "U08 x = -50 (negative input)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": -50
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "y1",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "extrapolates linearly in the model; a clamping engine would stop at 0 / 100",
+       "ref_id": null,
+       "expect": -200.0
+      },
+      {
+       "key": "y2",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": 150.0
+      },
+      {
+       "key": "y3",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U08",
+       "note": "",
+       "ref_id": null,
+       "expect": -110.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Within-range readings must match; U08 readings: record whether the block extrapolates (model) or clamps. The library follows every 2P-LC with a HLL, so either answer is safe; the record decides whether the HLL is redundant."
+   ],
+   "notes": "",
+   "validator_warnings": {
+    "g36t_lc2": []
+   },
+   "timing": {
+    "total_wait_s": 16,
+    "est_total_s": 64,
+    "writes": 8,
+    "steps": 8,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "latch",
+   "title": "Latch Gate truth table (Reset wins) and the constant init latch",
+   "programs": [
+    "g36t_latch"
+   ],
+   "zips": [
+    "zips/g36t_latch.zip"
+   ],
+   "unconfirmed": [
+    "U09"
+   ],
+   "av_range": null,
+   "bv_range": [
+    1826,
+    1829
+   ],
+   "points": [
+    {
+     "key": "s",
+     "id": "BV-1826",
+     "type": "BV",
+     "instance": 1826,
+     "name": "g36t_latch - SET",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_latch"
+    },
+    {
+     "key": "r",
+     "id": "BV-1827",
+     "type": "BV",
+     "instance": 1827,
+     "name": "g36t_latch - RESET",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_latch"
+    },
+    {
+     "key": "q",
+     "id": "BV-1828",
+     "type": "BV",
+     "instance": 1828,
+     "name": "g36t_latch - latch Q",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_latch"
+    },
+    {
+     "key": "init",
+     "id": "BV-1829",
+     "type": "BV",
+     "instance": 1829,
+     "name": "g36t_latch - constant latch (SET=1, RESET=0)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_latch"
+    }
+   ],
+   "steps": [
+    {
+     "id": "latch.01",
+     "text": "start",
+     "operator": null,
+     "writes": [
+      {
+       "key": "s",
+       "value": 0
+      },
+      {
+       "key": "r",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "init",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "SET constant 1 / RESET constant 0: TRUE after the first scan after publish",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "latch.02",
+     "text": "U09 set",
+     "operator": null,
+     "writes": [
+      {
+       "key": "s",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "S=1 R=0 -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "latch.03",
+     "text": "U09 hold TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "s",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "S=0 R=0 -> holds TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "latch.04",
+     "text": "U09 reset",
+     "operator": null,
+     "writes": [
+      {
+       "key": "r",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "S=0 R=1 -> FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "latch.05",
+     "text": "U09 hold FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "r",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "holds FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "latch.06",
+     "text": "set again",
+     "operator": null,
+     "writes": [
+      {
+       "key": "s",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "latch.07",
+     "text": "U09 both true: reset wins",
+     "operator": null,
+     "writes": [
+      {
+       "key": "r",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "S=1 R=1 -> Reset wins -> FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "latch.08",
+     "text": "U09 set re-acts after reset drops",
+     "operator": null,
+     "writes": [
+      {
+       "key": "r",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U09",
+       "note": "S=1 R=0 again -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "latch.09",
+     "text": "reset",
+     "operator": null,
+     "writes": [
+      {
+       "key": "s",
+       "value": 0
+      },
+      {
+       "key": "r",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "latch.10",
+     "text": "finish low",
+     "operator": null,
+     "writes": [
+      {
+       "key": "r",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Pass: U09 readings equal the model. Retention through power loss is NOT TESTED."
+   ],
+   "notes": "",
+   "validator_warnings": {
+    "g36t_latch": []
+   },
+   "timing": {
+    "total_wait_s": 21,
+    "est_total_s": 89,
+    "writes": 12,
+    "steps": 10,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "runtime",
+   "title": "Runtime: rate vs wall clock, hold, reset attempt",
+   "programs": [
+    "g36t_runtime"
+   ],
+   "zips": [
+    "zips/g36t_runtime.zip"
+   ],
+   "unconfirmed": [
+    "U10"
+   ],
+   "av_range": [
+    1850,
+    1853
+   ],
+   "bv_range": [
+    1830,
+    1830
+   ],
+   "points": [
+    {
+     "key": "rt_h",
+     "id": "AV-1850",
+     "type": "AV",
+     "instance": 1850,
+     "name": "g36t_runtime - Runtime(input) hours",
+     "unit": "h",
+     "initial": 0,
+     "writable": true,
+     "role": "output",
+     "program": "g36t_runtime"
+    },
+    {
+     "key": "rt_s",
+     "id": "AV-1851",
+     "type": "AV",
+     "instance": 1851,
+     "name": "g36t_runtime - Runtime x 3600 (s)",
+     "unit": "s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_runtime"
+    },
+    {
+     "key": "clk_h",
+     "id": "AV-1852",
+     "type": "AV",
+     "instance": 1852,
+     "name": "g36t_runtime - Runtime(1) free-running clock hours",
+     "unit": "h",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_runtime"
+    },
+    {
+     "key": "clk_s",
+     "id": "AV-1853",
+     "type": "AV",
+     "instance": 1853,
+     "name": "g36t_runtime - clock x 3600 (s)",
+     "unit": "s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_runtime"
+    },
+    {
+     "key": "in",
+     "id": "BV-1830",
+     "type": "BV",
+     "instance": 1830,
+     "name": "g36t_runtime - input",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_runtime"
+    }
+   ],
+   "steps": [
+    {
+     "id": "runtime.01",
+     "text": "baseline",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "base",
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "baseline (Runtime is never reset: every reading below is a DELTA)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "clk_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 6.0
+      }
+     ]
+    },
+    {
+     "id": "runtime.02",
+     "text": "U10 rate while TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 30,
+     "coarse": false,
+     "deferred": null,
+     "tag": "run1",
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 3,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "30 s of TRUE input = 30 s of accumulator (read the wall time between the two readings and compare)",
+       "ref_id": "runtime.01",
+       "expect": 30.0
+      },
+      {
+       "key": "clk_s",
+       "mode": "delta",
+       "tol": 3,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "free-running clock advances with wall time",
+       "ref_id": "runtime.01",
+       "expect": 30.0
+      }
+     ]
+    },
+    {
+     "id": "runtime.03",
+     "text": "U10 hold while FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": "hold",
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 0.7,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "input FALSE: accumulator holds (delta 0)",
+       "ref_id": "runtime.02",
+       "expect": 0.0
+      },
+      {
+       "key": "clk_s",
+       "mode": "delta",
+       "tol": 3,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "clock keeps running: ~10 s",
+       "ref_id": "runtime.02",
+       "expect": 10.0
+      }
+     ]
+    },
+    {
+     "id": "runtime.04",
+     "text": "U10 resumes",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 30,
+     "coarse": false,
+     "deferred": null,
+     "tag": "run2",
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 3,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "resumes: +30 s",
+       "ref_id": "runtime.03",
+       "expect": 30.0
+      }
+     ]
+    },
+    {
+     "id": "runtime.05",
+     "text": "U10 reset attempt by writing 0 to the output",
+     "operator": "Write 0 to g36t_runtime rt_h, read it, then RELEASE / relinquish the write (if the UI has no priority choice, note which)",
+     "writes": [
+      {
+       "key": "rt_h",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "wr0",
+     "read": [
+      {
+       "key": "rt_h",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "reset attempt: operator WRITES 0 to rt_h. Program rewrites each scan at P9; a UI write at a numerically lower priority (P8) masks it, so after this step RELEASE the write (relinquish) before the next reading",
+       "ref_id": null,
+       "expect": 0.0175
+      }
+     ]
+    },
+    {
+     "id": "runtime.06",
+     "text": "U10 result of the reset attempt",
+     "operator": null,
+     "writes": [],
+     "wait_s": 6,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U10",
+       "note": "after releasing: does the accumulator continue (model: continues, ~ +9 s since run2) or restart near 0?",
+       "ref_id": null,
+       "expect": 69.0
+      }
+     ]
+    },
+    {
+     "id": "runtime.07",
+     "text": "stop",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "rt_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 69.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Rate rule: |delta(rt_s) - wall seconds between readings| <= 3 s + 2 % (clock: same). Record both timestamps for each reading.",
+    "Reset rule: record only. The expectation of the model is 'writing the output does NOT reset the accumulator' (state is internal).",
+    "Retention over power loss: NOT TESTED (cannot be done live)."
+   ],
+   "notes": "Runtime values persist and can never be reset by this probe; that is why every pass rule uses deltas. Rerunning the probe is safe.",
+   "validator_warnings": {
+    "g36t_runtime": []
+   },
+   "timing": {
+    "total_wait_s": 84,
+    "est_total_s": 122,
+    "writes": 6,
+    "steps": 7,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "asc",
+   "title": "Anti-Short-Cycle pin meaning and units (On=20 s, Off=25 s)",
+   "programs": [
+    "g36t_asc"
+   ],
+   "zips": [
+    "zips/g36t_asc.zip"
+   ],
+   "unconfirmed": [
+    "U11"
+   ],
+   "av_range": [
+    1854,
+    1855
+   ],
+   "bv_range": [
+    1831,
+    1832
+   ],
+   "points": [
+    {
+     "key": "on",
+     "id": "AV-1854",
+     "type": "AV",
+     "instance": 1854,
+     "name": "g36t_asc - On (minimum ON time)",
+     "unit": "s",
+     "initial": 20,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_asc"
+    },
+    {
+     "key": "off",
+     "id": "AV-1855",
+     "type": "AV",
+     "instance": 1855,
+     "name": "g36t_asc - Off (minimum OFF time)",
+     "unit": "s",
+     "initial": 25,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_asc"
+    },
+    {
+     "key": "in",
+     "id": "BV-1831",
+     "type": "BV",
+     "instance": 1831,
+     "name": "g36t_asc - input",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_asc"
+    },
+    {
+     "key": "q",
+     "id": "BV-1832",
+     "type": "BV",
+     "instance": 1832,
+     "name": "g36t_asc - ASC out",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_asc"
+    }
+   ],
+   "steps": [
+    {
+     "id": "asc.01",
+     "text": "idle 26 s (> Off) so any start-up lockout has expired",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      },
+      {
+       "key": "on",
+       "value": 20
+      },
+      {
+       "key": "off",
+       "value": 25
+      }
+     ],
+     "wait_s": 26,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "asc.02",
+     "text": "U11 first start",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "first start after idle: passes at once",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "asc.03",
+     "text": "U11 min ON holds",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~5 s after ON: minimum ON 20 s holds the output TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "asc.04",
+     "text": "U11 min ON released at 20 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 21,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~26 s after ON: released -> FALSE (a swapped On/Off pin or a longer unit would give another result)",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "asc.05",
+     "text": "U11 min OFF holds",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 1
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~11 s after OFF: minimum OFF 25 s holds FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "asc.06",
+     "text": "U11 min OFF released at 25 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 20,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~31 s after OFF: released -> TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "asc.07",
+     "text": "U11 repeat",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~8 s after ON: min ON holds, still TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "asc.08",
+     "text": "U11 repeat release",
+     "operator": null,
+     "writes": [],
+     "wait_s": 19,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U11",
+       "note": "~27 s after ON: FALSE",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "asc.09",
+     "text": "finish low",
+     "operator": null,
+     "writes": [
+      {
+       "key": "in",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "If the output never changes within the windows the unit is not seconds (record when it does change). If the first start is delayed ~25 s the block locks out from power-up/publish: record."
+   ],
+   "notes": "",
+   "validator_warnings": {
+    "g36t_asc": []
+   },
+   "timing": {
+    "total_wait_s": 100,
+    "est_total_s": 150,
+    "writes": 8,
+    "steps": 9,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "scan",
+   "title": "PT scan (cycle) time: counter increments per second",
+   "programs": [
+    "g36t_scan"
+   ],
+   "zips": [
+    "zips/g36t_scan.zip"
+   ],
+   "unconfirmed": [
+    "U12"
+   ],
+   "av_range": [
+    1856,
+    1860
+   ],
+   "bv_range": [
+    1833,
+    1834
+   ],
+   "points": [
+    {
+     "key": "cnt",
+     "id": "AV-1856",
+     "type": "AV",
+     "instance": 1856,
+     "name": "g36t_scan - scan counter",
+     "unit": "#",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "g36t_scan:s10",
+     "id": "AV-1857",
+     "type": "AV",
+     "instance": 1857,
+     "name": "g36t_scan - count + 1",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "g36t_scan:s20",
+     "id": "AV-1858",
+     "type": "AV",
+     "instance": 1858,
+     "name": "g36t_scan - count if run",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "g36t_scan:s40",
+     "id": "AV-1859",
+     "type": "AV",
+     "instance": 1859,
+     "name": "g36t_scan - run time h",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "rt_s",
+     "id": "AV-1860",
+     "type": "AV",
+     "instance": 1860,
+     "name": "g36t_scan - run time seconds (Runtime x 3600)",
+     "unit": "s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "run",
+     "id": "BV-1833",
+     "type": "BV",
+     "instance": 1833,
+     "name": "g36t_scan - run (count scans while TRUE)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_scan"
+    },
+    {
+     "key": "rst",
+     "id": "BV-1834",
+     "type": "BV",
+     "instance": 1834,
+     "name": "g36t_scan - reset counter to 0",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_scan"
+    }
+   ],
+   "steps": [
+    {
+     "id": "scan.01",
+     "text": "reset counter",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      },
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "base",
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "counter reset to 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "baseline",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "scan.02",
+     "text": "release reset",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rst",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "scan.03",
+     "text": "U12 count for 60 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 1
+      }
+     ],
+     "wait_s": 60,
+     "coarse": false,
+     "deferred": null,
+     "tag": "c60",
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U12",
+       "note": "model 300 counts in 60 s at 0.2 s cycle",
+       "ref_id": null,
+       "expect": 300.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 5,
+       "unconfirmed": false,
+       "item": null,
+       "note": "~60 s",
+       "ref_id": "scan.01",
+       "expect": 60.0
+      }
+     ]
+    },
+    {
+     "id": "scan.04",
+     "text": "stop counting",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "scan.05",
+     "text": "U12 final count and Runtime seconds",
+     "operator": null,
+     "writes": [],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "fin",
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U12",
+       "note": "final count N",
+       "ref_id": null,
+       "expect": 300.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 5,
+       "unconfirmed": true,
+       "item": "U12",
+       "note": "Runtime seconds T over the same interval",
+       "ref_id": "scan.01",
+       "expect": 60.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "cycle time = (rt_s final - rt_s at 'base') / (cnt final). Record. Model 0.2 s. Pass = between 0.05 and 1.0 s (anything else: STOP, report - timing assumptions in the library (T&R, delays) scale with it).",
+    "The count freezes when run goes FALSE, so reading latency does not matter; rt_s and cnt are taken after stopping."
+   ],
+   "notes": "Both counters stop at the same time (run FALSE); the interval is therefore exact.",
+   "validator_warnings": {
+    "g36t_scan": [
+     "page 'main' Addition seq 10 'count + 1' reads -1 AV 1856 which is only written later in sequence - one-scan lag",
+     "page 'main' Switch seq 20 'count if run' reads -1 AV 1856 which is only written later in sequence - one-scan lag"
+    ]
+   },
+   "timing": {
+    "total_wait_s": 69,
+    "est_total_s": 97,
+    "writes": 5,
+    "steps": 5,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "order",
+   "title": "Cross-program execution order: same-scan or next-scan, program order or sequence number",
+   "programs": [
+    "g36t_ord_a",
+    "g36t_ord_b",
+    "g36t_ord_c"
+   ],
+   "zips": [
+    "zips/g36t_ord_a.zip",
+    "zips/g36t_ord_b.zip",
+    "zips/g36t_ord_c.zip"
+   ],
+   "unconfirmed": [
+    "U13"
+   ],
+   "av_range": null,
+   "bv_range": [
+    1835,
+    1853
+   ],
+   "points": [
+    {
+     "key": "run",
+     "id": "BV-1835",
+     "type": "BV",
+     "instance": 1835,
+     "name": "g36t_ord_a - run (toggle while TRUE)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "t_a",
+     "id": "BV-1836",
+     "type": "BV",
+     "instance": 1836,
+     "name": "g36t_ord_a - toggle A",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "g36t_ord_a:s3010",
+     "id": "BV-1837",
+     "type": "BV",
+     "instance": 1837,
+     "name": "g36t_ord_a - not t_a",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "t_b",
+     "id": "BV-1838",
+     "type": "BV",
+     "instance": 1838,
+     "name": "g36t_ord_a - toggle B (read)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "t_c",
+     "id": "BV-1839",
+     "type": "BV",
+     "instance": 1839,
+     "name": "g36t_ord_a - toggle C (read)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "ca_b",
+     "id": "BV-1840",
+     "type": "BV",
+     "instance": 1840,
+     "name": "g36t_ord_a - A's copy of toggle B",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "ca_c",
+     "id": "BV-1841",
+     "type": "BV",
+     "instance": 1841,
+     "name": "g36t_ord_a - A's copy of toggle C",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "g36t_ord_b:s2010",
+     "id": "BV-1842",
+     "type": "BV",
+     "instance": 1842,
+     "name": "g36t_ord_b - not t_b",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_ord_b"
+    },
+    {
+     "key": "cb_a",
+     "id": "BV-1843",
+     "type": "BV",
+     "instance": 1843,
+     "name": "g36t_ord_b - B's copy of toggle A",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_b"
+    },
+    {
+     "key": "cb_c",
+     "id": "BV-1844",
+     "type": "BV",
+     "instance": 1844,
+     "name": "g36t_ord_b - B's copy of toggle C",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "g36t_ord_c:s1010",
+     "id": "BV-1845",
+     "type": "BV",
+     "instance": 1845,
+     "name": "g36t_ord_c - not t_c",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_ord_c"
+    },
+    {
+     "key": "cc_a",
+     "id": "BV-1846",
+     "type": "BV",
+     "instance": 1846,
+     "name": "g36t_ord_c - C's copy of toggle A",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_b"
+    },
+    {
+     "key": "cc_b",
+     "id": "BV-1847",
+     "type": "BV",
+     "instance": 1847,
+     "name": "g36t_ord_c - C's copy of toggle B",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "f_a1",
+     "id": "BV-1848",
+     "type": "BV",
+     "instance": 1848,
+     "name": "g36t_ord_a - flag A1: B's copy of C differs from live C",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "f_a2",
+     "id": "BV-1849",
+     "type": "BV",
+     "instance": 1849,
+     "name": "g36t_ord_a - flag A2: C's copy of B differs from live B",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_a"
+    },
+    {
+     "key": "f_b1",
+     "id": "BV-1850",
+     "type": "BV",
+     "instance": 1850,
+     "name": "g36t_ord_b - flag B1: A's copy of C differs from live C",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_b"
+    },
+    {
+     "key": "f_b2",
+     "id": "BV-1851",
+     "type": "BV",
+     "instance": 1851,
+     "name": "g36t_ord_b - flag B2: C's copy of A differs from live A",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_b"
+    },
+    {
+     "key": "f_c1",
+     "id": "BV-1852",
+     "type": "BV",
+     "instance": 1852,
+     "name": "g36t_ord_c - flag C1: A's copy of B differs from live B",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_c"
+    },
+    {
+     "key": "f_c2",
+     "id": "BV-1853",
+     "type": "BV",
+     "instance": 1853,
+     "name": "g36t_ord_c - flag C2: B's copy of A differs from live A",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_ord_c"
+    }
+   ],
+   "steps": [
+    {
+     "id": "order.01",
+     "text": "stopped: all flags FALSE (toggles frozen)",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "f_a1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_a2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_c1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_c2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "order.02",
+     "text": "U13 running: read all six flags, twice, 1 s apart",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 1
+      }
+     ],
+     "wait_s": 4,
+     "coarse": false,
+     "deferred": null,
+     "tag": "flags",
+     "read": [
+      {
+       "key": "f_a1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "f_a2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "f_c1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "f_c2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flag pattern encodes the execution order (decode table in probes.json -> decode)",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "order.03",
+     "text": "U13 flags stable",
+     "operator": null,
+     "writes": [],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "f_a1",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 1.0
+      },
+      {
+       "key": "f_a2",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 0.0
+      },
+      {
+       "key": "f_b1",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 0.0
+      },
+      {
+       "key": "f_b2",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 1.0
+      },
+      {
+       "key": "f_c1",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 1.0
+      },
+      {
+       "key": "f_c2",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U13",
+       "note": "flags must not change between reads",
+       "ref_id": "order.02",
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "order.04",
+     "text": "stop: flags return to FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "f_a1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_a2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_b2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_c1",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "f_c2",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Decode the six flags f_a1 f_a2 f_b1 f_b2 f_c1 f_c2 (1/0) with `decode` in this probe. The flags identify the CYCLIC execution order (where a scan starts is unobservable). Model (ddcsim runs programs in the given order a, b, c): cyclic A->B->C.",
+    "Programs MUST be imported/published in the order a, b, c. Cyclic A->B->C = order follows program order (import order / name); cyclic A->C->B (execution C,B,A) = order follows sequence numbers (a uses 3000+, b 2000+, c 1000+). Any other result: record the raw flags.",
+    "A consumer sees the producer's value in the SAME pass on the 'fast' edges of the decoded cyclic order and a value one pass (one cycle, ~0.2 s) old on the reverse edges."
+   ],
+   "notes": "The three programs share points with the same instance numbers (shared keys). Ties to the one-scan-lag warnings the library accepts.",
+   "validator_warnings": {
+    "g36t_ord_a": [
+     "page 'main' TransferData seq 3010 'not t_a' reads -1 BV 1836 which is only written later in sequence - one-scan lag"
+    ],
+    "g36t_ord_b": [
+     "page 'main' TransferData seq 2010 'not t_b' reads -1 BV 1838 which is only written later in sequence - one-scan lag"
+    ],
+    "g36t_ord_c": [
+     "page 'main' TransferData seq 1010 'not t_c' reads -1 BV 1839 which is only written later in sequence - one-scan lag"
+    ]
+   },
+   "timing": {
+    "total_wait_s": 9,
+    "est_total_s": 29,
+    "writes": 3,
+    "steps": 4,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   },
+   "decode": {
+    "100110": "cyclic order A->B->C (execution orders ABC, BCA, CAB): a consumer sees the value from the SAME pass on the edges A->B, B->C, C->A, and the value one pass OLD on B->A, C->B, A->C",
+    "011001": "cyclic order A->C->B (execution orders ACB, BAC, CBA): a consumer sees the value from the SAME pass on the edges A->C, C->B, B->A, and the value one pass OLD on C->A, B->C, A->B"
+   },
+   "model_order": "100110"
+  },
+  {
+   "id": "repub",
+   "title": "Values kept when the program is republished (output, counter, Runtime, latch, tester value)",
+   "programs": [
+    "g36t_repub"
+   ],
+   "zips": [
+    "zips/g36t_repub.zip"
+   ],
+   "unconfirmed": [
+    "U14"
+   ],
+   "av_range": [
+    1861,
+    1867
+   ],
+   "bv_range": [
+    1854,
+    1858
+   ],
+   "points": [
+    {
+     "key": "setv",
+     "id": "AV-1861",
+     "type": "AV",
+     "instance": 1861,
+     "name": "g36t_repub - tester value (never written by the program)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "hold",
+     "id": "AV-1862",
+     "type": "AV",
+     "instance": 1862,
+     "name": "g36t_repub - sample & hold of tester value",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "echo",
+     "id": "AV-1863",
+     "type": "AV",
+     "instance": 1863,
+     "name": "g36t_repub - echo of tester value",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "cnt",
+     "id": "AV-1864",
+     "type": "AV",
+     "instance": 1864,
+     "name": "g36t_repub - scan counter (runs while run)",
+     "unit": "#",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "g36t_repub:s30",
+     "id": "AV-1865",
+     "type": "AV",
+     "instance": 1865,
+     "name": "g36t_repub - count + 1",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "g36t_repub:s50",
+     "id": "AV-1866",
+     "type": "AV",
+     "instance": 1866,
+     "name": "g36t_repub - runtime h",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "rt_s",
+     "id": "AV-1867",
+     "type": "AV",
+     "instance": 1867,
+     "name": "g36t_repub - Runtime x 3600 (s)",
+     "unit": "s",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "gate",
+     "id": "BV-1854",
+     "type": "BV",
+     "instance": 1854,
+     "name": "g36t_repub - sample gate",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "run",
+     "id": "BV-1855",
+     "type": "BV",
+     "instance": 1855,
+     "name": "g36t_repub - run (count scans, Runtime)",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "ls",
+     "id": "BV-1856",
+     "type": "BV",
+     "instance": 1856,
+     "name": "g36t_repub - latch SET",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "lr",
+     "id": "BV-1857",
+     "type": "BV",
+     "instance": 1857,
+     "name": "g36t_repub - latch RESET",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_repub"
+    },
+    {
+     "key": "q",
+     "id": "BV-1858",
+     "type": "BV",
+     "instance": 1858,
+     "name": "g36t_repub - latch Q",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_repub"
+    }
+   ],
+   "steps": [
+    {
+     "id": "repub.01",
+     "text": "reset latch",
+     "operator": null,
+     "writes": [
+      {
+       "key": "setv",
+       "value": 0
+      },
+      {
+       "key": "gate",
+       "value": 0
+      },
+      {
+       "key": "run",
+       "value": 0
+      },
+      {
+       "key": "ls",
+       "value": 0
+      },
+      {
+       "key": "lr",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "repub.02",
+     "text": "release reset",
+     "operator": null,
+     "writes": [
+      {
+       "key": "lr",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "repub.03",
+     "text": "sample tester value 77",
+     "operator": null,
+     "writes": [
+      {
+       "key": "setv",
+       "value": 77
+      },
+      {
+       "key": "gate",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "hold",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 77.0
+      },
+      {
+       "key": "echo",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 77.0
+      }
+     ]
+    },
+    {
+     "id": "repub.04",
+     "text": "tester value changed to 11, hold keeps 77",
+     "operator": null,
+     "writes": [
+      {
+       "key": "gate",
+       "value": 0
+      },
+      {
+       "key": "setv",
+       "value": 11
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "pre",
+     "read": [
+      {
+       "key": "hold",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "held 77",
+       "ref_id": null,
+       "expect": 77.0
+      },
+      {
+       "key": "echo",
+       "mode": "match",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "follows 11",
+       "ref_id": null,
+       "expect": 11.0
+      }
+     ]
+    },
+    {
+     "id": "repub.05",
+     "text": "count for 5 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 1
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "repub.06",
+     "text": "stop counting",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    },
+    {
+     "id": "repub.07",
+     "text": "latch set",
+     "operator": null,
+     "writes": [
+      {
+       "key": "ls",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "repub.08",
+     "text": "BEFORE republish: record hold, cnt, rt_s, q, setv",
+     "operator": null,
+     "writes": [
+      {
+       "key": "ls",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": "before",
+     "read": [
+      {
+       "key": "hold",
+       "mode": "same_as",
+       "tol": 0.01,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": "repub.04",
+       "expect": 77.0
+      },
+      {
+       "key": "cnt",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "N scans counted",
+       "ref_id": null,
+       "expect": 25.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "Runtime seconds",
+       "ref_id": null,
+       "expect": 5.0
+      },
+      {
+       "key": "q",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "setv",
+       "mode": "record",
+       "tol": 0.0,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 11.0
+      }
+     ]
+    },
+    {
+     "id": "repub.09",
+     "text": "OPERATOR: Publish g36t_repub again WITHOUT editing it (PT > open project > Publish). Wait 10 s after Publish succeeds.",
+     "operator": "Republish g36t_repub (no edits)",
+     "writes": [],
+     "wait_s": 10,
+     "coarse": false,
+     "deferred": null,
+     "tag": "republish",
+     "read": []
+    },
+    {
+     "id": "repub.10",
+     "text": "U14 AFTER republish: values preserved?",
+     "operator": null,
+     "writes": [],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": "after",
+     "read": [
+      {
+       "key": "hold",
+       "mode": "same_as",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "written AV value preserved",
+       "ref_id": "repub.08",
+       "expect": 77.0
+      },
+      {
+       "key": "cnt",
+       "mode": "same_as",
+       "tol": 0.5,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "counter preserved (not reset to its initial 0)",
+       "ref_id": "repub.08",
+       "expect": 25.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "same_as",
+       "tol": 1.5,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "Runtime preserved (documented as persisting)",
+       "ref_id": "repub.08",
+       "expect": 5.0
+      },
+      {
+       "key": "q",
+       "mode": "same_as",
+       "tol": 0.0,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "latch state preserved",
+       "ref_id": "repub.08",
+       "expect": 1.0
+      },
+      {
+       "key": "setv",
+       "mode": "same_as",
+       "tol": 0.01,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "tester-written value untouched",
+       "ref_id": "repub.08",
+       "expect": 11.0
+      }
+     ]
+    },
+    {
+     "id": "repub.11",
+     "text": "U14 program resumes counting after republish",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 1
+      }
+     ],
+     "wait_s": 5,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "delta",
+       "tol": 8,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "program is running again: counts ~25 scans in 5 s",
+       "ref_id": "repub.10",
+       "expect": 25.0
+      },
+      {
+       "key": "rt_s",
+       "mode": "delta",
+       "tol": 2,
+       "unconfirmed": true,
+       "item": "U14",
+       "note": "+5 s",
+       "ref_id": "repub.10",
+       "expect": 5.0
+      }
+     ]
+    },
+    {
+     "id": "repub.12",
+     "text": "finish",
+     "operator": null,
+     "writes": [
+      {
+       "key": "run",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": []
+    }
+   ],
+   "pass_rules": [
+    "Pass: every U14 'same_as' reading equals the BEFORE reading. If a value reverted to its initial value record which; that changes how the library's counters/latches must be handled on republish.",
+    "The operator step 'republish' is not simulated; the model expectation is no change."
+   ],
+   "notes": "Republishing does not edit the program: it only reloads it.",
+   "validator_warnings": {
+    "g36t_repub": [
+     "page 'main' Addition seq 30 'count + 1' reads -1 AV 1864 which is only written later in sequence - one-scan lag"
+    ]
+   },
+   "timing": {
+    "total_wait_s": 35,
+    "est_total_s": 113,
+    "writes": 16,
+    "steps": 12,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "arith",
+   "title": "Switch, min/max (HLL), HLL with High < Low, arithmetic, BV as 0/1, Single Shot count",
+   "programs": [
+    "g36t_arith"
+   ],
+   "zips": [
+    "zips/g36t_arith.zip"
+   ],
+   "unconfirmed": [
+    "U15"
+   ],
+   "av_range": [
+    1868,
+    1883
+   ],
+   "bv_range": [
+    1859,
+    1866
+   ],
+   "points": [
+    {
+     "key": "x",
+     "id": "AV-1868",
+     "type": "AV",
+     "instance": 1868,
+     "name": "g36t_arith - x",
+     "unit": "",
+     "initial": 7,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "y",
+     "id": "AV-1869",
+     "type": "AV",
+     "instance": 1869,
+     "name": "g36t_arith - y",
+     "unit": "",
+     "initial": 3,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "h",
+     "id": "AV-1870",
+     "type": "AV",
+     "instance": 1870,
+     "name": "g36t_arith - HLL high limit",
+     "unit": "",
+     "initial": 10,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "l",
+     "id": "AV-1871",
+     "type": "AV",
+     "instance": 1871,
+     "name": "g36t_arith - HLL low limit",
+     "unit": "",
+     "initial": 2,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "add3",
+     "id": "AV-1872",
+     "type": "AV",
+     "instance": 1872,
+     "name": "g36t_arith - x + y + 3",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "sub",
+     "id": "AV-1873",
+     "type": "AV",
+     "instance": 1873,
+     "name": "g36t_arith - x - y",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "mul",
+     "id": "AV-1874",
+     "type": "AV",
+     "instance": 1874,
+     "name": "g36t_arith - x * y",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "g36t_arith:s40",
+     "id": "AV-1875",
+     "type": "AV",
+     "instance": 1875,
+     "name": "g36t_arith - max(y,1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "div",
+     "id": "AV-1876",
+     "type": "AV",
+     "instance": 1876,
+     "name": "g36t_arith - x / max(y,1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "sw",
+     "id": "AV-1877",
+     "type": "AV",
+     "instance": 1877,
+     "name": "g36t_arith - Switch(b1, x, y)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "mx",
+     "id": "AV-1878",
+     "type": "AV",
+     "instance": 1878,
+     "name": "g36t_arith - max(x,y) via HLL(9999,x,y)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "mn",
+     "id": "AV-1879",
+     "type": "AV",
+     "instance": 1879,
+     "name": "g36t_arith - min(x,y) via HLL(y,x,-9999)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "hll",
+     "id": "AV-1880",
+     "type": "AV",
+     "instance": 1880,
+     "name": "g36t_arith - HLL(h, x, l)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "mulbv",
+     "id": "AV-1881",
+     "type": "AV",
+     "instance": 1881,
+     "name": "g36t_arith - x * b1 (BV as 0/1)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "ss_cnt",
+     "id": "AV-1882",
+     "type": "AV",
+     "instance": 1882,
+     "name": "g36t_arith - rising edges of b1 (counter)",
+     "unit": "#",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "g36t_arith:s160",
+     "id": "AV-1883",
+     "type": "AV",
+     "instance": 1883,
+     "name": "g36t_arith - cnt + single shot",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "b1",
+     "id": "BV-1859",
+     "type": "BV",
+     "instance": 1859,
+     "name": "g36t_arith - b1",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "b2",
+     "id": "BV-1860",
+     "type": "BV",
+     "instance": 1860,
+     "name": "g36t_arith - b2",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "rst",
+     "id": "BV-1861",
+     "type": "BV",
+     "instance": 1861,
+     "name": "g36t_arith - reset event counter",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "and",
+     "id": "BV-1862",
+     "type": "BV",
+     "instance": 1862,
+     "name": "g36t_arith - b1 AND b2",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "or",
+     "id": "BV-1863",
+     "type": "BV",
+     "instance": 1863,
+     "name": "g36t_arith - b1 OR b2",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "xor",
+     "id": "BV-1864",
+     "type": "BV",
+     "instance": 1864,
+     "name": "g36t_arith - b1 XOR b2",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "nb",
+     "id": "BV-1865",
+     "type": "BV",
+     "instance": 1865,
+     "name": "g36t_arith - NOT b1 (Transfer negated)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_arith"
+    },
+    {
+     "key": "g36t_arith:s150",
+     "id": "BV-1866",
+     "type": "BV",
+     "instance": 1866,
+     "name": "g36t_arith - single shot b1",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_arith"
+    }
+   ],
+   "steps": [
+    {
+     "id": "arith.01",
+     "text": "start values",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 7
+      },
+      {
+       "key": "y",
+       "value": 3
+      },
+      {
+       "key": "h",
+       "value": 10
+      },
+      {
+       "key": "l",
+       "value": 2
+      },
+      {
+       "key": "b1",
+       "value": 0
+      },
+      {
+       "key": "b2",
+       "value": 0
+      },
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "add3",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 13.0
+      },
+      {
+       "key": "sub",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 4.0
+      },
+      {
+       "key": "mul",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "div",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 2.333333
+      },
+      {
+       "key": "sw",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "b1 FALSE -> OFF pin = y = 3",
+       "ref_id": null,
+       "expect": 3.0
+      },
+      {
+       "key": "mx",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "mn",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 3.0
+      },
+      {
+       "key": "hll",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "mulbv",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "x * FALSE = 0",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "and",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "or",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "xor",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "nb",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "NOT FALSE = TRUE",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "reset to 0",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "arith.02",
+     "text": "b1 TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rst",
+       "value": 0
+      },
+      {
+       "key": "b1",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "sw",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "b1 TRUE -> ON pin = x = 7",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "mulbv",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "x * TRUE = 7",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "and",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "or",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "xor",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "nb",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "one rising edge -> 1",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "arith.03",
+     "text": "b1 and b2 TRUE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "b2",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "and",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "or",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 1.0
+      },
+      {
+       "key": "xor",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "level held, no new pulse -> still 1",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "arith.04",
+     "text": "both FALSE",
+     "operator": null,
+     "writes": [
+      {
+       "key": "b1",
+       "value": 0
+      },
+      {
+       "key": "b2",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "falling edge adds nothing",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "arith.05",
+     "text": "second rising edge",
+     "operator": null,
+     "writes": [
+      {
+       "key": "b1",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "second rising edge -> 2",
+       "ref_id": null,
+       "expect": 2.0
+      }
+     ]
+    },
+    {
+     "id": "arith.06",
+     "text": "x above High",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 15
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "hll",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "15 limited to High 10",
+       "ref_id": null,
+       "expect": 10.0
+      },
+      {
+       "key": "mx",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 15.0
+      },
+      {
+       "key": "mn",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 3.0
+      },
+      {
+       "key": "add3",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 21.0
+      },
+      {
+       "key": "div",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 5.0
+      }
+     ]
+    },
+    {
+     "id": "arith.07",
+     "text": "x below Low, negative products",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": -5
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "hll",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "-5 raised to Low 2",
+       "ref_id": null,
+       "expect": 2.0
+      },
+      {
+       "key": "mx",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 3.0
+      },
+      {
+       "key": "mn",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": -5.0
+      },
+      {
+       "key": "mul",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": -15.0
+      },
+      {
+       "key": "div",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": -1.666667
+      }
+     ]
+    },
+    {
+     "id": "arith.08",
+     "text": "HLL High < Low",
+     "operator": null,
+     "writes": [
+      {
+       "key": "h",
+       "value": 1
+      },
+      {
+       "key": "l",
+       "value": 5
+      },
+      {
+       "key": "x",
+       "value": 3
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "hll",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "High (1) < Low (5): the High limit wins (Help Guide) -> 1",
+       "ref_id": null,
+       "expect": 1.0
+      }
+     ]
+    },
+    {
+     "id": "arith.09",
+     "text": "y = 0 guarded division",
+     "operator": null,
+     "writes": [
+      {
+       "key": "y",
+       "value": 0
+      },
+      {
+       "key": "x",
+       "value": 7
+      },
+      {
+       "key": "h",
+       "value": 10
+      },
+      {
+       "key": "l",
+       "value": 2
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "div",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "guard max(y,1) = 1 -> 7",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "mx",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 7.0
+      },
+      {
+       "key": "mn",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      },
+      {
+       "key": "mul",
+       "mode": "match",
+       "tol": 0.001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "arith.10",
+     "text": "fractions",
+     "operator": null,
+     "writes": [
+      {
+       "key": "x",
+       "value": 0.1
+      },
+      {
+       "key": "y",
+       "value": 0.2
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "add3",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "3.3",
+       "ref_id": null,
+       "expect": 3.3
+      },
+      {
+       "key": "sub",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": -0.1
+      },
+      {
+       "key": "mul",
+       "mode": "match",
+       "tol": 0.0001,
+       "unconfirmed": true,
+       "item": "U15",
+       "note": "",
+       "ref_id": null,
+       "expect": 0.02
+      }
+     ]
+    },
+    {
+     "id": "arith.11",
+     "text": "reset counter",
+     "operator": null,
+     "writes": [
+      {
+       "key": "b1",
+       "value": 0
+      },
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "ss_cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "All readings must equal the model (tolerance printed). A mismatch in a block the library uses everywhere (Switch, HLL min/max, BV x number) is a BLOCKER: record and stop."
+   ],
+   "notes": "Fractions are compared to 1e-4; the UI may round the display.",
+   "validator_warnings": {
+    "g36t_arith": [
+     "page 'main' Addition seq 160 'cnt + single shot' reads -1 AV 1882 which is only written later in sequence - one-scan lag"
+    ]
+   },
+   "timing": {
+    "total_wait_s": 23,
+    "est_total_s": 149,
+    "writes": 26,
+    "steps": 11,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  },
+  {
+   "id": "pulse",
+   "title": "T&R timer pattern: DOM(T, NOT pulse AND active) -> one-scan pulse every T",
+   "programs": [
+    "g36t_pulse"
+   ],
+   "zips": [
+    "zips/g36t_pulse.zip"
+   ],
+   "unconfirmed": [
+    "U16"
+   ],
+   "av_range": [
+    1884,
+    1887
+   ],
+   "bv_range": [
+    1867,
+    1870
+   ],
+   "points": [
+    {
+     "key": "per",
+     "id": "AV-1884",
+     "type": "AV",
+     "instance": 1884,
+     "name": "g36t_pulse - T (period) s",
+     "unit": "s",
+     "initial": 10,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "g36t_pulse:s30",
+     "id": "AV-1885",
+     "type": "AV",
+     "instance": 1885,
+     "name": "g36t_pulse - pulse as number",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "cnt",
+     "id": "AV-1886",
+     "type": "AV",
+     "instance": 1886,
+     "name": "g36t_pulse - pulse counter",
+     "unit": "#",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "g36t_pulse:s40",
+     "id": "AV-1887",
+     "type": "AV",
+     "instance": 1887,
+     "name": "g36t_pulse - cnt + pulse",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "active",
+     "id": "BV-1867",
+     "type": "BV",
+     "instance": 1867,
+     "name": "g36t_pulse - active",
+     "unit": "",
+     "initial": 0,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "rst",
+     "id": "BV-1868",
+     "type": "BV",
+     "instance": 1868,
+     "name": "g36t_pulse - reset counter",
+     "unit": "",
+     "initial": 1,
+     "writable": true,
+     "role": "input",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "pulse",
+     "id": "BV-1869",
+     "type": "BV",
+     "instance": 1869,
+     "name": "g36t_pulse - pulse (one scan every T)",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "output",
+     "program": "g36t_pulse"
+    },
+    {
+     "key": "g36t_pulse:s10",
+     "id": "BV-1870",
+     "type": "BV",
+     "instance": 1870,
+     "name": "g36t_pulse - timer run gate",
+     "unit": "",
+     "initial": 0,
+     "writable": false,
+     "role": "scratch",
+     "program": "g36t_pulse"
+    }
+   ],
+   "steps": [
+    {
+     "id": "pulse.01",
+     "text": "reset counter",
+     "operator": null,
+     "writes": [
+      {
+       "key": "active",
+       "value": 0
+      },
+      {
+       "key": "per",
+       "value": 10
+      },
+      {
+       "key": "rst",
+       "value": 1
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": "init",
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.02",
+     "text": "release reset",
+     "operator": null,
+     "writes": [
+      {
+       "key": "rst",
+       "value": 0
+      }
+     ],
+     "wait_s": 1,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": false,
+       "item": null,
+       "note": "",
+       "ref_id": null,
+       "expect": 0.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.03",
+     "text": "U16 3 pulses in 35 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "active",
+       "value": 1
+      }
+     ],
+     "wait_s": 35,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "pulses at ~10.2, 20.4, 30.6 s: 3 (model); no pulses = pattern dead-locks",
+       "ref_id": null,
+       "expect": 3.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.04",
+     "text": "U16 stops when inactive",
+     "operator": null,
+     "writes": [
+      {
+       "key": "active",
+       "value": 0
+      }
+     ],
+     "wait_s": 3,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "stops counting when inactive: 3",
+       "ref_id": null,
+       "expect": 3.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.05",
+     "text": "U16 restart gives 1 pulse in 15 s",
+     "operator": null,
+     "writes": [
+      {
+       "key": "active",
+       "value": 1
+      }
+     ],
+     "wait_s": 15,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "timer restarted: one more pulse at ~10 s -> 4",
+       "ref_id": null,
+       "expect": 4.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.06",
+     "text": "U16 8 pulses in total after 56 s",
+     "operator": null,
+     "writes": [],
+     "wait_s": 41,
+     "coarse": false,
+     "deferred": null,
+     "tag": "end",
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "pulses at ~10.2 ... 51 s into this run: 5 more, 8 in total (model)",
+       "ref_id": null,
+       "expect": 8.0
+      }
+     ]
+    },
+    {
+     "id": "pulse.07",
+     "text": "stop",
+     "operator": null,
+     "writes": [
+      {
+       "key": "active",
+       "value": 0
+      }
+     ],
+     "wait_s": 2,
+     "coarse": false,
+     "deferred": null,
+     "tag": null,
+     "read": [
+      {
+       "key": "cnt",
+       "mode": "match",
+       "tol": 1e-06,
+       "unconfirmed": true,
+       "item": "U16",
+       "note": "",
+       "ref_id": null,
+       "expect": 8.0
+      }
+     ]
+    }
+   ],
+   "pass_rules": [
+    "Model counts: 3, 3, 4, 8. A count of 2x the model = the pulse lasts two scans (double count); fewer = timer misses; record the counts.",
+    "Strictly a count of integer pulses, so timing slack is +-3 s per reading."
+   ],
+   "notes": "",
+   "validator_warnings": {
+    "g36t_pulse": [
+     "page 'main' AndGate seq 10 'timer run gate' reads -1 BV 1869 which is only written later in sequence - one-scan lag",
+     "page 'main' Addition seq 40 'cnt + pulse' reads -1 AV 1886 which is only written later in sequence - one-scan lag"
+    ]
+   },
+   "timing": {
+    "total_wait_s": 100,
+    "est_total_s": 146,
+    "writes": 8,
+    "steps": 7,
+    "deferred_steps": [],
+    "guidance": "PT cycle ~0.2 s: logic-only steps need ~2-3 s after the last write (>= 10 scans). Delay/ASC/Runtime steps: wait the printed seconds measured from the LAST write, +-2 s. Do not read earlier than the wait."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"id": "boiler_condensing", "cat": "plant", "title": "Condensing boiler (wall-hung)", "anims": ["glow:burner", "flow:supply", "flow:return", "led:led"]}

@@ -1,0 +1,330 @@
+{
+ "project": {
+  "name": "g36t_dlong",
+  "title": "G36 live probe - long delays",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "input",
+     "point": "BV-1808"
+    },
+    {
+     "type": "Input",
+     "name": "delay 1 = 32778 s",
+     "point": "AV-1808"
+    },
+    {
+     "type": "Output",
+     "name": "DOM 32778 s out",
+     "point": "BV-1809"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 10,
+     "name": "DOM 32778",
+     "inputs": {
+      "Delay (sec)": "AV-1808",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1809"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "DOB 32778 s out",
+     "point": "BV-1810"
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 20,
+     "name": "DOB 32778",
+     "inputs": {
+      "Delay (sec)": "AV-1808",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1810"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "delay 2 = 65546 s",
+     "point": "AV-1809"
+    },
+    {
+     "type": "Output",
+     "name": "DOM 65546 s out",
+     "point": "BV-1811"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 30,
+     "name": "DOM 65546",
+     "inputs": {
+      "Delay (sec)": "AV-1809",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1811"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "DOB 65546 s out",
+     "point": "BV-1812"
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 40,
+     "name": "DOB 65546",
+     "inputs": {
+      "Delay (sec)": "AV-1809",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1812"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "delay 3 = 86400 s",
+     "point": "AV-1810"
+    },
+    {
+     "type": "Output",
+     "name": "DOM 86400 s out",
+     "point": "BV-1813"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 50,
+     "name": "DOM 86400",
+     "inputs": {
+      "Delay (sec)": "AV-1810",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1813"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "DOB 86400 s out",
+     "point": "BV-1814"
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 60,
+     "name": "DOB 86400",
+     "inputs": {
+      "Delay (sec)": "AV-1810",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1814"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "delay 4 = 604800 s",
+     "point": "AV-1811"
+    },
+    {
+     "type": "Output",
+     "name": "DOM 604800 s out",
+     "point": "BV-1815"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 70,
+     "name": "DOM 604800",
+     "inputs": {
+      "Delay (sec)": "AV-1811",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1815"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "DOB 604800 s out",
+     "point": "BV-1816"
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 80,
+     "name": "DOB 604800",
+     "inputs": {
+      "Delay (sec)": "AV-1811",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1816"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "delay 5 = 4294977 s",
+     "point": "AV-1812"
+    },
+    {
+     "type": "Output",
+     "name": "DOM 4294977 s out",
+     "point": "BV-1817"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 90,
+     "name": "DOM 4294977",
+     "inputs": {
+      "Delay (sec)": "AV-1812",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1817"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "DOB 4294977 s out",
+     "point": "BV-1818"
+    },
+    {
+     "type": "DelayOnBreak",
+     "seq": 100,
+     "name": "DOB 4294977",
+     "inputs": {
+      "Delay (sec)": "AV-1812",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1818"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "delay for the lowering test (s)",
+     "point": "AV-1813"
+    },
+    {
+     "type": "Output",
+     "name": "DOM lowered while timing",
+     "point": "BV-1819"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 110,
+     "name": "DOM lowered mid-timer",
+     "inputs": {
+      "Delay (sec)": "AV-1813",
+      "Input": "BV-1808"
+     },
+     "outputs": {
+      "Output": "BV-1819"
+     },
+     "note": ""
+    },
+    {
+     "type": "Input",
+     "name": "soak input (optional 24 h / 7 d)",
+     "point": "BV-1820"
+    },
+    {
+     "type": "Input",
+     "name": "soak delay 24 h (s)",
+     "point": "AV-1814"
+    },
+    {
+     "type": "Input",
+     "name": "soak delay 7 d (s)",
+     "point": "AV-1815"
+    },
+    {
+     "type": "Output",
+     "name": "soak DOM 86400 s out",
+     "point": "BV-1821"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 120,
+     "name": "DOM 24 h",
+     "inputs": {
+      "Delay (sec)": "AV-1814",
+      "Input": "BV-1820"
+     },
+     "outputs": {
+      "Output": "BV-1821"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "soak DOM 604800 s out",
+     "point": "BV-1822"
+    },
+    {
+     "type": "DelayOnMake",
+     "seq": 130,
+     "name": "DOM 7 d",
+     "inputs": {
+      "Delay (sec)": "AV-1815",
+      "Input": "BV-1820"
+     },
+     "outputs": {
+      "Output": "BV-1822"
+     },
+     "note": ""
+    },
+    {
+     "type": "Runtime",
+     "seq": 140,
+     "name": "soak runtime h",
+     "inputs": {
+      "Input": "BV-1820"
+     },
+     "outputs": {
+      "Output": "AV-1816"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "soak elapsed (Runtime x 3600)",
+     "point": "AV-1817"
+    },
+    {
+     "type": "Multiplication",
+     "seq": 150,
+     "name": "soak seconds",
+     "inputs": {
+      "Input": "AV-1816",
+      "Multiplier": "3600"
+     },
+     "outputs": {
+      "Output": "AV-1817"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

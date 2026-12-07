@@ -1,0 +1,46 @@
+[
+ {
+  "id": "BV-1826",
+  "role": "in",
+  "key": "s",
+  "name": "g36t_latch - SET",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_latch"
+ },
+ {
+  "id": "BV-1827",
+  "role": "in",
+  "key": "r",
+  "name": "g36t_latch - RESET",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_latch"
+ },
+ {
+  "id": "BV-1828",
+  "role": "out",
+  "key": "q",
+  "name": "g36t_latch - latch Q",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_latch"
+ },
+ {
+  "id": "BV-1829",
+  "role": "out",
+  "key": "init",
+  "name": "g36t_latch - constant latch (SET=1, RESET=0)",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_latch"
+ }
+]

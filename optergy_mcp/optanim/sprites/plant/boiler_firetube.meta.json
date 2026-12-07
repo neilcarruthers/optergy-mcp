@@ -1,0 +1,1 @@
+{"id": "boiler_firetube", "cat": "plant", "title": "Firetube boiler (horizontal)", "anims": ["glow:burner", "smoke:stack", "flow:supply", "flow:return", "led:led"]}

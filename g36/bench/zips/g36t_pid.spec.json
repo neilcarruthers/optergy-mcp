@@ -1,0 +1,145 @@
+{
+ "project": {
+  "name": "g36t_pid",
+  "title": "G36 live probe - PID Ki=0 parking and swapped pins",
+  "p864": true,
+  "units": "metric"
+ },
+ "pages": [
+  {
+   "name": "main",
+   "title": "Main",
+   "blocks": [
+    {
+     "type": "Input",
+     "name": "Kp",
+     "point": "AV-1822"
+    },
+    {
+     "type": "Input",
+     "name": "Ki per min (gated)",
+     "point": "AV-1823"
+    },
+    {
+     "type": "Input",
+     "name": "measured",
+     "point": "AV-1824"
+    },
+    {
+     "type": "Input",
+     "name": "required",
+     "point": "AV-1825"
+    },
+    {
+     "type": "Input",
+     "name": "STUP",
+     "point": "AV-1826"
+    },
+    {
+     "type": "Input",
+     "name": "enable (Ki gate)",
+     "point": "BV-1824"
+    },
+    {
+     "type": "Switch",
+     "seq": 10,
+     "name": "Ki gated by enable",
+     "inputs": {
+      "Control": "BV-1824",
+      "ON": "AV-1823",
+      "OFF": "0"
+     },
+     "outputs": {
+      "Output": "AV-1827"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "PID swapped (SP=meas, FB=req)",
+     "point": "AV-1828"
+    },
+    {
+     "type": "PID",
+     "seq": 20,
+     "name": "PID library idiom",
+     "inputs": {
+      "Kp": "AV-1822",
+      "Ki": "AV-1827",
+      "Kd": "0",
+      "SP": "AV-1824",
+      "FB": "AV-1825",
+      "I max": "50",
+      "I lim": "50",
+      "STUP": "AV-1826",
+      "Reset": "0"
+     },
+     "outputs": {
+      "Output": "AV-1828"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "PID direct (SP=req, FB=meas)",
+     "point": "AV-1829"
+    },
+    {
+     "type": "PID",
+     "seq": 30,
+     "name": "PID direct",
+     "inputs": {
+      "Kp": "AV-1822",
+      "Ki": "AV-1827",
+      "Kd": "0",
+      "SP": "AV-1825",
+      "FB": "AV-1824",
+      "I max": "50",
+      "I lim": "50",
+      "STUP": "AV-1826",
+      "Reset": "0"
+     },
+     "outputs": {
+      "Output": "AV-1829"
+     },
+     "note": ""
+    },
+    {
+     "type": "TwoPointLinearConverter",
+     "seq": 40,
+     "name": "50..100 -> 0..100",
+     "inputs": {
+      "Input": "AV-1828",
+      "OUT1": "0",
+      "IN1": "50",
+      "OUT2": "100",
+      "IN2": "100"
+     },
+     "outputs": {
+      "Output": "AV-1830"
+     },
+     "note": ""
+    },
+    {
+     "type": "Output",
+     "name": "library loop % (LC2 + HLL)",
+     "point": "AV-1831"
+    },
+    {
+     "type": "HighLowLimiter",
+     "seq": 50,
+     "name": "clamp 0..100",
+     "inputs": {
+      "High Limit": "100",
+      "Input": "AV-1830",
+      "Low Limit": "0"
+     },
+     "outputs": {
+      "Output": "AV-1831"
+     },
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

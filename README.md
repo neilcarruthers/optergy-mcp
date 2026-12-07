@@ -7,6 +7,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server that le
 - **BACnet/IP** where the site network is reachable: any property, priority arrays, releases, schedules
 - **Confirmed writes**: allowlist, priority 8–16 only, two-step preview then confirm, full change log
 - **DDC programming**: read Programming Tool `.zip` and Studio/P442 `.ddc` programs, and build importable P864 projects from a block spec
+- **ASHRAE Guideline 36-2021**: a generator for complete G36 program sets (multiple-zone VAV AHU, VAV boxes, hot-water plant), 98 programs for the reference job, with conformance matrices, 231 offline tests, a block simulator and a pre-deployment check
 - **Graphics**: 3D equipment sprites with live animation overlays (fans and pumps spin, pipes flow, burners glow, LEDs light from real point values), live-display XML in the Proton 3.0.4 format, equipment pages, deploy bundles and a layout preview
 - **Tagging**: Haystack markers and Brick classes from point names, with a coverage report
 
@@ -82,7 +83,8 @@ The mocks follow Optergy's documented request and response shapes. They test thi
 | P442 | `p442_modbus_map` |
 | Writes | `prepare_write`, `prepare_release`, `read_schedule`, `prepare_schedule_edit`, `confirm`, `active_overrides`, `change_log` |
 | DDC | `ddc_blocks`, `ddc_validate`, `ddc_build_p864`, `ddc_read` |
-| Graphics | `list_assets`, `build_display`, `build_equipment_page`, `preview_display`, `read_display` |
+| Guideline 36 | `g36_build`, `g36_conformance` |
+| Graphics | `list_sprites`, `compose_animated_display`, `list_assets`, `build_display`, `build_equipment_page`, `preview_display`, `read_display` |
 | Tagging | `tag_coverage` |
 
 ## How writes are kept safe
@@ -102,6 +104,14 @@ Per path: **P864 REST** writes at the `arrayIndex` you choose. **P442 REST** AV/
 - Block catalogue: `ddc_blocks`. Only block types seen in Optergy's sample programs are generated.
 
 **Status:** generated projects have imported and validated cleanly in the Proton 3.0.4 Programming Tool, but none has run on a P864 yet. Always import, open every page and Validate before any Publish or Send to Controller.
+
+## ASHRAE Guideline 36 programs
+
+`g36/` generates Guideline 36-2021 sequences as Programming Tool projects, written clause by clause. It covers general rules (5.1, 5.4), zones (5.2, 5.3), VAV boxes (5.5, 5.6), a multiple-zone VAV AHU (5.15, 5.16) and a hot-water plant (5.21). The reference job (one AHU, 8 zones, one plant) is 98 programs on 11 logical devices, about 10,400 blocks. `g36_build` produces any job shape (zones, cooling-only or reheat boxes, zones per device; Proton-hosted or P864) and runs `deploy_check` on it.
+
+Conformance: 1151 clause rows, 945 FULL (82 %), 142 PARTIAL, 28 not possible in the Programming Tool, 36 not applicable (`g36_conformance`, `g36/conformance/`). Verified offline by 231 tests against reference models written from the standard, a block simulator, the generator's validator (0 errors) and a static interface check (0 errors). The CHW plant (5.20) is not built.
+
+**Not verified on an engine.** The first live run of the bench probes stopped the Proton's programming engine until a backup was restored (`g36/bench/LIVE_TEST_RESULTS.md`). The runbook now requires Programming Tool > Import Project only (that run uploaded files with the Remote File Manager instead), one program per publish, and a check of the Programming Tool log after each one.
 
 ## Graphics
 

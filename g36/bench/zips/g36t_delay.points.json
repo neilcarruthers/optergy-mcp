@@ -1,0 +1,46 @@
+[
+ {
+  "id": "BV-1805",
+  "role": "in",
+  "key": "in",
+  "name": "g36t_delay - input",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_delay"
+ },
+ {
+  "id": "AV-1807",
+  "role": "in",
+  "key": "dly",
+  "name": "g36t_delay - delay (sec)",
+  "unit": "s",
+  "default": 10,
+  "kind": "AV",
+  "note": "",
+  "program": "g36t_delay"
+ },
+ {
+  "id": "BV-1806",
+  "role": "out",
+  "key": "dom",
+  "name": "g36t_delay - Delay on Make out",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_delay"
+ },
+ {
+  "id": "BV-1807",
+  "role": "out",
+  "key": "dob",
+  "name": "g36t_delay - Delay on Break out",
+  "unit": "",
+  "default": 0,
+  "kind": "BV",
+  "note": "",
+  "program": "g36t_delay"
+ }
+]
