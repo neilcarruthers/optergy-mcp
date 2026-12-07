@@ -8,7 +8,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server that le
 - **Confirmed writes**: allowlist, priority 8–16 only, two-step preview then confirm, full change log
 - **DDC programming**: read Programming Tool `.zip` and Studio/P442 `.ddc` programs, and build importable P864 projects from a block spec
 - **ASHRAE Guideline 36-2021**: a generator for complete G36 program sets (multiple-zone VAV AHU, VAV boxes, hot-water plant), 98 programs for the reference job, with conformance matrices, 231 offline tests, a block simulator and a pre-deployment check
-- **Graphics**: 3D equipment sprites with live animation overlays (fans and pumps spin, pipes flow, burners glow, LEDs light from real point values), live-display XML in the Proton 3.0.4 format, equipment pages, deploy bundles and a layout preview
+- **Graphics**: 102 3D equipment sprites with live animation overlays (fans and pumps spin, pipes flow, burners glow, alarm halos, hand/off/auto badges, valve gauges, colour by value), floor plans with zones coloured against setpoint, phone layouts, live-display XML in the Proton 3.0.4 format, deploy bundles and previews
 - **Tagging**: Haystack markers and Brick classes from point names, with a coverage report
 
 > **Safety first.** This tool can command live building equipment. Writes are limited to an allowlist, priority 8 or lower, and a two-step confirm, but you are responsible for what it is pointed at. Start read-only, then use dedicated test points on a bench unit. See [SECURITY.md](SECURITY.md).

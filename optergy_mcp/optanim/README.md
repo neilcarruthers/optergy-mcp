@@ -47,7 +47,26 @@ python -m optergy_mcp.optanim.composer layout.json out/
 - **Pipes** accept free points and sprite connections (`"<sprite id>.<anchor>"`). A connection snaps to the visible nozzle tip, found from the sprite's alpha mask. Pipes route orthogonally, leave and enter nozzles straight along their axis, and are drawn behind the equipment. A `flow` makes the pipe animate from a point.
 - **Widgets** are any `optergy_mcp.display` widget (value, boolean, checkbox, label, html, snippet ...).
 - **`bind`** on a sprite wires every animation the sprite lists (its `.meta.json`) to one point, e.g. a pump's impeller, nozzle flows and LED all on the pump status: `{"item": "pump_base", "bind": "BI-9", ...}`. Entries in `anim` override it.
+- **`flip`** on a sprite mirrors it left-right, with its animations and connection points, e.g. to put a pump's connections on the other side.
+- **States on a sprite:** `"alarm": "BV-20"` draws a pulsing red halo around the equipment's outline while the point is active. `"hoa": "MV-3"` shows a hand/off/auto badge (1 AUTO, 2 HAND, 3 OFF); `"badge": {"point", "map", "colors"}` maps any value to text. `"position": {"point": "AO-2", "anchor": "body"}` shows a small % gauge for a valve or damper.
+- **Colour by value:** `"tint": {"lo": 12, "hi": 30, "colors": ["#38bdf8", "#facc15", "#ef4444"]}` on a flow, glow, LED or level (or a gauge) shifts its colour across the range, e.g. supply air coloured by temperature.
 - **Charts, clocks, tickers** add the live mini trend (`chart.svg`, history kept per browser), a clock (`clock.svg`) and rotating notices (`ticker.svg`).
+
+## Floor plans
+
+```json
+"floorplan": {"image": "plans/level1.png", "mask": "plans/level1_mask.png", "box": [30, 70, 1240, 800]},
+"zones": [
+  {"name": "Office 101", "mask_colour": "#ff0000", "temp": "AV-101", "sp": "AV-201", "occ": "BV-301", "link": "site/vav_101"},
+  {"name": "Open office", "polygon": [[40, 430], [700, 430], [700, 720], [40, 720]], "temp": "AV-104", "sp": 22.0}
+]
+```
+
+The plan image is fitted into `box`. A zone is a `polygon` or `rect` (in plan-image pixels), or a `mask_colour`: paint each zone a flat colour on a copy of the plan, and the composer cuts that region out. Each zone is coloured by **temperature minus setpoint**: blue below −2 K, light blue −2 to −1, green within ±1, yellow +1 to +2, red above +2. It goes grey when its occupancy point is off or its data is stale. Each zone gets a live temperature, an optional click-through `link`, and there's a legend (`legend_at`). `sp` can be a point or a fixed number. Bands can be changed per zone with `bands`.
+
+## Phone layouts
+
+`compose_animated_display(..., phone=true)` (or `optanim.phone.compose_phone`) also writes `<name>_m`. It's an 860 px-wide portrait page (a 430 px layout at 2x). A crop of the desktop background (`phone_crop` = [x, y, w]) becomes the hero, with the live overlay cropped to the same box. Then every live value, lamp, check box and chart of the desktop page is stacked in a card, using its title as the label. `navm.svg` draws the nav bar (`phone_links`) and sets the page viewport to 860, so phones scale it natively. This is the approach of the zz_3d_test phone set, confirmed there on an iPhone.
 
 ## What it writes
 
@@ -77,11 +96,16 @@ File names carry a short content hash because the Proton silently refuses to rep
 
 ## Sprites
 
-92 transparent 512 px sprites in `sprites/<category>/`: **air** (28: AHUs, RTU, DOAS, ERV, VAV boxes, FCU, CRAC, splits, VRF ...), **plant** (20: boilers, chillers, cooling tower, pumps, heat exchanger, tanks ...), **component** (31: valves, dampers, fans, sensors, thermostats, VFDs, controller ...) and **electrical** (13: switchgear, panels, transformer, generator, UPS, ATS, meter, PV, EV charger ...). Each has `<id>.png`, `<id>.json` (anchors in 0–1 sprite coordinates; flow segments may run past the edge on purpose, out of a nozzle or a discharge) and `<id>.meta.json` (title, listed animations). `sprites/catalog.html` and `docs/sprite_contact_sheet.jpg` show them all. More sprites can go in a `sprites/` folder inside one of the config's `asset_dirs`.
+102 transparent 512 px sprites in `sprites/<category>/`: **air** (28: AHUs, RTU, DOAS, ERV, VAV boxes, FCU, CRAC, splits, VRF ...), **plant** (25: boilers incl. steam, chillers, cooling tower, pumps, heat exchanger, tanks, radiant manifold, condensate return, snow-melt slab, DHW recirculation ...), **component** (34: valves incl. zone and mixing valves and a steam PRV station, dampers, fans, sensors, thermostats, VFDs, controller ...) and **electrical** (15: switchgear, panels, lighting control panel, occupancy sensor, transformer, generator, UPS, ATS, meter, PV, EV charger ...). Each has `<id>.png`, `<id>.json` (anchors in 0–1 sprite coordinates; flow segments may run past the edge on purpose, out of a nozzle or a discharge) and `<id>.meta.json` (title, listed animations). `sprites/catalog.html` and `docs/sprite_contact_sheet.jpg` show them all. More sprites can go in a `sprites/` folder inside one of the config's `asset_dirs`.
 
-Re-render or add a sprite (Blender 5.x): write a builder in `blender/items.py` or `items2.py` with `@item(id, category, title, floor, anims)` returning its anchors, then
+Connection points: `<id>.ports.json` holds, for every flow anchor, the visible nozzle tip, the outward direction and whether a real nozzle is drawn there. `python -m optergy_mcp.optanim.ports --sheet` regenerates them and draws `docs/ports_check.jpg`. A builder can declare a port exactly with a `port_<anchor>` point; that's needed where a flow line crosses another part in 2D, like a base plinth. Pipes that end on a casing (no drawn nozzle) get a compose warning.
+
+Re-render or add a sprite (Blender 5.x, or `pip install bpy==5.2.5` on Python 3.13): write a builder in `blender/items.py`, `items2.py` or `items3.py` with `@item(id, category, title, floor, anims)` returning its anchors, then
 
 ```
 blender -b -P optergy_mcp/optanim/blender/render.py -- optergy_mcp/optanim/sprites 512 32 <id>
 python optergy_mcp/optanim/blender/catalog.py
+python -m optergy_mcp.optanim.ports
 ```
+
+Keep connections facing +x or −y: the camera looks from the front right, so a stub pointing +y is hidden behind the casing.

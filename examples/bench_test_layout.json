@@ -1,0 +1,311 @@
+{
+ "name": "mcp_test",
+ "title": "optergy-mcp test page (bench demo points)",
+ "canvas": [
+  1600,
+  900
+ ],
+ "device": 300,
+ "folder": "zz_mcp_test",
+ "texts": [
+  {
+   "text": "optergy-mcp test page - bench demo points",
+   "x": 30,
+   "y": 22,
+   "size": 26,
+   "bold": true,
+   "colour": "#e2e8f0"
+  },
+  {
+   "text": "Radiant heating plant",
+   "x": 40,
+   "y": 90,
+   "size": 18,
+   "bold": true,
+   "colour": "#94a3b8"
+  },
+  {
+   "text": "Zones vs cooling setpoint",
+   "x": 1010,
+   "y": 90,
+   "size": 18,
+   "bold": true,
+   "colour": "#94a3b8"
+  }
+ ],
+ "sprites": [
+  {
+   "id": "B1",
+   "item": "boiler",
+   "x": 40,
+   "y": 160,
+   "size": 360,
+   "label": "B-1",
+   "alarm": "BV-1006",
+   "anim": {
+    "burner": {
+     "point": "BV-1012"
+    },
+    "supply": {
+     "point": "BV-1010"
+    },
+    "return": {
+     "point": "BV-1010"
+    },
+    "stack": {
+     "point": "BV-1012"
+    }
+   }
+  },
+  {
+   "id": "P1",
+   "item": "pump_inline",
+   "x": 420,
+   "y": 330,
+   "size": 200,
+   "label": "P-1",
+   "bind": "BV-1010",
+   "badge": {
+    "point": "BV-1010",
+    "map": {
+     "0": "OFF",
+     "1": "ON"
+    },
+    "colors": {
+     "0": "#475569",
+     "1": "#166534"
+    },
+    "at": [
+     0.5,
+     0.18
+    ]
+   }
+  },
+  {
+   "id": "MV",
+   "item": "mixing_valve",
+   "x": 640,
+   "y": 340,
+   "size": 170,
+   "label": "MV-1",
+   "position": {
+    "point": "AV-1008",
+    "at": [
+     0.5,
+     0.05
+    ],
+    "tint": {
+     "lo": 0,
+     "hi": 100,
+     "colors": [
+      "#38bdf8",
+      "#ef4444"
+     ]
+    }
+   }
+  },
+  {
+   "id": "RM",
+   "item": "radiant_manifold",
+   "x": 760,
+   "y": 470,
+   "size": 260,
+   "label": "Floor loops",
+   "flip": true,
+   "anim": {
+    "supply": {
+     "point": "BV-1010",
+     "kind": "flow",
+     "tint": {
+      "lo": 25,
+      "hi": 70
+     }
+    },
+    "loops": {
+     "point": "AV-1046",
+     "kind": "glow",
+     "max": 80
+    }
+   }
+  }
+ ],
+ "pipes": [
+  {
+   "points": [
+    "B1.supply",
+    "P1.in"
+   ],
+   "color": "#8a3b2f",
+   "flow": {
+    "point": "BV-1010",
+    "color": "#ffb4a2"
+   }
+  },
+  {
+   "points": [
+    "P1.out",
+    "MV.hot"
+   ],
+   "color": "#8a3b2f",
+   "flow": {
+    "point": "BV-1010",
+    "color": "#ffb4a2"
+   }
+  },
+  {
+   "points": [
+    "MV.mixed",
+    "RM.supply"
+   ],
+   "color": "#8a3b2f",
+   "flow": {
+    "point": "BV-1010",
+    "color": "#ffb4a2"
+   }
+  },
+  {
+   "points": [
+    "RM.return",
+    [
+     700,
+     830
+    ],
+    [
+     400,
+     830
+    ],
+    "B1.return"
+   ],
+   "color": "#2f5b8a",
+   "flow": {
+    "point": "BV-1010",
+    "color": "#a8d4ff"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "x": 40,
+   "y": 600,
+   "w": 300,
+   "h": 150,
+   "title": "Plant"
+  }
+ ],
+ "values": [
+  {
+   "point": "AV-1046",
+   "x": 210,
+   "y": 640,
+   "w": 110,
+   "h": 26,
+   "title": "HWS temp"
+  },
+  {
+   "point": "AV-1003",
+   "x": 210,
+   "y": 672,
+   "w": 110,
+   "h": 26,
+   "title": "Outdoor air"
+  },
+  {
+   "point": "AV-1008",
+   "x": 210,
+   "y": 704,
+   "w": 110,
+   "h": 26,
+   "title": "HW valve %",
+   "dec": 0
+  }
+ ],
+ "widgets": [
+  {
+   "type": "label",
+   "text": "HWS temp",
+   "x": 56,
+   "y": 642,
+   "w": 160,
+   "h": 22,
+   "colour": "#cbd5e1"
+  },
+  {
+   "type": "label",
+   "text": "Outdoor air",
+   "x": 56,
+   "y": 674,
+   "w": 160,
+   "h": 22,
+   "colour": "#cbd5e1"
+  },
+  {
+   "type": "label",
+   "text": "HW valve %",
+   "x": 56,
+   "y": 706,
+   "w": 160,
+   "h": 22,
+   "colour": "#cbd5e1"
+  }
+ ],
+ "charts": [
+  {
+   "point": "AV-1046",
+   "unit": "°C",
+   "minutes": 60,
+   "x": 1010,
+   "y": 660,
+   "w": 560,
+   "h": 200,
+   "title": "HWS trend"
+  }
+ ],
+ "floorplan": {
+  "image": "examples/bench_zones_plan.png",
+  "box": [
+   1010,
+   110,
+   560,
+   300
+  ],
+  "units": "image"
+ },
+ "zones": [
+  {
+   "name": "Zone 1",
+   "rect": [
+    10,
+    10,
+    265,
+    280
+   ],
+   "temp": "AV-1028",
+   "sp": "AV-1029"
+  },
+  {
+   "name": "Zone 2",
+   "rect": [
+    275,
+    10,
+    275,
+    280
+   ],
+   "temp": "AV-1033",
+   "sp": "AV-1034"
+  }
+ ],
+ "legend_at": [
+  1250,
+  470
+ ],
+ "preview_values": {
+  "300|2|1046": 58.2,
+  "300|2|1003": -12.4,
+  "300|2|1008": 46,
+  "300|5|1006": 0,
+  "300|2|1028": 23.1,
+  "300|2|1029": 24.0,
+  "300|2|1033": 25.6,
+  "300|2|1034": 24.0
+ }
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — 2026-12-06
+
+- Sprites: 10 new (radiant manifold, zone valve, mixing valve, steam boiler, steam PRV station, condensate return unit, snow-melt slab, lighting control panel, ceiling occupancy sensor, DHW recirculation pump), rendered with the library's Blender builders; 102 in total. Connections turned toward the camera on the gas and firetube boilers, both chillers and the plate heat exchanger (they were behind the casing).
+- Connection points: `ports.json` per sprite (visible nozzle tip, outward direction, real-nozzle flag), explicit `port_<anchor>` in builders, warnings for pipes ending on a casing.
+- Flip a sprite (image, animations and ports).
+- New states: alarm halo around the equipment outline, hand/off/auto and general value badges, valve/damper position gauge, colour by value on flows, glows, LEDs, levels and gauges.
+- Floor plans: plan image, zones from polygons, rectangles or a colour mask, coloured by deviation from setpoint, occupancy grey-out, live temperatures, links, legend.
+- Phone layouts: 860 px portrait `<name>_m` pages with hero crop, cropped overlay, stacked cards and the `navm.svg` viewport/nav helper.
+- Fixes: setpoint and occupancy points were never polled (zones bound to a setpoint point would not have coloured on a Proton); the pipe router could double back along a line; preview drew nav, charts and alignment wrongly.
+- Bench test page (`examples/bench_test_layout.json`, device 300 demo points) ready to deploy.
+
 ## 0.3.0 — 2026-12-06
 
 - Full optergy-library sprite set: 92 sprites (air 28, plant 20, component 31, electrical 13) with metadata, catalogue and the Blender builders. Fixed 45 sprites whose metadata named a status LED anchor that does not exist (`led:status` vs `led`), in the sprites and in the builders.
