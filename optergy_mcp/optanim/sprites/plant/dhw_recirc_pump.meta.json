@@ -1,0 +1,1 @@
+{"id": "dhw_recirc_pump", "cat": "plant", "title": "DHW recirculation pump (bronze, with timer)", "anims": ["flow:in", "flow:out", "led:led", "spin:wheel"]}

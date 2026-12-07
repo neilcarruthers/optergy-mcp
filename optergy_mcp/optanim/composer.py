@@ -239,6 +239,10 @@ ZONE_LEGEND = [("< -2", "#2563eb"), ("-2 to -1", "#60a5fa"), ("within 1", "#22c5
 HOA = {"map": {"1": "AUTO", "2": "HAND", "3": "OFF"}, "colors": {"1": "#166534", "2": "#b45309", "3": "#475569"}}  # parameters the runtime reads
 
 
+def is_port_anchor(name):
+    return name.startswith("port_")
+
+
 def default_kind(name, an):
     if "disc" in an:
         return "spin"

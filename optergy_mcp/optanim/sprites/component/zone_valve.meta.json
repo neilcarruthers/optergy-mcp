@@ -1,0 +1,1 @@
+{"id": "zone_valve", "cat": "component", "title": "Zone valve with actuator", "anims": ["flow:in", "flow:out", "led:led", "glow:body"]}

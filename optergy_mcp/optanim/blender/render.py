@@ -4,7 +4,7 @@ import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import core
 core.sc = bpy.context.scene
-import items, items2
+import items, items2, items3
 
 A = sys.argv[sys.argv.index("--") + 1:]
 out, px, samples = A[0], int(A[1]), int(A[2])

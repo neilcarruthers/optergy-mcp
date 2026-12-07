@@ -1,0 +1,1 @@
+{"id": "condensate_pump", "cat": "plant", "title": "Condensate return unit (receiver + duplex pumps)", "anims": ["level:tank", "flow:in", "flow:out", "led:led", "spin:pump1", "spin:pump2"]}

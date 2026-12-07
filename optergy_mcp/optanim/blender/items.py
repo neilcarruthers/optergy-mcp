@@ -167,10 +167,11 @@ def boiler(P):
     box((0.0, -0.58, 0.95), (0.3, 0.01, 0.15), P["screen"])
     cyl((0, -0.58, 0.45), 0.1, 0.02, P["orange"], axis="y")
     cyl((0.2, 0.2, 1.7), 0.1, 1.0, P["steel"])
-    pipe((-0.3, 0.45, 0.3), (-0.8, 0.45, 0.3), 0.06, P["blue"])
-    pipe((-0.3, 0.45, 1.0), (-0.8, 0.45, 1.0), 0.06, P["red"])
+    # connections on the right side, facing the viewer (they were behind the casing on the left)
+    pipe((0.35, -0.15, 0.3), (0.9, -0.15, 0.3), 0.06, P["blue"])
+    pipe((0.35, -0.15, 1.0), (0.9, -0.15, 1.0), 0.06, P["red"])
     return dict(burner=pt((0, -0.6, 0.45)), stack=pt((0.2, 0.2, 2.25)),
-                supply=seg((-0.3, 0.45, 1.0), (-1.0, 0.45, 1.0)), return_=seg((-1.0, 0.45, 0.3), (-0.3, 0.45, 0.3)))
+                supply=seg((0.9, -0.15, 1.0), (1.3, -0.15, 1.0)), return_=seg((1.3, -0.15, 0.3), (0.9, -0.15, 0.3)))
 
 
 @item("chiller", "plant", "Water-cooled chiller", anims=["glow:evap", "flow:chw_out", "flow:chw_in", "flow:cw_out", "flow:cw_in", "led:panel"])
@@ -182,12 +183,16 @@ def chiller(P):
     box((1.2, 0, 0.6), (0.5, 0.5, 0.9), P["casing"])
     box((-1.5, -0.65, 0.9), (0.15, 0.5, 0.7), P["casing"])
     box((-1.5, -0.91, 0.95), (0.1, 0.02, 0.2), P["screen"])
-    for x in (-1.1, 1.0):
+    # chilled water out at x 0.6 so it clears the starter box; condenser water up and out of the top
+    for x in (-1.1, 0.6):
         pipe((x, -0.3, 0.65), (x, -0.9, 0.65), 0.07, P["blue"])
-        pipe((x, 0.3, 0.65), (x, 0.9, 0.65), 0.07, P["orange"])
+    for x in (-0.9, 0.4):
+        pipe((x, 0.3, 0.9), (x, 0.3, 1.5), 0.07, P["orange"])
     return dict(evap=pt((0, -0.62, 0.65)), chw_in=seg((-1.1, -1.2, 0.65), (-1.1, -0.9, 0.65)),
-                chw_out=seg((1.0, -0.9, 0.65), (1.0, -1.2, 0.65)), cw_in=seg((-1.1, 1.2, 0.65), (-1.1, 0.9, 0.65)),
-                cw_out=seg((1.0, 0.9, 0.65), (1.0, 1.2, 0.65)), panel=pt((-1.5, -0.93, 0.95)))
+                chw_out=seg((0.6, -0.9, 0.65), (0.6, -1.2, 0.65)), cw_in=seg((-0.9, 0.3, 1.8), (-0.9, 0.3, 1.5)),
+                cw_out=seg((0.4, 0.3, 1.5), (0.4, 0.3, 1.8)), panel=pt((-1.5, -0.93, 0.95)),
+                # explicit connection points: the stub ends (their flow lines cross the plinth in the 2D image)
+                port_chw_in=pt((-1.1, -0.9, 0.65)), port_chw_out=pt((0.6, -0.9, 0.65)))
 
 
 @item("cooling_tower", "plant", "Cooling tower (induced draft)", anims=["spin:fan", "flow:water_in", "vapor:plume"])
@@ -269,10 +274,13 @@ def hx_plate(P):
         box((0, -0.17 + i * 0.026, 0.7), (0.95, 0.008, 0.95), P["copper"] if i % 2 else P["steel"])
     box((-0.52, 0, 0.7), (0.06, 0.45, 1.1), P["blue"])
     box((0.52, 0, 0.7), (0.06, 0.45, 1.1), P["blue"])
-    for x, z, m in ((-0.35, 1.2, P["red"]), (0.35, 1.2, P["red"]), (-0.35, 0.2, P["blue"]), (0.35, 0.2, P["blue"])):
-        pipe((x, 0, z), (x, 0.6, z), 0.04, m)
-    return dict(hot_in=seg((-0.35, 1.0, 1.2), (-0.35, 0.6, 1.2)), hot_out=seg((-0.35, 0.6, 0.2), (-0.35, 1.0, 0.2)),
-                cold_in=seg((0.35, 1.0, 0.2), (0.35, 0.6, 0.2)), cold_out=seg((0.35, 0.6, 1.2), (0.35, 1.0, 1.2)))
+    # connections on the front plate, facing the viewer (they were on the back)
+    for x, z, m in ((-0.35, 1.0, P["red"]), (0.35, 1.0, P["red"]), (-0.35, 0.4, P["blue"]), (0.35, 0.4, P["blue"])):
+        pipe((x, 0, z), (x, -0.6, z), 0.04, m)
+    return dict(hot_in=seg((-0.35, -1.0, 1.0), (-0.35, -0.6, 1.0)), hot_out=seg((-0.35, -0.6, 0.4), (-0.35, -1.0, 0.4)),
+                cold_in=seg((0.35, -1.0, 0.4), (0.35, -0.6, 0.4)), cold_out=seg((0.35, -0.6, 1.0), (0.35, -1.0, 1.0)),
+                port_hot_in=pt((-0.35, -0.6, 1.0)), port_hot_out=pt((-0.35, -0.6, 0.4)),
+                port_cold_in=pt((0.35, -0.6, 0.4)), port_cold_out=pt((0.35, -0.6, 1.0)))
 
 
 # ---------------------------------------------------------------- COMPONENTS

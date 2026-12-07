@@ -1,0 +1,1 @@
+{"id": "steam_boiler", "cat": "plant", "title": "Steam boiler (firetube, sight glass)", "anims": ["glow:burner", "smoke:stack", "flow:steam", "flow:feed", "level:glass", "led:led"]}

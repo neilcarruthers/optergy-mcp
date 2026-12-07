@@ -420,7 +420,9 @@ def test_pipes_snap_to_anchor_names(tmp_path):
 def test_full_sprite_library_and_bind():
     from optergy_mcp.optanim import composer
     items = composer.list_items()
-    assert len(items) >= 92 and {"air", "plant", "component", "electrical"} <= {v["category"] for v in items.values()}
+    assert len(items) >= 102 and {"air", "plant", "component", "electrical"} <= {v["category"] for v in items.values()}
+    assert {"radiant_manifold", "zone_valve", "steam_boiler", "condensate_pump", "snow_melt", "lighting_panel",
+            "dhw_recirc_pump", "prv_station", "mixing_valve", "occupancy_lighting"} <= set(items)
     for sid, v in items.items():  # every listed animation names a real anchor
         for a in v["anims"]:
             assert a.split(":")[1] in v["anchors"], (sid, a)
@@ -492,7 +494,8 @@ def test_ports_cover_every_flow_anchor():
         segs = {k for k, a in v["anchors"].items() if "seg" in a}
         assert segs == set(v["ports"]), sid
     assert items["pump_base"]["ports"]["in"]["visible"] and items["valve_3way"]["ports"]["ab"]["visible"]
-    assert not items["chiller_air"]["ports"]["chw_out"]["visible"]
+    assert items["chiller_air"]["ports"]["chw_out"]["visible"]          # fixed in the builder (was behind the casing)
+    assert not items["prv_station"]["ports"]["bypass"]["visible"]       # an in-line flow, not a nozzle
     m = mirror_ports(items["pump_base"]["ports"])
     assert m["in"]["dir"][0] == -items["pump_base"]["ports"]["in"]["dir"][0]
 
@@ -500,9 +503,9 @@ def test_ports_cover_every_flow_anchor():
 def test_pipe_to_casing_warns(tmp_path):
     from optergy_mcp.optanim import composer
     lay = {"name": "w", "canvas": [900, 500], "device": 1, "sprites": [
-        {"id": "CH", "item": "chiller_air", "x": 50, "y": 50, "size": 320},
+        {"id": "PRV", "item": "prv_station", "x": 50, "y": 50, "size": 320},
         {"id": "P", "item": "pump_base", "x": 500, "y": 120, "size": 260}],
-        "pipes": [{"points": ["CH.chw_out", "P.in"]}]}
+        "pipes": [{"points": ["PRV.bypass", "P.in"]}]}
     rep = composer.compose(lay, tmp_path)
     assert any("ends on the casing" in w for w in rep["warnings"])
 

@@ -1,0 +1,39 @@
+{
+ "in": {
+  "pt": [
+   0.098,
+   0.3509
+  ],
+  "dir": [
+   -0.9297,
+   -0.3682
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "out": {
+  "pt": [
+   0.902,
+   0.6694
+  ],
+  "dir": [
+   0.9296,
+   0.3687
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "bypass": {
+  "pt": [
+   0.7584,
+   0.7903
+  ],
+  "dir": [
+   0.9297,
+   0.3683
+  ],
+  "axis": "h",
+  "visible": false,
+  "note": "flow line drawn over the equipment body (0.11 inside the outline), no nozzle"
+ }
+}

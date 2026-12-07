@@ -257,9 +257,9 @@ def boiler_firetube(P):
     cyl((1.0, 0, 1.9), 0.14, 1.1, P["steel"])
     box((-1.5, -0.3, 1.05), (0.25, 0.01, 0.2), P["screen"])
     pipe((0.3, 0, 1.35), (0.3, 0, 1.8), 0.08, P["red"])
-    pipe((-0.3, 0.5, 0.4), (-0.3, 0.9, 0.4), 0.08, P["blue"])
+    pipe((0.3, -0.5, 0.4), (0.3, -0.95, 0.4), 0.08, P["blue"])   # return on the front (was behind the shell)
     return dict(burner=pt((-1.0, 0, 0.75)), stack=pt((1.0, 0, 2.5)), led=pt((-1.5, -0.31, 1.05)),
-                supply=seg((0.3, 0, 1.8), (0.3, 0, 2.2)), return_=seg((-0.3, 1.0, 0.4), (-0.3, 0.9, 0.4)))
+                supply=seg((0.3, 0, 1.8), (0.3, 0, 2.2)), return_=seg((0.3, -1.3, 0.4), (0.3, -0.95, 0.4)))
 
 
 @item("chiller_air", "plant", "Air-cooled chiller", anims=["spin:fan1", "spin:fan2", "spin:fan3", "flow:chw_in", "flow:chw_out", "led:panel"])
@@ -274,10 +274,11 @@ def chiller_air(P):
         box((0, -0.66, 0.3 + i * 0.12), (3.0, 0.01, 0.06), P["dark"])
     box((1.5, -0.7, 0.9), (0.02, 0.4, 0.5), P["inner"])
     box((1.5, -0.9, 1.1), (0.02, 0.12, 0.1), P["screen"])
-    pipe((-1.5, 0.3, 0.4), (-1.5, 1.0, 0.4), 0.08, P["blue"])
-    pipe((-1.2, 0.3, 0.4), (-1.2, 1.0, 0.4), 0.08, P["blue"])
+    # chilled water on the right-hand end, facing the viewer (was on the back)
+    pipe((1.55, 0.2, 0.35), (2.0, 0.2, 0.35), 0.08, P["blue"])
+    pipe((1.55, 0.2, 0.75), (2.0, 0.2, 0.75), 0.08, P["blue"])
     return dict(fan1=disc((-1.0, 0, 1.76), (0, 0, 1), 0.42), fan2=disc((0, 0, 1.76), (0, 0, 1), 0.42), fan3=disc((1.0, 0, 1.76), (0, 0, 1), 0.42),
-                chw_in=seg((-1.5, 1.4, 0.4), (-1.5, 1.0, 0.4)), chw_out=seg((-1.2, 1.0, 0.4), (-1.2, 1.4, 0.4)), panel=pt((1.5, -0.92, 1.1)))
+                chw_in=seg((2.4, 0.2, 0.35), (2.0, 0.2, 0.35)), chw_out=seg((2.0, 0.2, 0.75), (2.4, 0.2, 0.75)), panel=pt((1.5, -0.92, 1.1)))
 
 
 @item("dry_cooler", "plant", "Dry cooler / fluid cooler", anims=["spin:fan1", "spin:fan2", "flow:in", "flow:out"])

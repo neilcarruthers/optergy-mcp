@@ -3,7 +3,8 @@
     python -m optergy_mcp.optanim.ports          # (re)write sprites/<cat>/<id>.ports.json for every sprite
     python -m optergy_mcp.optanim.ports --sheet  # also write docs/ports_check.jpg (ports drawn on every sprite)
 
-A port is where a pipe or duct meets the drawn equipment:
+A builder can declare a port explicitly as a `port_<anchor>` point (used where the flow line crosses another part
+of the drawing in 2D, e.g. a base plinth). Otherwise it is derived. A port is where a pipe or duct meets the drawn equipment:
     {"pt": [x, y], "dir": [dx, dy], "axis": "h"|"v", "visible": true|false}
 in 0-1 sprite coordinates. `pt` is the first opaque pixel walking in from the outer end of the anchor's flow
 segment (the visible nozzle tip); `dir` points away from the equipment; `visible` is false when no opaque
@@ -33,6 +34,7 @@ def ports_for(png: str, anchors: dict) -> dict:
     for name, an in anchors.items():
         if "seg" not in an:
             continue
+        explicit = anchors.get(f"port_{name}")
         (x1, y1), (x2, y2) = an["seg"]
         d1 = (x1 - 0.5) ** 2 + (y1 - 0.5) ** 2
         d2 = (x2 - 0.5) ** 2 + (y2 - 0.5) ** 2
@@ -49,22 +51,27 @@ def ports_for(png: str, anchors: dict) -> dict:
         # walk in from the outer end, and up to 0.12 past the inner end (some segments stop short of the stub)
         steps = 160
         reach = 1 + 0.12 / n
+        samples = []
         for k in range(steps + 1):
             t = reach * k / steps
             qx, qy = far[0] - dx * t, far[1] - dy * t
-            if opaque(qx, qy):
-                if k == 0:
-                    # outer end is already inside the drawing: how deep? walk outward to the edge
-                    depth = 0.0
-                    while depth < 0.3 and opaque(far[0] + ux * (depth + 0.005), far[1] + uy * (depth + 0.005)):
-                        depth += 0.005
-                    if depth > 0.06:
-                        note = f"flow line drawn over the equipment body ({depth:.2f} inside the outline), no nozzle"
-                        tip = [round(far[0], 4), round(far[1], 4)]
-                        break
-                    qx, qy = far[0] + ux * depth, far[1] + uy * depth    # the edge just outside the outer end
-                tip, visible, note = [round(qx, 4), round(qy, 4)], True, ""
-                break
+            samples.append((qx, qy, opaque(qx, qy)))
+        # the nozzle tip is the first place the walk goes from clear to solid
+        edge = next((k for k in range(1, len(samples)) if samples[k][2] and not samples[k - 1][2]), None)
+        if edge is not None:
+            tip, visible, note = [round(samples[edge][0], 4), round(samples[edge][1], 4)], True, ""
+        elif samples[0][2]:
+            # solid all the way from the outer end: how far inside the outline is that end?
+            depth = 0.0
+            while depth < 0.3 and opaque(far[0] + ux * (depth + 0.005), far[1] + uy * (depth + 0.005)):
+                depth += 0.005
+            if depth <= 0.06:
+                tip, visible, note = [round(far[0] + ux * depth, 4), round(far[1] + uy * depth, 4)], True, ""
+            else:
+                tip = [round(far[0], 4), round(far[1], 4)]
+                note = f"flow line drawn over the equipment body ({depth:.2f} inside the outline), no nozzle"
+        if explicit and "pt" in explicit:   # declared by the Blender builder: the true stub end, trust it
+            tip, visible, note = [round(explicit["pt"][0], 4), round(explicit["pt"][1], 4)], True, ""
         out[name] = {"pt": tip, "dir": [round(ux, 4), round(uy, 4)],
                      "axis": "h" if abs(dx) >= abs(dy) else "v", "visible": visible}
         if note:

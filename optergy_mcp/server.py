@@ -459,7 +459,8 @@ def list_sprites(category: str | None = None) -> dict:
         items = {k: v for k, v in items.items() if v["category"] == category}
     return {"count": len(items),
             "sprites": {k: {"title": v["title"], "category": v["category"], "anims": v["anims"],
-                            "anchors": {a: next(iter(b)) for a, b in v["anchors"].items()}} for k, v in items.items()},
+                            "anchors": {a: next(iter(b)) for a, b in v["anchors"].items() if not a.startswith("port_")},
+                            "ports": {a: p["visible"] for a, p in v.get("ports", {}).items()}} for k, v in items.items()},
             "kinds": sorted(composer.ANIMS),
             "hint": "'bind': '<point>' on a sprite wires all its listed anims to one point; 'anim' entries override"}
 
