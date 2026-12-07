@@ -1,0 +1,51 @@
+{
+ "chw_in": {
+  "pt": [
+   0.1426,
+   0.5081
+  ],
+  "dir": [
+   -0.886,
+   0.4637
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "chw_out": {
+  "pt": [
+   0.5005,
+   0.6857
+  ],
+  "dir": [
+   -0.8853,
+   0.4651
+  ],
+  "axis": "h",
+  "visible": false,
+  "note": "flow line drawn over the equipment body (0.06 inside the outline), no nozzle"
+ },
+ "cw_in": {
+  "pt": [
+   0.4795,
+   0.3316
+  ],
+  "dir": [
+   0.8856,
+   -0.4644
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "cw_out": {
+  "pt": [
+   0.8549,
+   0.5
+  ],
+  "dir": [
+   0.886,
+   -0.4637
+  ],
+  "axis": "h",
+  "visible": true
+ }
+}

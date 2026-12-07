@@ -1,0 +1,51 @@
+{
+ "hot_in": {
+  "pt": [
+   0.5184,
+   0.1199
+  ],
+  "dir": [
+   0.886,
+   -0.4636
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "hot_out": {
+  "pt": [
+   0.636,
+   0.4951
+  ],
+  "dir": [
+   0.8857,
+   -0.4642
+  ],
+  "axis": "h",
+  "visible": false,
+  "note": "flow line drawn over the equipment body (0.09 inside the outline), no nozzle"
+ },
+ "cold_in": {
+  "pt": [
+   0.7762,
+   0.6602
+  ],
+  "dir": [
+   0.8857,
+   -0.4642
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "cold_out": {
+  "pt": [
+   0.7762,
+   0.2234
+  ],
+  "dir": [
+   0.8857,
+   -0.4642
+  ],
+  "axis": "h",
+  "visible": true
+ }
+}

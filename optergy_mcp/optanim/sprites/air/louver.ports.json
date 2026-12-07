@@ -1,0 +1,15 @@
+{
+ "air": {
+  "pt": [
+   0.7835,
+   0.3514
+  ],
+  "dir": [
+   0.8857,
+   -0.4642
+  ],
+  "axis": "h",
+  "visible": false,
+  "note": "flow line drawn over the equipment body (0.07 inside the outline), no nozzle"
+ }
+}

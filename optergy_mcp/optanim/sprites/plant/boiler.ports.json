@@ -1,0 +1,27 @@
+{
+ "supply": {
+  "pt": [
+   0.42,
+   0.4102
+  ],
+  "dir": [
+   -0.9296,
+   -0.3685
+  ],
+  "axis": "h",
+  "visible": true
+ },
+ "return": {
+  "pt": [
+   0.5648,
+   0.6721
+  ],
+  "dir": [
+   0.9296,
+   0.3685
+  ],
+  "axis": "h",
+  "visible": false,
+  "note": "flow line drawn over the equipment body (0.15 inside the outline), no nozzle"
+ }
+}

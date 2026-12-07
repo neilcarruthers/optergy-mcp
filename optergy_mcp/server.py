@@ -465,7 +465,8 @@ def list_sprites(category: str | None = None) -> dict:
 
 
 @tool(LOCAL)
-def compose_animated_display(layout: dict) -> dict:
+def compose_animated_display(layout: dict, phone: bool = False, phone_crop: list | None = None,
+                             phone_links: list | None = None) -> dict:
     """3D animated display: sprites on a gradient canvas, each anchor bound to a live point, e.g.
     {"name": "plant", "title": "Heating plant", "canvas": [1600, 900], "device": 864001, "folder": "site_bas",
      "sprites": [{"item": "pump_base", "x": 600, "y": 380, "size": 300, "label": "P-1",
@@ -473,12 +474,23 @@ def compose_animated_display(layout: dict) -> dict:
      "values": [{"point": [0, 1], "x": 200, "y": 660, "title": "HWS temp"}]}
     point = [objectType, instance] (0 AI, 1 AO, 2 AV, 3 BI, 4 BO, 5 BV). Writes <name>_bg.png, anim_<name>.svg
     (read-only overlay polling the Proton), <name>.xml, and a deploy zip (Images/<folder>, Displays/<folder>).
+    Also: "flip": true on a sprite; "alarm"/"hoa"/"position" on a sprite (halo, hand-off-auto badge, gauge);
+    "tint" on an anim; "floorplan" + "zones" (colour by deviation from setpoint); "charts"/"clocks"/"tickers".
+    phone=true also writes <name>_m (portrait 860 px: phone_crop [x, y, w] of the desktop canvas as the hero,
+    phone_links [{"label", "to": "folder/display"}] for the nav bar).
     UNTESTED until uploaded: back up first, upload with Remote File Manager, then Display Manager > Scan (answer No)."""
     name = layout["name"]
     if display.NAME_BAD.search(name):
         raise ToolError("display names may not contain spaces or ? \\ * ' / \" < > |")
     out = OUT / name
-    rep = composer.compose(dict(layout, _snippets=display.load_snippets(CFG.asset_dirs)), str(out))
+    lay = dict(layout, _snippets=display.load_snippets(CFG.asset_dirs))
+    if phone:  # also a portrait <name>_m page: hero crop [x, y, w] of the desktop canvas + stacked cards
+        from .optanim import phone as phone_mod
+        ph = phone_mod.compose_phone(lay, str(out), phone_crop, phone_links)
+        rep = {**ph["desktop"], "phone": {k: v for k, v in ph.items() if k != "desktop"}}
+        rep["table"] = {}
+    else:
+        rep = composer.compose(lay, str(out))
     folder = rep["folder"]
     zp = _out(f"{name}_deploy.zip")
     import zipfile
@@ -489,7 +501,14 @@ def compose_animated_display(layout: dict) -> dict:
             z.write(out / rep["overlay"], f"Images/{folder}/{rep['overlay']}")
         for h in HELPERS.glob("*.svg"):
             z.write(h, f"Images/{folder}/{h.name}")
-    rep.pop("table")
+        if rep.get("phone"):
+            ph = rep["phone"]
+            z.write(out / ph["display"], f"Displays/{folder}/{ph['display']}")
+            z.write(out / ph["background"], f"Images/{folder}/{ph['background']}")
+            if ph["overlay"]:
+                z.write(out / ph["overlay"], f"Images/{folder}/{ph['overlay']}")
+    rep.pop("table", None)
+    rep.pop("widgets", None)
     return {**rep, "deploy_zip": str(zp), "offline_preview": str(out / "preview.html"), "status": "UNTESTED"}
 
 

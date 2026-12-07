@@ -1,0 +1,15 @@
+{
+ "name": "level1_plan", "title": "Level 1 - zone temperatures", "canvas": [1600, 900], "device": 864001, "folder": "demo_bas",
+ "floorplan": {"image": "examples/floorplan_demo.png", "mask": "examples/floorplan_demo_mask.png", "box": [30, 70, 1240, 800]},
+ "texts": [{"text": "Level 1 - zone temperatures", "x": 30, "y": 22, "size": 26, "bold": true, "colour": "#e2e8f0"}],
+ "zones": [
+  {"name": "Office 101", "mask_colour": "#ff0000", "temp": "AV-101", "sp": "AV-201", "occ": "BV-301", "link": "demo_bas/vav_101"},
+  {"name": "Office 102", "mask_colour": "#00ff00", "temp": "AV-102", "sp": "AV-202", "occ": "BV-302", "link": "demo_bas/vav_102"},
+  {"name": "Board room", "mask_colour": "#0000ff", "temp": "AV-103", "sp": "AV-203", "occ": "BV-303"},
+  {"name": "Open office", "polygon": [[40, 430], [700, 430], [700, 720], [40, 720]], "temp": "AV-104", "sp": 22.0},
+  {"name": "Lobby", "mask_colour": "#ff00ff", "temp": "AV-105", "sp": "AV-205", "occ": "BV-305"}
+ ],
+ "legend_at": [1340, 120],
+ "preview_values": {"864001|2|101": 21.6, "864001|2|102": 25.1, "864001|2|103": 19.4, "864001|2|104": 22.3,
+                    "864001|2|105": 23.4, "864001|5|303": 1, "864001|5|305": 0}
+}

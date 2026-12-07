@@ -465,3 +465,106 @@ def test_chart_clock_ticker_widgets(tmp_path):
     urls = [w["url"] for w in r["widgets"] if w["type"] == "XMLHtml"]
     assert any("chart.svg?p=8641%7C0%7C1%7C85%7C-1" in u and "m=60" in u for u in urls)
     assert any("clock.svg?l=en-CA" in u for u in urls) and any("ticker.svg?m=Welcome" in u for u in urls)
+
+
+def test_flip_mirrors_image_and_anchors(tmp_path):
+    from optergy_mcp.optanim import composer
+    _, an = composer.load_item("pump_base")
+    m = composer.mirror_anchors(an)
+    assert m["motor"]["pt"][0] == 1 - an["motor"]["pt"][0]
+    assert m["wheel"]["disc"][1][0] == -an["wheel"]["disc"][1][0]
+    back = composer.mirror_anchors(m)
+    assert back["motor"]["pt"] == pytest.approx(an["motor"]["pt"])          # mirroring twice is the identity
+    assert back["wheel"]["disc"][1] == pytest.approx(an["wheel"]["disc"][1])
+    lay = {"name": "f", "canvas": [800, 500], "device": 1, "sprites": [
+        {"id": "P1", "item": "pump_base", "x": 100, "y": 100, "size": 300, "flip": True, "bind": "BO-1"},
+        {"id": "AS1", "item": "air_separator", "x": 500, "y": 120, "size": 240}],
+        "pipes": [{"points": ["P1.in", "AS1.in"]}]}
+    rep = composer.compose(lay, tmp_path)
+    assert rep["animations"] >= 3 and (tmp_path / "_cache" / "pump_base_mirror.png").exists()
+
+
+def test_ports_cover_every_flow_anchor():
+    from optergy_mcp.optanim import composer
+    from optergy_mcp.optanim.ports import mirror_ports
+    items = composer.list_items()
+    for sid, v in items.items():
+        segs = {k for k, a in v["anchors"].items() if "seg" in a}
+        assert segs == set(v["ports"]), sid
+    assert items["pump_base"]["ports"]["in"]["visible"] and items["valve_3way"]["ports"]["ab"]["visible"]
+    assert not items["chiller_air"]["ports"]["chw_out"]["visible"]
+    m = mirror_ports(items["pump_base"]["ports"])
+    assert m["in"]["dir"][0] == -items["pump_base"]["ports"]["in"]["dir"][0]
+
+
+def test_pipe_to_casing_warns(tmp_path):
+    from optergy_mcp.optanim import composer
+    lay = {"name": "w", "canvas": [900, 500], "device": 1, "sprites": [
+        {"id": "CH", "item": "chiller_air", "x": 50, "y": 50, "size": 320},
+        {"id": "P", "item": "pump_base", "x": 500, "y": 120, "size": 260}],
+        "pipes": [{"points": ["CH.chw_out", "P.in"]}]}
+    rep = composer.compose(lay, tmp_path)
+    assert any("ends on the casing" in w for w in rep["warnings"])
+
+
+def test_router_never_doubles_back():
+    from optergy_mcp.optanim.composer import _orthogonal
+    for path in (_orthogonal([[100, 100], [300, 200]], start=("v", -1)),               # leaves upward, target below
+                 _orthogonal([[100, 100], [300, 200]], start=("v", -1), end=("h", -1))):  # ...and enters from the left
+      for a, b, c in zip(path, path[1:], path[2:]):
+        if a[0] == b[0] == c[0]:
+            assert (b[1] - a[1]) * (c[1] - b[1]) >= 0, path            # no up-then-down on one vertical line
+        if a[1] == b[1] == c[1]:
+            assert (b[0] - a[0]) * (c[0] - b[0]) >= 0, path
+
+
+def test_states_halo_badge_gauge_tint(tmp_path):
+    from optergy_mcp.optanim import composer
+    lay = {"name": "s", "canvas": [900, 500], "device": 5, "sprites": [
+        {"item": "ahu", "x": 40, "y": 40, "size": 360, "alarm": "BV-20", "hoa": "MV-3",
+         "anim": {"sa_out": {"point": "AI-1", "kind": "flow", "tint": {"lo": 12, "hi": 30}}}},
+        {"item": "valve_2way", "x": 500, "y": 120, "size": 240, "position": {"point": "AO-2", "anchor": "body"}}]}
+    rep = composer.compose(lay, tmp_path)
+    kinds = {a["k"] for a in rep["table"].values()}
+    assert {"halo", "badge", "gauge", "flow"} <= kinds
+    badge = next(a for a in rep["table"].values() if a["k"] == "badge")
+    assert badge["p"]["map"]["2"] == "HAND" and badge["o"] == 19
+    svg = (tmp_path / rep["overlay"]).read_text()
+    assert "data:image/png;base64," in svg and "function mix(" in svg
+    with pytest.raises(composer.LayoutError, match="pt anchor"):
+        composer.compose({**lay, "sprites": [{"item": "valve_2way", "x": 0, "y": 0, "size": 100,
+                                              "position": {"point": "AO-2", "anchor": "in"}}]}, tmp_path)
+
+
+def test_floorplan_zones_mask_polygon_and_runtime_deps(tmp_path):
+    from optergy_mcp.optanim import composer
+    ex = ROOT / "examples"
+    lay = json.loads((ex / "floorplan_layout.json").read_text())
+    lay["floorplan"]["image"] = str(ex / "floorplan_demo.png")
+    lay["floorplan"]["mask"] = str(ex / "floorplan_demo_mask.png")
+    rep = composer.compose(lay, tmp_path)
+    zones = [a for a in rep["table"].values() if a["k"] == "zone"]
+    assert len(zones) == 5
+    assert any(isinstance(z.get("sub"), float) for z in zones) and any(isinstance(z.get("sub"), str) for z in zones)
+    assert sum(1 for z in zones if "gate" in z) == 4
+    svg = (tmp_path / rep["overlay"]).read_text()
+    assert svg.count("<mask ") == 4 and "function deps(" in svg       # setpoint/occupancy points are polled too
+    r = display.read((tmp_path / "level1_plan.xml").read_text())
+    assert {"AV-101", "AV-105"} <= set(r["points"])
+    assert not [w for w in rep["warnings"] if "overlap" in w]
+    with pytest.raises(composer.LayoutError, match="not found in the mask"):
+        composer.compose({**lay, "zones": [{"name": "x", "mask_colour": "#123456", "temp": "AV-1"}]}, tmp_path)
+
+
+def test_phone_layout(tmp_path):
+    from optergy_mcp.optanim import phone
+    lay = _plant_layout()
+    lay["charts"] = [{"point": "AI-1", "unit": "C", "x": 560, "y": 300, "w": 200, "h": 100, "title": "HWS trend"}]
+    r = phone.compose_phone(lay, str(tmp_path), crop=[0, 0, 560], links=[{"label": "Plant", "to": "demo/plant_m"}])
+    assert r["size"][0] == 860 and r["rows"] >= 3
+    xml = (tmp_path / "plant_m.xml").read_text()
+    rd = display.read(xml)
+    assert any("navm.svg?w=860" in (w.get("url") or "") for w in rd["widgets"])
+    assert {"AI-1", "AV-101", "BV-116"} <= set(rd["points"])
+    svg = (tmp_path / r["overlay"]).read_text()
+    assert 'width="860" height="460" viewBox="0 0 560 299.5"' in svg   # overlay cropped to the hero box

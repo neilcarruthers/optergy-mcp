@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><foreignObject x="0" y="0" width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:absolute;left:0;top:0;right:0;bottom:0;margin:0;overflow:hidden;font:600 26px Arial,Helvetica,sans-serif;background:#0b1626;display:flex;align-items:center;gap:8px;padding:0 14px;box-sizing:border-box;white-space:nowrap;overflow-x:auto"><style><![CDATA[a{color:#cbd5e1;text-decoration:none;padding:12px 18px;border-radius:12px;background:#13233b}a.on{background:#2dd4bf;color:#06201c}]]></style><div id="n" style="display:flex;gap:8px"></div></div></foreignObject><script><![CDATA[
+/* Phone nav + viewport: navm.svg?w=860&cur=<key>&l=<Label>|<folder/display>|<key>;;...
+   Sets the parent page's viewport to the canvas width (so phones scale the page natively) and draws the nav bar.
+   Based on nav3m.svg from the zz_3d_test phone set. */
+(function(){try{var P=window.parent;if(P.top!==P)return;var w=(location.search.match(/[?&]w=(\d+)/)||[])[1]||'860';
+var d=P.document,b=d.body,h=d.documentElement;var vm=d.querySelector('meta[name=viewport]');if(!vm){vm=d.createElement('meta');vm.name='viewport';d.head.appendChild(vm)}
+vm.content='width='+w;var im=new P.Image();im.onload=function(){h.style.background=P.getComputedStyle(b).backgroundColor;
+b.style.cssText+=';margin:0 auto;position:relative;width:'+w+'px;height:'+im.naturalHeight+'px'};
+im.src=P.getComputedStyle(b).backgroundImage.replace(/^url\(["']?|["']?\)$/g,'')}catch(e){}})();
+var cur=(location.search.match(/[?&]cur=([^&]+)/)||[])[1]||'',raw=(location.search.match(/[?&]l=([^&]*)/)||[])[1]||'',n=document.getElementById('n');
+decodeURIComponent(raw.replace(/\+/g,' ')).split(';;').forEach(function(x){if(!x)return;var p=x.split('|');var a=document.createElementNS('http://www.w3.org/1999/xhtml','a');
+a.setAttribute('target','_top');a.setAttribute('href','/page?d='+p[1]);if((p[2]||p[1])===cur)a.setAttribute('class','on');a.textContent=p[0];n.appendChild(a);});
+]]></script></svg>

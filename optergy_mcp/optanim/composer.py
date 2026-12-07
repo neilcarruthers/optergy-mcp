@@ -54,25 +54,43 @@ if(v===undefined||v===null||v==='')v=j.point.text;var s=String(v).toLowerCase();
 if(isNaN(n))n=(s==='active'||s==='on'||s==='true')?1:0;cb(n);}}catch(e){}};
 x.send('doipar='+d+'|'+o+'|'+i+'|85|-1&o=false&useText=false&isWeatherAI=false');}
 function $(i){return document.getElementById(i);}
+function hx(c){c=c.replace('#','');return [0,2,4].map(function(i){return parseInt(c.substr(i,2),16);});}
+function mix(t,v){var f=cl((v-t.lo)/((t.hi-t.lo)||1),0,1),cs=t.colors||['#38bdf8','#ef4444'],n=cs.length-1,i=Math.min(n-1,Math.floor(f*n)),
+ g=f*n-i,a=hx(cs[i]),b=hx(cs[i+1]);return 'rgb('+a.map(function(x,k){return Math.round(x+(b[k]-x)*g);}).join(',')+')';}
 function cl(v,a,b){return Math.max(a,Math.min(b,v));}
 function pr(e,sec){var a=e.getAnimations?e.getAnimations()[0]:null;if(a)a.playbackRate=1/sec;else e.style.animationDuration=sec+'s';}
 var A={};            /* id -> {k:kind, key, alt[], p:{...}} */
 var V={},T={};       /* 'dev|obj|inst' -> value, last reply time */
 function val(a){var v=V[a.key],t=T[a.key]||0;(a.alt||[]).forEach(function(k){var w=V[k];if(w!==undefined){v=(v===undefined?w:Math.max(v,w));t=Math.max(t,T[k]||0);}});
- return {v:v,fresh:Date.now()-t<STALE};}
-function dark(e,k){if(k==='led'){e.setAttribute('fill','#64748b');e.style.filter='none';}
+ if(a.sub!==undefined&&v!==undefined){var sv=typeof a.sub==='number'?a.sub:V[a.sub];if(sv===undefined)return {v:undefined,fresh:false};
+  v=v-sv;if(typeof a.sub!=='number')t=Math.min(t,T[a.sub]||0);}
+ var gate=a.gate===undefined?1:V[a.gate];return {v:v,fresh:Date.now()-t<STALE,gate:gate};}
+function dark(e,k){if(k==='halo'){e.style.opacity=0;e.classList.remove('pulse');return;}
+ if(k==='zone'){e.setAttribute('fill','#64748b');e.setAttribute('fill-opacity','.18');return;}
+ if(k==='badge'||k==='gauge'){var t=$(e.id+'t');if(t)t.textContent='--';var r=$(e.id+'r');if(r)r.setAttribute('fill','#334155');var f=$(e.id+'f');if(f)f.setAttribute('width',0);return;}
+ if(k==='led'){e.setAttribute('fill','#64748b');e.style.filter='none';}
  else if(k==='glow'){e.style.opacity=0;}else if(k==='level'){e.setAttribute('fill-opacity','.15');}
  else{e.style.opacity=0;e.style.animationPlayState='paused';e.__k=null;}}
 function ap(id){var a=A[id],e=$(id);if(!e)return;var r=val(a);if(r.v===undefined)return;if(!r.fresh){dark(e,a.k);return;}
+ if(a.k==='zone'){var b=a.p.bands,c=b[b.length-1][1];if(r.gate===0){e.setAttribute('fill','#64748b');e.setAttribute('fill-opacity','.25');return;}
+  for(var i=0;i<b.length;i++){if(r.v<b[i][0]){c=b[i][1];break;}}e.setAttribute('fill',c);e.setAttribute('fill-opacity',a.p.op||'.38');return;}
+ if(a.k==='badge'){var key=String(Math.round(r.v)),m=a.p.map||{},cs=a.p.colors||{};$(id+'t').textContent=m[key]!==undefined?m[key]:key;
+  $(id+'r').setAttribute('fill',cs[key]||'#334155');return;}
+ if(a.k==='gauge'){var fr=cl(r.v/(a.p.max||100),0,1);$(id+'f').setAttribute('width',(fr*a.p.w).toFixed(1));
+  $(id+'t').textContent=Math.round(r.v)+(a.p.unit===undefined?'%':a.p.unit);if(a.p.tint)$(id+'f').setAttribute('fill',mix(a.p.tint,r.v));return;}
  var p=a.p,v=r.v;if(p.inv)v=v>0.5?0:1;var on=v>(p.thr===undefined?0.5:p.thr),k=a.k;
  if(k==='spin'||k==='smoke'||k==='vapor'||k==='flow'){var sec=(p.sec||(k==='flow'?1.6:1.2))*(p.pct?(100/Math.max(v,15)):1);
   var key=on+'|'+sec.toFixed(2);if(e.__k!==key){e.__k=key;pr(e,sec);e.style.animationPlayState=on?'running':'paused';e.style.opacity=on?1:0;}}
  else if(k==='glow'){var o=p.pct===false?(on?1:0):cl(v/(p.max||100),0,1);e.style.opacity=(o*(p.amax||0.85)).toFixed(2);}
  else if(k==='led'){e.setAttribute('fill',on?(p.alarm?'#ef4444':'#22c55e'):(p.alarm?'#14532d':'#475569'));
   e.style.filter=on?'drop-shadow(0 0 4px '+(p.alarm?'#ef4444':'#22c55e')+')':'none';}
- else if(k==='level'){var h=cl(v/(p.max||100),0,1)*p.h;e.setAttribute('fill-opacity','.45');e.setAttribute('y',(p.y+p.h-h).toFixed(1));e.setAttribute('height',h.toFixed(1));}}
-function rk(k){var s=k.split('|');rd(s[0],s[1],s[2],function(v){V[k]=v;T[k]=Date.now();for(var q in A){var b=A[q];if(b.key===k||(b.alt&&b.alt.indexOf(k)>=0))ap(q);}});}
-function poll(){if(document.hidden)return;var seen={};for(var id in A){var a=A[id];[a.key].concat(a.alt||[]).forEach(function(k){if(seen[k])return;seen[k]=1;rk(k);});}}
+ else if(k==='level'){var h=cl(v/(p.max||100),0,1)*p.h;e.setAttribute('fill-opacity','.45');e.setAttribute('y',(p.y+p.h-h).toFixed(1));e.setAttribute('height',h.toFixed(1));}
+ else if(k==='halo'){e.style.opacity=on?1:0;if(on)e.classList.add('pulse');else e.classList.remove('pulse');}
+ if(p.tint){var c=mix(p.tint,r.v);if(k==='flow')e.setAttribute('stroke',c);else if(k==='led'&&on){e.setAttribute('fill',c);}
+  else if(k==='level')e.setAttribute('fill',c);else if(k==='glow'){var gr=$(id+'g');if(gr){gr.children[0].setAttribute('stop-color',c);gr.children[1].setAttribute('stop-color',c);}}}}
+function deps(a){var d=[a.key].concat(a.alt||[]);if(typeof a.sub==='string')d.push(a.sub);if(a.gate!==undefined)d.push(a.gate);return d;}
+function rk(k){var s=k.split('|');rd(s[0],s[1],s[2],function(v){V[k]=v;T[k]=Date.now();for(var q in A){if(deps(A[q]).indexOf(k)>=0)ap(q);}});}
+function poll(){if(document.hidden)return;var seen={};for(var id in A){deps(A[id]).forEach(function(k){if(seen[k])return;seen[k]=1;rk(k);});}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});
 setInterval(function(){for(var id in A)ap(id);},5000);
 """
@@ -88,7 +106,11 @@ CSS = """svg{pointer-events:none}
 .smoke circle:nth-child(2){animation-delay:-1s}.smoke circle:nth-child(3){animation-delay:-2s}
 @keyframes sm{0%{transform:translate(0,0) scale(.5);opacity:.7}100%{transform:translate(var(--dx,6px),var(--dy,-70px)) scale(2.4);opacity:0}}
 .led{transition:fill .4s}
-@media (prefers-reduced-motion:reduce){.spin,.flow,.smoke circle{animation:none!important}}
+.zone{transition:fill .8s,fill-opacity .8s}
+.halo{opacity:0;transition:opacity .4s}
+.halo.pulse{animation:hp 1.4s ease-in-out infinite}
+@keyframes hp{0%,100%{opacity:.95}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.spin,.flow,.smoke circle,.halo.pulse{animation:none!important}}
 """
 
 
@@ -149,8 +171,72 @@ def level(id_, an, W, p):
             f'fill-opacity=".45"/>')
 
 
+def halo_png_uri(png, size, colour="#ef4444", spread=0.035):
+    """Red glow following the sprite's own outline (alpha dilated + blurred), as a data URI for the overlay."""
+    import base64
+    import io
+
+    from PIL import Image, ImageFilter
+
+    from PIL import ImageChops
+
+    pad = int(size * 0.08)
+    with Image.open(png) as im:
+        src = im.convert("RGBA").getchannel("A").resize((size, size), Image.LANCZOS)
+    a0 = Image.new("L", (size + 2 * pad, size + 2 * pad), 0)
+    a0.paste(src, (pad, pad))                     # room for the glow outside the sprite tile
+    solid = a0.point(lambda v: 255 if v > 150 else 0)   # solid body only, not the soft ground shadow
+    k = max(3, int(size * spread) | 1)
+    glow = solid.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.GaussianBlur(k / 2))
+    ring = ImageChops.subtract(glow, solid)        # outline only: the equipment itself stays visible
+    out = Image.new("RGBA", a0.size, (*_hex(colour), 0))
+    out.putalpha(ring.point(lambda v: min(255, int(v * 1.1))))
+    buf = io.BytesIO()
+    out.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def halo(id_, png, x, y, s, p):
+    pad = int(int(s) * 0.08)
+    return (f'<image id="{id_}" class="halo" href="{halo_png_uri(png, int(s), p.get("color", "#ef4444"))}" '
+            f'x="{x - pad:.1f}" y="{y - pad:.1f}" width="{int(s) + 2 * pad}" height="{int(s) + 2 * pad}"/>')
+
+
+def badge(id_, at, W, p):
+    x, y = at
+    w, h = p.get("w", 64), p.get("h", 22)
+    return (f'<g id="{id_}"><rect id="{id_}r" x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w}" height="{h}" rx="5" fill="#334155" '
+            f'stroke="#0b1220" stroke-width="1"/><text id="{id_}t" x="{x:.1f}" y="{y + 4.5:.1f}" text-anchor="middle" '
+            f'font-family="Arial" font-size="{p.get("size", 12)}" font-weight="700" fill="#f8fafc">--</text></g>')
+
+
+def gauge(id_, at, W, p):
+    x, y = at
+    w = p.get("w", 70)
+    return (f'<g id="{id_}"><rect x="{x - w / 2:.1f}" y="{y:.1f}" width="{w}" height="8" rx="4" fill="#0f172a" stroke="#334155"/>'
+            f'<rect id="{id_}f" x="{x - w / 2:.1f}" y="{y:.1f}" width="0" height="8" rx="4" fill="{p.get("color", "#38bdf8")}"/>'
+            f'<text id="{id_}t" x="{x:.1f}" y="{y - 4:.1f}" text-anchor="middle" font-family="Arial" font-size="12" font-weight="600" '
+            f'fill="#e2e8f0">--</text></g>')
+
+
+def zone_shape(id_, z, mask_uri=None, box=None):
+    """A zone's fill: a polygon, or a region of a colour-coded mask (SVG mask with the zone's own PNG)."""
+    if mask_uri:
+        x, y, w, h = box
+        return (f'<mask id="{id_}m" maskUnits="userSpaceOnUse" x="{x}" y="{y}" width="{w}" height="{h}">'
+                f'<image href="{mask_uri}" x="{x}" y="{y}" width="{w}" height="{h}"/></mask>'
+                f'<rect id="{id_}" class="zone" x="{x}" y="{y}" width="{w}" height="{h}" fill="#64748b" fill-opacity=".18" mask="url(#{id_}m)"/>')
+    pts = " ".join(f"{px_:.1f},{py_:.1f}" for px_, py_ in z)
+    return f'<polygon id="{id_}" class="zone" points="{pts}" fill="#64748b" fill-opacity=".18" stroke="#0b1220" stroke-opacity=".35"/>'
+
+
 ANIMS = {"spin": spin, "flow": flow, "glow": glow, "led": led, "smoke": smoke, "vapor": vapor, "level": level}
-JSKEYS = ("thr", "pct", "sec", "max", "amax", "alarm", "h", "y", "inv")  # parameters the runtime reads
+JSKEYS = ("thr", "pct", "sec", "max", "amax", "alarm", "h", "y", "inv", "tint", "map", "colors", "w", "unit", "bands", "op")
+# zone colour by deviation from setpoint (K): [upper bound, colour] ascending; last entry catches the rest
+ZONE_BANDS = [[-2, "#2563eb"], [-1, "#60a5fa"], [1, "#22c55e"], [2, "#facc15"], [1e9, "#ef4444"]]
+ZONE_LEGEND = [("< -2", "#2563eb"), ("-2 to -1", "#60a5fa"), ("within 1", "#22c55e"), ("+1 to +2", "#facc15"),
+               ("> +2", "#ef4444"), ("unoccupied / no data", "#64748b")]
+HOA = {"map": {"1": "AUTO", "2": "HAND", "3": "OFF"}, "colors": {"1": "#166534", "2": "#b45309", "3": "#475569"}}  # parameters the runtime reads
 
 
 def default_kind(name, an):
@@ -190,6 +276,11 @@ def list_items():
                     with open(os.path.join(cd, f)) as fh:
                         item = {"category": cat, "anchors": json.load(fh), "png": os.path.join(cd, sid + ".png"),
                                 "title": sid.replace("_", " "), "anims": []}
+                    pf = os.path.join(cd, sid + ".ports.json")
+                    item["ports"] = {}
+                    if os.path.exists(pf):
+                        with open(pf) as fh:
+                            item["ports"] = json.load(fh)
                     meta = os.path.join(cd, sid + ".meta.json")
                     if os.path.exists(meta):
                         with open(meta) as fh:
@@ -203,7 +294,35 @@ def load_item(item, with_meta=False):
     hit = list_items().get(item)
     if not hit:
         raise LayoutError(f"unknown sprite {item!r}; known: {', '.join(sorted(list_items()))}")
-    return (hit["png"], hit["anchors"], hit["anims"]) if with_meta else (hit["png"], hit["anchors"])
+    return (hit["png"], hit["anchors"], hit["anims"], hit["ports"]) if with_meta else (hit["png"], hit["anchors"])
+
+
+def mirror_anchors(anchors: dict) -> dict:
+    """Anchors of a horizontally mirrored sprite (x -> 1 - x; disc axes mirrored, so spin follows the mirror)."""
+    out = {}
+    for name, an in anchors.items():
+        if "pt" in an:
+            out[name] = {"pt": [1 - an["pt"][0], an["pt"][1]]}
+        elif "seg" in an:
+            out[name] = {"seg": [[1 - a, b] for a, b in an["seg"]]}
+        elif "disc" in an:
+            c, u, v = an["disc"]
+            out[name] = {"disc": [[1 - c[0], c[1]], [-u[0], u[1]], [-v[0], v[1]]]}
+        else:
+            out[name] = an
+    return out
+
+
+def mirror_png(png: str, cache_dir: str) -> str:
+    """Horizontally mirrored copy of a sprite image (cached next to the output)."""
+    from PIL import Image, ImageOps
+
+    os.makedirs(cache_dir, exist_ok=True)
+    out = os.path.join(cache_dir, os.path.basename(png)[:-4] + "_mirror.png")
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(png):
+        with Image.open(png) as im:
+            ImageOps.mirror(im.convert("RGBA")).save(out)
+    return out
 
 
 def px(an, x, y, s):
@@ -269,11 +388,30 @@ def _orthogonal(pts, start=None, end=None, stub=28):
         p, q = out[-1], pts[idx]
         if abs(p[0] - q[0]) > 0.5 and abs(p[1] - q[1]) > 0.5:
             if end and idx == len(pts) - 2:          # q is the final stub: arrive along the end axis
-                out.append([q[0], p[1]] if end[0] == "v" else [p[0], q[1]])
-            else:                                    # keep going the way we were going
-                cur = "h"
+                cur, sign = None, 0
                 if len(out) >= 2:
                     cur = "h" if abs(out[-1][1] - out[-2][1]) < 0.5 else "v"
+                    sign = (out[-1][0] - out[-2][0]) if cur == "h" else (out[-1][1] - out[-2][1])
+                if end[0] == "h":                    # last run horizontal: normally vertical first
+                    if cur == "v" and sign * (q[1] - p[1]) < 0:      # that would double back: Z-route instead
+                        mx = (p[0] + q[0]) / 2
+                        out += [[mx, p[1]], [mx, q[1]]]
+                    else:
+                        out.append([p[0], q[1]])
+                else:                                # last run vertical: normally horizontal first
+                    if cur == "h" and sign * (q[0] - p[0]) < 0:
+                        my = (p[1] + q[1]) / 2
+                        out += [[p[0], my], [q[0], my]]
+                    else:
+                        out.append([q[0], p[1]])
+            else:                                    # keep going the way we were going, unless that means doubling back
+                cur, sign = "h", 0
+                if len(out) >= 2:
+                    cur = "h" if abs(out[-1][1] - out[-2][1]) < 0.5 else "v"
+                    sign = (out[-1][0] - out[-2][0]) if cur == "h" else (out[-1][1] - out[-2][1])
+                ahead = (q[0] - p[0]) if cur == "h" else (q[1] - p[1])
+                if sign and ahead * sign < 0:        # continuing would reverse along the same line: turn first
+                    cur = "v" if cur == "h" else "h"
                 out.append([p[0], q[1]] if cur == "v" else [q[0], p[1]])
         out.append(q)
     return [q for k, q in enumerate(out) if k == 0 or abs(q[0] - out[k - 1][0]) + abs(q[1] - out[k - 1][1]) > 0.5]
@@ -307,6 +445,15 @@ def render_background(layout, placements, out_path, ss=2):
         f = yy / max(H * ss - 1, 1)
         grad.putpixel((0, yy), tuple(round(t[k] + (b[k] - t[k]) * f) for k in range(3)))
     bg = grad.resize((W * ss, H * ss)).convert("RGBA")
+    fp = layout.get("floorplan")
+    if fp and fp.get("image"):  # floor plan drawing, fitted into its box
+        with Image.open(fp["image"]) as im:
+            plan = im.convert("RGBA")
+        bx, by, bw, bh = fp["_box"]
+        plan = plan.resize((int(bw * ss), int(bh * ss)), Image.LANCZOS)
+        if fp.get("opacity", 1) < 1:
+            plan.putalpha(plan.getchannel("A").point(lambda v: int(v * fp["opacity"])))
+        bg.alpha_composite(plan, (int(bx * ss), int(by * ss)))
     d = ImageDraw.Draw(bg)
     for pipe in layout.get("pipes", []):
         pts = [(x * ss, y * ss) for x, y in pipe["points"]]
@@ -348,6 +495,143 @@ def render_background(layout, placements, out_path, ss=2):
         img.save(out_path, optimize=True)
 
 
+# ---------------------------------------------------------------- floor plans
+def _fit_box(img_path, box):
+    """Fit an image into box [x, y, w, h] keeping its aspect ratio; returns the box actually used and the scale."""
+    from PIL import Image
+
+    with Image.open(img_path) as im:
+        iw, ih = im.size
+    x, y, w, h = box
+    k = min(w / iw, h / ih)
+    return [x + (w - iw * k) / 2, y + (h - ih * k) / 2, iw * k, ih * k], k
+
+
+def _mask_regions(mask_path, colours, box, scale, tol=12):
+    """For each '#rrggbb' in colours: (data URI of that region as a white-on-black PNG, its bbox on the canvas)."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    with Image.open(mask_path) as im:
+        rgb = im.convert("RGB")
+    out = {}
+    from PIL import ImageChops
+
+    for c in colours:
+        diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, _hex(c)))
+        chans = [ch.point(lambda v: 255 if v <= tol else 0) for ch in diff.split()]
+        sel = ImageChops.multiply(ImageChops.multiply(chans[0], chans[1]), chans[2])
+        bb = sel.getbbox()
+        if not bb:
+            out[c] = None
+            continue
+        crop = sel.crop(bb)
+        buf = io.BytesIO()
+        crop.save(buf, "PNG", optimize=True)
+        x0, y0 = box[0] + bb[0] * scale, box[1] + bb[1] * scale
+        out[c] = ("data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(),
+                  [round(x0, 1), round(y0, 1), round((bb[2] - bb[0]) * scale, 1), round((bb[3] - bb[1]) * scale, 1)])
+    return out
+
+
+def _bind_zone(id_, z, dev, table, sim, warnings):
+    d = z.get("device", dev)
+    if d is None:
+        raise LayoutError(f"zone {z.get('name')}: no device")
+    o, i = _ref(z["temp"], f"zone {z.get('name')} temp")
+    entry = {"k": "zone", "d": d, "o": o, "i": i, "key": f"{d}|{o}|{i}",
+             "p": {"bands": z.get("bands", ZONE_BANDS), "op": z.get("opacity", ".38")}}
+    if "sp" in z:
+        if isinstance(z["sp"], (int, float)):
+            entry["sub"] = float(z["sp"])
+        else:
+            so, si = _ref(z["sp"], f"zone {z.get('name')} setpoint")
+            entry["sub"] = f"{d}|{so}|{si}"
+            sim.setdefault(entry["sub"], 22)
+    else:
+        warnings.append(f"zone {z.get('name')}: no setpoint - colours compare the temperature with 0")
+    if "occ" in z:
+        go, gi = _ref(z["occ"], f"zone {z.get('name')} occupancy")
+        entry["gate"] = f"{d}|{go}|{gi}"
+        sim.setdefault(entry["gate"], 1)
+    sim.setdefault(entry["key"], 22.4)
+    table[id_] = entry
+
+
+def _zones(layout, dev, frags, table, bind_zone, warnings):
+    """Floor plan zones: shapes in the overlay, live temperature values, links and a legend in the background."""
+    fp = layout.get("floorplan") or {}
+    zones = layout.get("zones") or []
+    if not zones and not fp:
+        return []
+    W, H = layout["canvas"]
+    box, scale = [0, 0, W, H], 1.0
+    if fp.get("image"):
+        box, scale = _fit_box(fp["image"], fp.get("box", [0, 0, W, H]))
+        fp["_box"] = box
+    masks = {}
+    need = [z["mask_colour"] for z in zones if z.get("mask_colour")]
+    if need:
+        if not fp.get("mask"):
+            raise LayoutError("zones use mask_colour but the floorplan has no 'mask' image")
+        masks = _mask_regions(fp["mask"], need, box, scale)
+
+    def to_canvas(q):  # zone coordinates are in floor-plan image pixels when a plan image is given
+        return [box[0] + q[0] * scale, box[1] + q[1] * scale] if fp.get("image") and fp.get("units", "image") == "image" else q
+
+    widgets, n0 = [], len(table)
+    for k, z in enumerate(zones):
+        id_ = f"z{k + 1}"
+        if z.get("mask_colour"):
+            hit = masks.get(z["mask_colour"])
+            if not hit:
+                raise LayoutError(f"zone {z.get('name')}: colour {z['mask_colour']} not found in the mask")
+            uri, bbox = hit
+            frags.insert(0, zone_shape(id_, None, uri, bbox))
+            cx, cy = bbox[0] + bbox[2] / 2, bbox[1] + bbox[3] / 2
+            hot = bbox
+        else:
+            if "rect" in z:
+                rx, ry, rw, rh = z["rect"]
+                poly = [[rx, ry], [rx + rw, ry], [rx + rw, ry + rh], [rx, ry + rh]]
+            elif "polygon" in z:
+                poly = z["polygon"]
+            else:
+                raise LayoutError(f"zone {z.get('name')}: give rect, polygon or mask_colour")
+            poly = [to_canvas(q) for q in poly]
+            frags.insert(0, zone_shape(id_, poly))
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+            hot = [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
+        bind_zone(id_, z)
+        if z.get("name"):
+            layout.setdefault("texts", []).append({"text": z["name"], "x": cx, "y": cy - 26, "anchor": "middle",
+                                                   "size": z.get("label_size", 13), "bold": True,
+                                                   "colour": z.get("label_colour", "#0f172a" if fp.get("image") else "#e2e8f0")})
+        o, i = _ref(z["temp"], "zone")
+        typ = next(t for t, val in OBJ.items() if val == o)
+        widgets.append({"type": "value", "point": f"{typ}-{i}", "device": z.get("device", dev), "x": cx - 40, "y": cy - 10,
+                        "w": 80, "h": 22, "size": 15, "bold": "600", "align": "Center", "dec": 1,
+                        "colour": z.get("value_colour", "#0f172a" if fp.get("image") else "#f8fafc"),
+                        "title": f"{z.get('name', id_)} temperature"})
+        if z.get("link"):
+            folder = layout.get("folder", "optergy_mcp")
+            widgets.append({"type": "html", "url": f"/images/{folder}/link.svg?to={z['link']}", "x": hot[0], "y": hot[1],
+                            "w": hot[2], "h": hot[3], "layer": 44, "title": f"Open {z.get('name', z['link'])}"})
+    if layout.get("legend", bool(zones)):
+        lx, ly = layout.get("legend_at", [W - 230, H - 30 - 22 * len(ZONE_LEGEND)])
+        layout.setdefault("panels", []).append({"x": lx - 12, "y": ly - 34, "w": 230, "h": 40 + 22 * len(ZONE_LEGEND),
+                                                "title": "Zone vs setpoint (K)"})
+        for j, (txt, col) in enumerate(ZONE_LEGEND):
+            layout["texts"].append({"text": "\u25a0", "x": lx, "y": ly + j * 22, "size": 16, "colour": col})
+            layout["texts"].append({"text": txt, "x": lx + 24, "y": ly + j * 22 + 2, "size": 13, "colour": "#cbd5e1"})
+    if len(table) == n0 and zones:
+        warnings.append("zones defined but none bound")
+    return widgets
+
+
 # ---------------------------------------------------------------- composer
 def compose(layout, outdir):
     """Build background, overlay, display XML and an offline preview. Returns a report dict."""
@@ -381,8 +665,12 @@ def compose(layout, outdir):
         return p
 
     nozzles = {}  # "<sprite id>.<anchor>" -> canvas point, for pipes to snap to
+    nozzle_notes = {}
     for sp in layout.get("sprites", []):
-        png, anchors, default_anims = load_item(sp["item"], with_meta=True)
+        png, anchors, default_anims, ports = load_item(sp["item"], with_meta=True)
+        if sp.get("flip"):  # mirror left-right, e.g. to put a pump's connections on the other side
+            from .ports import mirror_ports
+            png, anchors, ports = mirror_png(png, os.path.join(outdir, "_cache")), mirror_anchors(anchors), mirror_ports(ports)
         x, y, s = sp["x"], sp["y"], sp["size"]
         sid = sp.get("id") or sp.get("label") or sp["item"]
         if sp.get("bind") is not None:  # one point drives every animation the sprite lists (e.g. pump status)
@@ -390,7 +678,13 @@ def compose(layout, outdir):
                                     for a in default_anims}, **(sp.get("anim") or {})}}
         for aname, an in anchors.items():
             cx, cy = x + s / 2, y + s / 2
-            if "seg" in an:  # connection = the visible nozzle tip: walk in along the seg until the sprite is opaque
+            pt_ = ports.get(aname)
+            if pt_:  # stored connection point (optanim/ports.py): visible nozzle tip + outward direction
+                axis = (pt_["axis"], 1 if (pt_["dir"][0] if pt_["axis"] == "h" else pt_["dir"][1]) > 0 else -1)
+                nozzles[f"{sid}.{aname}"] = ([x + pt_["pt"][0] * s, y + pt_["pt"][1] * s], axis)
+                if not pt_.get("visible", True):
+                    nozzle_notes[f"{sid}.{aname}"] = pt_.get("note", "no drawn nozzle")
+            elif "seg" in an:  # connection = the visible nozzle tip: walk in along the seg until the sprite is opaque
                 a_, b_ = px(an, x, y, s)
                 far = max((a_, b_), key=lambda q: (q[0] - cx) ** 2 + (q[1] - cy) ** 2)
                 near = b_ if far is a_ else a_
@@ -424,6 +718,40 @@ def compose(layout, outdir):
             if kind == "level":
                 table[id_]["p"].update(h=p.get("h", 0.2) * s, y=px(an, x, y, s)[1] - p.get("h", 0.2) * s / 2)
 
+        # sprite-level states: alarm halo, status badge (hand/off/auto), position gauge
+        if sp.get("alarm"):
+            n += 1
+            id_ = f"a{n}"
+            spec = sp["alarm"] if isinstance(sp["alarm"], dict) else {"point": sp["alarm"]}
+            spec = dict(spec)
+            p = bind(id_, "halo", spec.pop("point"), spec, f"{sp['item']} alarm")
+            frags.insert(0, halo(id_, png, x, y, s, p))
+        for key, kind, builder, default_at in (("hoa", "badge", badge, (0.82, 0.12)), ("badge", "badge", badge, (0.82, 0.12)),
+                                                ("position", "gauge", gauge, (0.5, 0.97))):
+            if not sp.get(key):
+                continue
+            n += 1
+            id_ = f"a{n}"
+            spec = sp[key] if isinstance(sp[key], dict) else {"point": sp[key]}
+            spec = {**(HOA if key == "hoa" else {}), **spec}
+            at = spec.pop("anchor", None)
+            if at:
+                if at not in anchors or "pt" not in anchors[at]:
+                    raise LayoutError(f"{sp['item']}: {key} anchor {at!r} must be a pt anchor; has {sorted(anchors)}")
+                pos = px(anchors[at], x, y, s)
+                pos = [pos[0] + spec.pop("dx", 0), pos[1] + spec.pop("dy", -28)]
+            else:
+                rel = spec.pop("at", default_at)
+                pos = [x + rel[0] * s, y + rel[1] * s]
+            p = bind(id_, kind, spec.pop("point"), spec, f"{sp['item']} {key}")
+            if kind == "gauge":
+                p.setdefault("w", 70)
+                table[id_]["p"]["w"] = p["w"]
+            frags.append(builder(id_, pos, s, p))
+
+    zone_widgets = _zones(layout, dev, frags, table, bind_zone=lambda id_, z: _bind_zone(id_, z, dev, table, sim, warnings),
+                          warnings=warnings)
+
     for k, pipe in enumerate(layout.get("pipes", [])):
         if len(pipe.get("points", [])) < 2:
             raise LayoutError(f"pipe {k}: needs at least two points")
@@ -433,6 +761,8 @@ def compose(layout, outdir):
             if isinstance(q, str):
                 if q not in nozzles:
                     raise LayoutError(f"pipe {k}: no anchor {q!r}; known: {', '.join(sorted(nozzles))}")
+                if q in nozzle_notes:
+                    warnings.append(f"pipe {k}: {q} - {nozzle_notes[q]}; the pipe ends on the casing")
                 q, ax = nozzles[q]
             pts.append([float(q[0]), float(q[1])])
             axes.append(ax)
@@ -448,7 +778,10 @@ def compose(layout, outdir):
     # versioned file names: the Proton will not replace an existing image of the same name
     svg_body = "".join(frags) + json.dumps(table, sort_keys=True)
     bg_ext = layout.get("bg_format", "jpg")
-    bg_seed = json.dumps({k: layout.get(k) for k in ("canvas", "bg_top", "bg_bottom", "pipes", "panels", "texts")}, sort_keys=True)
+    bg_seed = json.dumps({k: layout.get(k) for k in ("canvas", "bg_top", "bg_bottom", "pipes", "panels", "texts", "floorplan")},
+                         sort_keys=True, default=str)
+    if (layout.get("floorplan") or {}).get("image"):
+        bg_seed += str(os.path.getmtime(layout["floorplan"]["image"]))
     bg_seed += "".join(f"{os.path.basename(p)}{os.path.getsize(p)}{x}{y}{s}" for p, x, y, s in placements)
     bg_v = hashlib.sha1(bg_seed.encode()).hexdigest()[:6]
     an_v = hashlib.sha1(svg_body.encode()).hexdigest()[:6]
@@ -494,6 +827,7 @@ def compose(layout, outdir):
         msgs = ";;".join(f"{a}|{b}" for a, b in tk.get("messages", []))
         widgets.append({"type": "html", "url": f"/images/{folder}/ticker.svg?m={quote(msgs)}", "x": tk["x"], "y": tk["y"],
                         "w": tk.get("w", 600), "h": tk.get("h", 110), "layer": 35, "title": "Notices"})
+    widgets += zone_widgets
     for w in layout.get("widgets", []):
         widgets.append({"device": dev, **w})
     spec = {"name": name, "title": layout.get("title", name), "device": dev if dev is not None else -1,
@@ -505,7 +839,7 @@ def compose(layout, outdir):
     with open(os.path.join(outdir, name + ".xml"), "w", encoding="utf-8") as f:
         f.write(xml)
     warnings += notes + qa(layout, widgets, os.path.join(outdir, bg_file))
-    return {"name": name, "folder": folder, "background": bg_file, "overlay": an_file if frags else None,
+    return {"name": name, "folder": folder, "background": bg_file, "overlay": an_file if frags else None, "widgets": widgets,
             "display": name + ".xml", "animations": len(table),
             "live_widgets": sum(1 for w in widgets if w.get("point")),
             "bg_kb": round(os.path.getsize(os.path.join(outdir, bg_file)) / 1024), "warnings": warnings, "table": table}
@@ -530,9 +864,10 @@ def preview_html(W, H, bg_file, overlay, widgets, sim, dev):
             v = simv(w)
             txt = f"{float(v):.{int(w.get('dec', 1))}f}" if isinstance(v, (int, float)) else h(str(v))
             wr = w.get("write") is not None
-            els.append(f'<div title="{h(str(w.get("title", "")))}" style="{box}display:flex;align-items:center;'
+            jc = {"Center": "center", "Right": "flex-end"}.get(w.get("align", "Left"), "flex-start")
+            els.append(f'<div title="{h(str(w.get("title", "")))}" style="{box}display:flex;align-items:center;justify-content:{jc};'
                        f'font:{w.get("bold", "600")} {w.get("size", 16)}px Arial;color:{w.get("colour", "#f8fafc")};'
-                       f'{"background:#0f2744;outline:1px solid #2dd4bf;" if wr else ""}padding-left:4px;box-sizing:border-box">{txt}</div>')
+                       f'{"background:#0f2744;outline:1px solid #2dd4bf;" if wr else ""}padding:0 4px;box-sizing:border-box">{txt}</div>')
         elif t == "boolean":
             on = float(simv(w)) > 0.5
             col = w.get("on", "#ef4444" if w.get("alarm") else "#22c55e") if on else w.get("off", "#475569")
@@ -540,12 +875,27 @@ def preview_html(W, H, bg_file, overlay, widgets, sim, dev):
                 col = "#475569"
             els.append(f'<div title="{h(str(w.get("title", "")))}" style="{box}background:{col};border-radius:3px"></div>')
         elif t == "checkbox":
-            els.append(f'<div style="{box}font:15px Arial;color:#f1f5f9;display:flex;align-items:center;gap:6px">'
-                       f'<span style="width:14px;height:14px;border:2px solid #cbd5e1;display:inline-block"></span>{h(w.get("text", ""))}</div>')
+            fs = w.get("size", 15)
+            els.append(f'<div style="{box}font:{fs}px Arial;color:#f1f5f9;display:flex;align-items:center;gap:8px">'
+                       f'<span style="width:{fs - 1}px;height:{fs - 1}px;border:2px solid #cbd5e1;display:inline-block"></span>'
+                       f'{h(w.get("text", ""))}</div>')
         elif t == "label":
             els.append(f'<div style="{box}font:{w.get("size", 14)}px Arial;color:{w.get("colour", "#cfe0f5")}">{h(str(w["text"]))}</div>')
         elif t == "html" and "link.svg" in w.get("url", ""):
             els.append(f'<div title="{h(w.get("title", ""))}" style="{box}border:1.5px dashed #2dd4bf55;border-radius:8px"></div>')
+        elif t == "html" and "chart.svg" in w.get("url", ""):
+            pts = " ".join(f"{i * ww / 23:.0f},{hh * (0.55 - 0.25 * __import__('math').sin(i / 3.5)):.0f}" for i in range(24))
+            els.append(f'<svg style="{box}background:#0e1a30;border-radius:6px" viewBox="0 0 {ww} {hh}">'
+                       f'<polyline points="{pts}" fill="none" stroke="#2dd4bf" stroke-width="3"/>'
+                       f'<text x="{ww - 10}" y="22" text-anchor="end" fill="#94a3b8" font-family="Arial" font-size="14">live trend (preview)</text></svg>')
+        elif t == "html" and "navm.svg" in w.get("url", ""):
+            from urllib.parse import parse_qs, urlsplit
+            q = parse_qs(urlsplit(w["url"]).query)
+            cur = q.get("cur", [""])[0]
+            tabs = "".join(f'<span style="padding:12px 18px;border-radius:12px;background:{"#2dd4bf;color:#06201c" if (p.split("|") + [""])[2] == cur or p.split("|")[1] == cur else "#13233b;color:#cbd5e1"}">{h(p.split("|")[0])}</span>'
+                           for p in q.get("l", [""])[0].split(";;") if p)
+            els.append(f'<div style="{box}background:#0b1626;display:flex;align-items:center;gap:8px;padding:0 14px;'
+                       f'box-sizing:border-box;font:600 26px Arial">{tabs}</div>')
         elif t == "html" and "comms.svg" in w.get("url", ""):
             els.append(f'<div style="{box}font:600 12px Arial;color:#cfe0f5;display:flex;gap:6px;align-items:center">'
                        '<span style="width:18px;height:12px;border-radius:3px;background:#22c55e"></span>comms OK</div>')
@@ -570,12 +920,17 @@ def qa(layout, widgets, bg_path):
         if w["type"] == "value" and w.get("write") is not None and ww < 125:
             out.append(f"writable value {w['point']} is {ww} px wide; the Proton override spinner needs >= 125 px")
         if w["type"] in ("value", "checkbox", "boolean") or (w["type"] == "html" and "link.svg" in w.get("url", "")):
-            boxes.append((x, y, x + ww, y + hh, w.get("point") or w.get("title")))
+            is_link = w["type"] == "html"
+            writable = w["type"] == "checkbox" or (w["type"] == "value" and w.get("write") is not None)
+            boxes.append((x, y, x + ww, y + hh, w.get("point") or w.get("title"), is_link, writable))
     for a in range(len(boxes)):
         for b in range(a + 1, len(boxes)):
             A, B = boxes[a], boxes[b]
-            if A[0] < B[2] and B[0] < A[2] and A[1] < B[3] and B[1] < A[3]:
-                out.append(f"controls overlap: {A[4]} and {B[4]}")
+            if not (A[0] < B[2] and B[0] < A[2] and A[1] < B[3] and B[1] < A[3]):
+                continue
+            if A[5] != B[5] and not (A[6] or B[6]):   # a read-only value inside a click area (zone link) is intended
+                continue
+            out.append(f"controls overlap: {A[4]} and {B[4]}")
     kb = os.path.getsize(bg_path) / 1024
     if kb > 600:
         out.append(f"background is {kb:.0f} KB; keep under ~600 KB so the page loads quickly on site links")
